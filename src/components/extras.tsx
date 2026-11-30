@@ -49,8 +49,9 @@ export function isFormExtra(slug: string) {
 
 export function getExtra(slug: string, title: string): ReactNode | null {
   if (EXTRAS[slug]) return EXTRAS[slug]();
-  if (FORM_PAGES[slug]) return <ContactForm subject={FORM_PAGES[slug]} />;
-  if (slug.startsWith("deals/")) return <ContactForm subject={`eCard ${title} enquiry`} />;
+  // Only forms listed in src/lib/salesforge/forms.ts get a formId and are sent to Salesforge.
+  if (FORM_PAGES[slug]) return <ContactForm subject={FORM_PAGES[slug]} formId={slug === "contact/sales" ? "sales-enquiry" : undefined} />;
+  if (slug.startsWith("deals/")) return <ContactForm subject={`eCard ${title} enquiry`} formId="deal-enquiry" />;
   return null;
 }
 
@@ -60,8 +61,8 @@ export const EXTRAS: Record<string, () => ReactNode> = {
   "features/ai-card-scanning/sample-scan-demo": () => <SampleScan />,
   "product/sample-personas": () => <SampleScan />,
   "platform/time-saved": () => <TimeSaved />,
-  contact: () => <ContactForm />,
-  "contact-sales": () => <ContactForm subject="eCard Enterprise" />,
+  contact: () => <ContactForm formId="contact" />,
+  "contact-sales": () => <ContactForm subject="eCard Enterprise" formId="contact-sales" />,
   "help/contact-support": () => <ContactForm subject="eCard support request" />,
   "pricing/compare-plans": () => <PricingTable />,
   "site-index": () => <SiteIndex />,

@@ -11,7 +11,9 @@
     "typecheck": "next typegen && tsc --noEmit",
     "docs": "tsx scripts/gen-docs.ts",
     "crawl": "node scripts/crawl.mjs",
-    "check-footer": "tsx scripts/check-footer.mts"
+    "check-footer": "tsx scripts/check-footer.mts",
+    "salesforge:test-lead": "tsx --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/salesforge-test-lead.ts",
+    "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {
     "lucide-react": "^1.80.0",

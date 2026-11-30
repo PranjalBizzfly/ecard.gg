@@ -4,6 +4,7 @@ import { useState } from "react";
 import { DEFAULT_COUNTRY, countryByIso } from "@/content/countries";
 import { FIELD_ORDER, LIMITS, validateAll, validateField, type ContactErrors, type ContactField, type ContactValues } from "@/lib/contact-validation";
 import { CountrySelect } from "./CountrySelect";
+import { salesforgeTracking } from "@/lib/salesforge/tracking";
 
 const EMPTY: ContactValues = { name: "", email: "", country: DEFAULT_COUNTRY, phone: "", company: "", message: "" };
 const IDS: Record<ContactField, string> = { name: "cf-name", email: "cf-email", country: "cf-country", phone: "cf-phone", company: "cf-company", message: "cf-msg" };
@@ -13,7 +14,7 @@ const IDS: Record<ContactField, string> = { name: "cf-name", email: "cf-email", 
  * after blur or submit. The server route checks everything again; then the visitor's
  * form shows a thank-you message (no email app is opened).
  */
-export function ContactForm(_props: { subject?: string }) {
+export function ContactForm({ formId }: { subject?: string; formId?: string }) {
   const [values, setValues] = useState<ContactValues>(EMPTY);
   const [touched, setTouched] = useState<Partial<Record<ContactField, boolean>>>({});
   const [submitted, setSubmitted] = useState(false);
@@ -42,7 +43,7 @@ export function ContactForm(_props: { subject?: string }) {
 
     setStatus("sending");
     try {
-      const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(values) });
+      const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...values, ...(formId && { formId, tracking: salesforgeTracking() }) }) });
       const data = (await res.json()) as { ok: boolean; errors?: ContactErrors; phone?: string };
       if (!data.ok) {
         setServerErrors(data.errors ?? {});

@@ -8,6 +8,7 @@ import { Intro, introInitScript } from "@/components/Intro";
 import { SITE } from "@/content/site";
 import { themeInitScript } from "@/lib/theme";
 import { ScrollButtons } from "@/components/ScrollButtons";
+import { SalesforgeTracking } from "@/components/SalesforgeTracking";
 import { ALL_PAGES } from "@/content/registry";
 import { CATEGORIES } from "@/content/site";
 import type { SearchEntry } from "@/components/SearchPalette";
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <TypingHeadings />
         <ScrollButtons />
         <Motion />
+        <SalesforgeTracking />
       </body>
     </html>
   );
