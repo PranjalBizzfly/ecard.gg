@@ -10,7 +10,7 @@ import { themeInitScript } from "@/lib/theme";
 import { ScrollButtons } from "@/components/ScrollButtons";
 import { SalesforgeTracking } from "@/components/SalesforgeTracking";
 import { ALL_PAGES } from "@/content/registry";
-import { CATEGORIES } from "@/content/site";
+import { CATEGORIES, MASTER_DASHBOARD } from "@/content/site";
 import type { SearchEntry } from "@/components/SearchPalette";
 
 /** Compact index of every page for the header search (title, href, section). */
@@ -57,6 +57,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script dangerouslySetInnerHTML={{ __html: introInitScript }} />
+        {/* Master Dashboard: starting light/dark mode, then the one connector tag (every page). */}
+        <script dangerouslySetInnerHTML={{ __html: "window.__mdMode=document.documentElement.classList.contains('dark')?'dark':'light';" }} />
+        {MASTER_DASHBOARD.key && <script src={`${MASTER_DASHBOARD.url}/md.js`} data-key={MASTER_DASHBOARD.key} defer />}
       </head>
       <body className="flex min-h-full flex-col">
         <Intro />

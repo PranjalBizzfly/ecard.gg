@@ -125,3 +125,11 @@ export const PRICING_NOTES = {
   trial: "New workspaces get a 14-day Professional trial, no card needed.",
   cancel: "Cancel any time and keep access until the end of your billing period.",
 };
+
+/**
+ * Master Dashboard connector (Help button, Our Other Products, Site content).
+ * This is a website with no database, so the key lives here, in the page (public by
+ * design; it is locked to this site's addresses in Master Dashboard → Surfaces → eCard
+ * → Install). Paste the md_live_… key below and redeploy. Empty key = connector off.
+ */
+export const MASTER_DASHBOARD = { url: "https://themasterdashboard.com", key: "" };

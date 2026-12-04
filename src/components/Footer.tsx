@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Mail, ScanLine, ShieldCheck, LifeBuoy, IndianRupee, MessageSquare, Smartphone } from "lucide-react";
+import { ArrowRight, CheckCircle2, ScanLine, ShieldCheck, LifeBuoy, IndianRupee, MessageSquare, Smartphone } from "lucide-react";
 import { Logo } from "./Logo";
 import { CREDIT, SITE, SOCIAL } from "@/content/site";
-import { PAYMENT_MARKS, SocialIcon } from "./FooterIcons";
+import { PAYMENT_MARKS } from "./FooterIcons";
 import { FooterColumns } from "./FooterColumns";
+import { FootAbout, FootCopyright, FootEmail, FootGroups, FootLegal, FootPoints, FootSocials } from "./md/FooterSite";
 import { PLAN } from "@/content/plan";
 import { resolveItem } from "@/content/registry";
 import type { CategoryKey } from "@/content/types";
@@ -100,13 +101,9 @@ export function Footer() {
   const brandTop = (
     <>
           <Logo invert />
-          <p className="foot-about">{SITE.tagline}</p>
+          <FootAbout text={SITE.tagline} />
           <p className="foot-label">Follow Us</p>
-          <ul className="foot-social" aria-label="Follow eCard">
-            {SOCIAL.map((s) => (
-              <li key={s.name}><a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`eCard on ${s.name}`}><SocialIcon name={s.name} /></a></li>
-            ))}
-          </ul>
+          <FootSocials items={SOCIAL.map((s) => ({ name: s.name, href: s.href }))} />
           <ul className="foot-feats">
             {FEATURED.map((f) => (
               <li key={f.href}>
@@ -122,7 +119,7 @@ export function Footer() {
             ))}
           </ul>
           <div className="foot-contact">
-            <a href={`mailto:${SITE.salesEmail}`}><Mail aria-hidden />{SITE.salesEmail}</a>
+            <FootEmail email={SITE.salesEmail} />
             <Link href="/contact"><MessageSquare aria-hidden />All contact options</Link>
             <p><Smartphone aria-hidden />Works in any phone browser, no app to install.</p>
           </div>
@@ -132,9 +129,7 @@ export function Footer() {
   const ctaTop = (
     <div className="foot-col">
       <h2>Why eCard</h2>
-      <ul className="foot-points">
-        {WHY.map((w) => <li key={w}><CheckCircle2 aria-hidden />{w}</li>)}
-      </ul>
+      <FootPoints points={WHY} icon={<CheckCircle2 aria-hidden />} />
       <Link href="/contact-sales" className="foot-pill2">Talk To Sales <ArrowRight className="size-4" aria-hidden /></Link>
       <a href={SITE.signIn} className="foot-pill"><span className="foot-dot" aria-hidden />Sign In</a>
     </div>
@@ -148,22 +143,17 @@ export function Footer() {
       <FooterColumns brandTop={brandTop} ctaTop={ctaTop} brand={BRAND_COL} flow={FLOW} cta={CTA_COL} />
 
       {/* Below the divider: company, corporate and site links */}
-      <div className="foot-lower">
-        {LOWER.map((g) => (
-          <nav key={g.title} className="foot-col" aria-label={g.title}>
-            <h2>{g.title}</h2>
-            <ul>{g.items.map(([slug, title]) => <li key={slug}><Link href={`/${slug}`}>{title}</Link></li>)}</ul>
-          </nav>
-        ))}
-      </div>
+      <FootGroups drawnAbove={[...BRAND_COL, ...FLOW, ...CTA_COL].map((g) => g.title)} groups={LOWER.map((g) => ({ title: g.title, links: g.items.map(([slug, title]) => ({ label: title, url: `/${slug}` })) }))} />
 
       {/* Bottom bar */}
       <div className="foot-bottom">
         <div className="inner">
           <div className="fb-links">
-            <Link href="/legal-centre/privacy-policy">Privacy Policy</Link>
-            <Link href="/legal-centre/terms-of-service">Terms Of Service</Link>
-            <Link href="/legal-centre/cookie-policy">Cookie Policy</Link>
+            <FootLegal links={[
+              { slug: "privacy", label: "Privacy Policy", url: "/legal-centre/privacy-policy" },
+              { slug: "terms", label: "Terms Of Service", url: "/legal-centre/terms-of-service" },
+              { slug: "cookie", label: "Cookie Policy", url: "/legal-centre/cookie-policy" },
+            ]} />
             <Link href="/explore-all-pages">Explore all {TOTAL} pages</Link>
             <a href={SITE.signIn}>Sign in</a>
           </div>
@@ -175,10 +165,15 @@ export function Footer() {
           </div>
         </div>
         <div className="inner fb-legal">
-          <span>© 2026 eCard. All rights reserved. Prices in INR. GST applied where applicable.</span>
+          <FootCopyright text="© {year} eCard. All rights reserved. Prices in INR. GST applied where applicable." />
           <span className="foot-credit">Made With <a href={CREDIT.href} target="_blank" rel="noopener noreferrer">{CREDIT.label}</a></span>
         </div>
       </div>
     </footer>
   );
 }
+
+/** Footer groups in drawn order, for scripts/gen-md-site.tsx (.md-site.json). */
+export const FOOTER_UPPER = [...BRAND_COL, ...FLOW, ...CTA_COL];
+export const FOOTER_LOWER = LOWER;
+export const FOOTER_WHY = WHY;

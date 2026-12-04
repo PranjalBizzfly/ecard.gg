@@ -1,0 +1,8 @@
+{
+  "font": "inherit",
+  "light": { "accent": "#8018f7", "accent_text": "#ffffff", "background": "#f6f4fa", "surface": "#ffffff",
+             "text": "#16132a", "muted": "#6a677e", "border": "#eae8f2" },
+  "dark":  { "accent": "#a35af6", "accent_text": "#ffffff", "background": "#0c0b14", "surface": "#13111d",
+             "text": "#f6f5fa", "muted": "#b7b5c5", "border": "#262333" },
+  "fab":   { "position": "bottom-right", "label": "Help", "offset_y": 88 }
+}

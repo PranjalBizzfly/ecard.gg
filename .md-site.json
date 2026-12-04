@@ -1,0 +1,2208 @@
+{
+  "content": {
+    "header": {
+      "topbar": {
+        "text": "New Telegram bot: snap a card, it's saved and emailed",
+        "link": {
+          "label": "",
+          "url": "/new-telegram-bot"
+        }
+      },
+      "nav": [
+        {
+          "label": "Home",
+          "url": "/"
+        },
+        {
+          "label": "Product",
+          "children": [
+            {
+              "label": "AI Card Scanning",
+              "url": "/ai-card-scanning"
+            },
+            {
+              "label": "Contact Management",
+              "url": "/contact-management"
+            },
+            {
+              "label": "Digital Business Card",
+              "url": "/digital-business-card"
+            },
+            {
+              "label": "Email & WhatsApp Outreach",
+              "url": "/email-and-whatsapp-outreach"
+            },
+            {
+              "label": "Telegram Bot",
+              "url": "/telegram-bot"
+            },
+            {
+              "label": "Meeting Memory",
+              "url": "/meeting-memory"
+            },
+            {
+              "label": "Events & Expos",
+              "url": "/events-and-expos"
+            },
+            {
+              "label": "Link Tracking & Analytics",
+              "url": "/link-tracking-and-analytics"
+            },
+            {
+              "label": "Team & Security",
+              "url": "/team-and-security"
+            },
+            {
+              "label": "Platform Overview",
+              "url": "/platform-overview"
+            }
+          ]
+        },
+        {
+          "label": "Solutions",
+          "children": [
+            {
+              "label": "Real Estate",
+              "url": "/use-cases/real-estate"
+            },
+            {
+              "label": "Events & Expos",
+              "url": "/use-cases/events-and-expos"
+            },
+            {
+              "label": "Sales Teams",
+              "url": "/use-cases/sales-teams"
+            },
+            {
+              "label": "Agencies",
+              "url": "/use-cases/agencies"
+            },
+            {
+              "label": "Startup Founders",
+              "url": "/use-cases/startup-founders"
+            },
+            {
+              "label": "Recruiters",
+              "url": "/use-cases/recruiters"
+            },
+            {
+              "label": "Use Cases",
+              "url": "/use-cases"
+            }
+          ]
+        },
+        {
+          "label": "Integrations",
+          "children": [
+            {
+              "label": "Telegram",
+              "url": "/integrations/telegram"
+            },
+            {
+              "label": "WhatsApp",
+              "url": "/integrations/whatsapp"
+            },
+            {
+              "label": "Gmail",
+              "url": "/integrations/gmail"
+            },
+            {
+              "label": "Google Contacts",
+              "url": "/integrations/google-contacts"
+            },
+            {
+              "label": "Webhooks",
+              "url": "/integrations/webhooks"
+            },
+            {
+              "label": "AI Model Selection",
+              "url": "/ai-card-scanning/ai-model-selection"
+            },
+            {
+              "label": "Integrations",
+              "url": "/integrations"
+            }
+          ]
+        },
+        {
+          "label": "Resources",
+          "children": [
+            {
+              "label": "Guides",
+              "url": "/resources/guides"
+            },
+            {
+              "label": "Getting Started",
+              "url": "/resources/guides/getting-started"
+            },
+            {
+              "label": "Help Center",
+              "url": "/help-center"
+            },
+            {
+              "label": "FAQ",
+              "url": "/help-center/faq"
+            },
+            {
+              "label": "Glossary",
+              "url": "/resources/glossary"
+            },
+            {
+              "label": "Mobile Experience",
+              "url": "/mobile-experience"
+            },
+            {
+              "label": "Our Other Products",
+              "url": "/our-other-products"
+            },
+            {
+              "label": "Resources",
+              "url": "/resources"
+            }
+          ]
+        },
+        {
+          "label": "Pricing",
+          "url": "/pricing"
+        }
+      ],
+      "buttons": [
+        {
+          "label": "Sign In",
+          "url": "https://ecard.gg/sign-in",
+          "plain": true
+        },
+        {
+          "label": "Start Free",
+          "url": "https://ecard.gg/sign-up",
+          "primary": true
+        }
+      ],
+      "search_placeholder": "Search",
+      "show_socials": false,
+      "show_contact": false
+    },
+    "brand": {
+      "description": "The AI visiting-card CRM. Scan, remember and follow up with every person you meet.",
+      "copyright": "© {year} eCard. All rights reserved. Prices in INR. GST applied where applicable."
+    },
+    "contact": {
+      "sales_email": "sales@bizzfly.com"
+    },
+    "socials": {
+      "facebook": "",
+      "instagram": "",
+      "linkedin": "",
+      "x": "",
+      "youtube": ""
+    },
+    "social_order": [
+      "facebook",
+      "instagram",
+      "linkedin",
+      "x",
+      "youtube"
+    ],
+    "social_placement": "brand",
+    "groups": [
+      {
+        "title": "Events & Expos",
+        "links": [
+          {
+            "label": "Events & Expos",
+            "url": "/events-and-expos"
+          },
+          {
+            "label": "Create An Event",
+            "url": "/events-and-expos/create-an-event"
+          },
+          {
+            "label": "Group Contacts By Event",
+            "url": "/events-and-expos/group-contacts-by-event"
+          },
+          {
+            "label": "Follow Up With The Room",
+            "url": "/events-and-expos/follow-up-with-the-room"
+          },
+          {
+            "label": "Trade-Show Workflow",
+            "url": "/events-and-expos/trade-show-workflow"
+          },
+          {
+            "label": "Before The Show",
+            "url": "/events-and-expos/before-the-show"
+          },
+          {
+            "label": "At The Booth",
+            "url": "/events-and-expos/at-the-booth"
+          },
+          {
+            "label": "After The Show",
+            "url": "/events-and-expos/after-the-show"
+          },
+          {
+            "label": "Lead Tracking",
+            "url": "/events-and-expos/lead-tracking"
+          },
+          {
+            "label": "Event Tagging",
+            "url": "/events-and-expos/event-tagging"
+          },
+          {
+            "label": "Conferences",
+            "url": "/events-and-expos/conferences"
+          },
+          {
+            "label": "Networking Meetups",
+            "url": "/events-and-expos/networking-meetups"
+          },
+          {
+            "label": "Your Team At Expos",
+            "url": "/events-and-expos/your-team-at-expos"
+          },
+          {
+            "label": "Site Visits",
+            "url": "/events-and-expos/site-visits"
+          },
+          {
+            "label": "Expo Checklist",
+            "url": "/events-and-expos/expo-checklist"
+          }
+        ]
+      },
+      {
+        "title": "Product",
+        "links": [
+          {
+            "label": "New: Telegram Bot",
+            "url": "/new-telegram-bot"
+          },
+          {
+            "label": "Sign-Up Flow",
+            "url": "/sign-up-flow"
+          },
+          {
+            "label": "Choosing A Plan At Sign-Up",
+            "url": "/choosing-a-plan-at-sign-up"
+          },
+          {
+            "label": "Workspace Setup",
+            "url": "/workspace-setup"
+          },
+          {
+            "label": "Account Recovery",
+            "url": "/account-recovery"
+          },
+          {
+            "label": "Digital Card Example",
+            "url": "/digital-card-example"
+          },
+          {
+            "label": "Sample Scan Personas",
+            "url": "/sample-scan-personas"
+          },
+          {
+            "label": "eCard At A Glance",
+            "url": "/ecard-at-a-glance"
+          },
+          {
+            "label": "Feature Availability By Plan",
+            "url": "/feature-availability-by-plan"
+          },
+          {
+            "label": "Security At A Glance",
+            "url": "/security-at-a-glance"
+          }
+        ]
+      },
+      {
+        "title": "Platform",
+        "links": [
+          {
+            "label": "Platform Overview",
+            "url": "/platform-overview"
+          },
+          {
+            "label": "AI Visiting-Card CRM",
+            "url": "/platform-overview/ai-visiting-card-crm"
+          },
+          {
+            "label": "Paper To Digital",
+            "url": "/platform-overview/paper-to-digital"
+          },
+          {
+            "label": "Workspaces",
+            "url": "/platform-overview/workspaces"
+          },
+          {
+            "label": "Dashboard",
+            "url": "/platform-overview/dashboard"
+          },
+          {
+            "label": "All Features",
+            "url": "/platform-overview/all-features"
+          },
+          {
+            "label": "Bring Your Own AI",
+            "url": "/platform-overview/bring-your-own-ai"
+          },
+          {
+            "label": "Browser-Based By Design",
+            "url": "/platform-overview/browser-based-by-design"
+          },
+          {
+            "label": "Your Data, Your Control",
+            "url": "/platform-overview/your-data-your-control"
+          },
+          {
+            "label": "Time Saved",
+            "url": "/platform-overview/time-saved"
+          },
+          {
+            "label": "Follow-Up Engine",
+            "url": "/platform-overview/follow-up-engine"
+          },
+          {
+            "label": "Relationship Memory",
+            "url": "/platform-overview/relationship-memory"
+          },
+          {
+            "label": "Compliance Tools",
+            "url": "/platform-overview/compliance-tools"
+          },
+          {
+            "label": "Multi-Language Messaging",
+            "url": "/platform-overview/multi-language-messaging"
+          },
+          {
+            "label": "eCard For Teams",
+            "url": "/platform-overview/ecard-for-teams"
+          }
+        ]
+      },
+      {
+        "title": "AI Card Scanning",
+        "links": [
+          {
+            "label": "AI Card Scanning",
+            "url": "/ai-card-scanning"
+          },
+          {
+            "label": "How Scanning Works",
+            "url": "/ai-card-scanning/how-scanning-works"
+          },
+          {
+            "label": "Front & Back Scanning",
+            "url": "/ai-card-scanning/front-and-back-scanning"
+          },
+          {
+            "label": "Contact Extraction",
+            "url": "/ai-card-scanning/contact-extraction"
+          },
+          {
+            "label": "AI Model Selection",
+            "url": "/ai-card-scanning/ai-model-selection"
+          },
+          {
+            "label": "Choosing A Model",
+            "url": "/ai-card-scanning/choosing-a-model"
+          },
+          {
+            "label": "Custom AI Endpoints",
+            "url": "/ai-card-scanning/custom-ai-endpoints"
+          },
+          {
+            "label": "Confidence Scores",
+            "url": "/ai-card-scanning/confidence-scores"
+          },
+          {
+            "label": "Manual Review",
+            "url": "/ai-card-scanning/manual-review"
+          },
+          {
+            "label": "Google Maps Address Verification",
+            "url": "/ai-card-scanning/google-maps-address-verification"
+          },
+          {
+            "label": "AI Key Pool",
+            "url": "/ai-card-scanning/ai-key-pool"
+          },
+          {
+            "label": "Key Rotation & Failover",
+            "url": "/ai-card-scanning/key-rotation-and-failover"
+          },
+          {
+            "label": "Handling Rate Limits",
+            "url": "/ai-card-scanning/handling-rate-limits"
+          },
+          {
+            "label": "Bring Your Own Key",
+            "url": "/ai-card-scanning/bring-your-own-key"
+          },
+          {
+            "label": "Key Encryption",
+            "url": "/ai-card-scanning/key-encryption"
+          },
+          {
+            "label": "Scan Limits By Plan",
+            "url": "/ai-card-scanning/scan-limits-by-plan"
+          },
+          {
+            "label": "Scan Quality Tips",
+            "url": "/ai-card-scanning/scan-quality-tips"
+          },
+          {
+            "label": "Photo Best Practices",
+            "url": "/ai-card-scanning/photo-best-practices"
+          },
+          {
+            "label": "Extracted Field Reference",
+            "url": "/ai-card-scanning/extracted-field-reference"
+          },
+          {
+            "label": "Accuracy & Review",
+            "url": "/ai-card-scanning/accuracy-and-review"
+          },
+          {
+            "label": "From Scan To Follow-Up",
+            "url": "/ai-card-scanning/from-scan-to-follow-up"
+          },
+          {
+            "label": "Sample Scan Demo",
+            "url": "/ai-card-scanning/sample-scan-demo"
+          },
+          {
+            "label": "Scanning At Volume",
+            "url": "/ai-card-scanning/scanning-at-volume"
+          },
+          {
+            "label": "Scanning For Teams",
+            "url": "/ai-card-scanning/scanning-for-teams"
+          },
+          {
+            "label": "Unusual Card Layouts",
+            "url": "/ai-card-scanning/unusual-card-layouts"
+          }
+        ]
+      },
+      {
+        "title": "Contact CRM",
+        "links": [
+          {
+            "label": "Contact Management",
+            "url": "/contact-management"
+          },
+          {
+            "label": "Contact Records",
+            "url": "/contact-management/contact-records"
+          },
+          {
+            "label": "Editing Contacts",
+            "url": "/contact-management/editing-contacts"
+          },
+          {
+            "label": "Contact Tags",
+            "url": "/contact-management/contact-tags"
+          },
+          {
+            "label": "Tag By Event, City & Intent",
+            "url": "/contact-management/tag-by-event-city-and-intent"
+          },
+          {
+            "label": "Contact History",
+            "url": "/contact-management/contact-history"
+          },
+          {
+            "label": "Natural-Language Search",
+            "url": "/contact-management/natural-language-search"
+          },
+          {
+            "label": "Search Examples",
+            "url": "/contact-management/search-examples"
+          },
+          {
+            "label": "Duplicate Merge",
+            "url": "/contact-management/duplicate-merge"
+          },
+          {
+            "label": "Blacklist",
+            "url": "/contact-management/blacklist"
+          },
+          {
+            "label": "Archive",
+            "url": "/contact-management/archive"
+          },
+          {
+            "label": "CSV Import",
+            "url": "/contact-management/csv-import"
+          },
+          {
+            "label": "CSV Export",
+            "url": "/contact-management/csv-export"
+          },
+          {
+            "label": "Bulk Import & Export",
+            "url": "/contact-management/bulk-import-and-export"
+          },
+          {
+            "label": "Google Contacts Sync",
+            "url": "/contact-management/google-contacts-sync"
+          },
+          {
+            "label": "Follow-Up Reminders",
+            "url": "/contact-management/follow-up-reminders"
+          },
+          {
+            "label": "Data Hygiene",
+            "url": "/contact-management/data-hygiene"
+          },
+          {
+            "label": "Shared Team Contacts",
+            "url": "/contact-management/shared-team-contacts"
+          },
+          {
+            "label": "Data Export & Deletion",
+            "url": "/contact-management/data-export-and-deletion"
+          },
+          {
+            "label": "CRM Vs Spreadsheet",
+            "url": "/contact-management/crm-vs-spreadsheet"
+          },
+          {
+            "label": "Migrating From Spreadsheets",
+            "url": "/contact-management/migrating-from-spreadsheets"
+          },
+          {
+            "label": "Contact Organization",
+            "url": "/contact-management/contact-organization"
+          },
+          {
+            "label": "Contact Lifecycle",
+            "url": "/contact-management/contact-lifecycle"
+          },
+          {
+            "label": "Search Tips",
+            "url": "/contact-management/search-tips"
+          },
+          {
+            "label": "Clean Data Checklist",
+            "url": "/contact-management/clean-data-checklist"
+          }
+        ]
+      },
+      {
+        "title": "Digital Cards",
+        "links": [
+          {
+            "label": "Digital Business Card",
+            "url": "/digital-business-card"
+          },
+          {
+            "label": "Create Your Card",
+            "url": "/digital-business-card/create-your-card"
+          },
+          {
+            "label": "Premium Templates",
+            "url": "/digital-business-card/premium-templates"
+          },
+          {
+            "label": "QR Code Sharing",
+            "url": "/digital-business-card/qr-code-sharing"
+          },
+          {
+            "label": "Save To Contacts",
+            "url": "/digital-business-card/save-to-contacts"
+          },
+          {
+            "label": "Short Links",
+            "url": "/digital-business-card/short-links"
+          },
+          {
+            "label": "Tracked Links",
+            "url": "/digital-business-card/tracked-links"
+          },
+          {
+            "label": "Bot-Filtered Click Counts",
+            "url": "/digital-business-card/bot-filtered-click-counts"
+          },
+          {
+            "label": "No App Required",
+            "url": "/digital-business-card/no-app-required"
+          },
+          {
+            "label": "Mobile Sharing",
+            "url": "/digital-business-card/mobile-sharing"
+          },
+          {
+            "label": "Share By Email",
+            "url": "/digital-business-card/share-by-email"
+          },
+          {
+            "label": "Share By WhatsApp",
+            "url": "/digital-business-card/share-by-whatsapp"
+          },
+          {
+            "label": "Your Personal Card URL",
+            "url": "/digital-business-card/your-personal-card-url"
+          },
+          {
+            "label": "Personal Profile",
+            "url": "/digital-business-card/personal-profile"
+          },
+          {
+            "label": "Share PDFs & Brochures",
+            "url": "/digital-business-card/share-pdfs-and-brochures"
+          },
+          {
+            "label": "Paper Vs Digital Cards",
+            "url": "/digital-business-card/paper-vs-digital-cards"
+          },
+          {
+            "label": "QR Codes At Events",
+            "url": "/digital-business-card/qr-codes-at-events"
+          },
+          {
+            "label": "Card In Your Email Signature",
+            "url": "/digital-business-card/card-in-your-email-signature"
+          },
+          {
+            "label": "White-Label Cards",
+            "url": "/digital-business-card/white-label-cards"
+          },
+          {
+            "label": "Card Design Tips",
+            "url": "/digital-business-card/card-design-tips"
+          }
+        ]
+      },
+      {
+        "title": "Email & WhatsApp",
+        "links": [
+          {
+            "label": "Email & WhatsApp Outreach",
+            "url": "/email-and-whatsapp-outreach"
+          },
+          {
+            "label": "Automated Email Outreach",
+            "url": "/automated-email-outreach"
+          },
+          {
+            "label": "WhatsApp Follow-Ups",
+            "url": "/whatsapp-follow-ups"
+          },
+          {
+            "label": "AI Email Drafts",
+            "url": "/email-and-whatsapp-outreach/ai-email-drafts"
+          },
+          {
+            "label": "Email Preview",
+            "url": "/email-and-whatsapp-outreach/email-preview"
+          },
+          {
+            "label": "Edit & Cancel Emails",
+            "url": "/email-and-whatsapp-outreach/edit-and-cancel-emails"
+          },
+          {
+            "label": "The 5-Second Send",
+            "url": "/email-and-whatsapp-outreach/the-5-second-send"
+          },
+          {
+            "label": "SMTP Setup",
+            "url": "/email-and-whatsapp-outreach/smtp-setup"
+          },
+          {
+            "label": "Send From Your Own Address",
+            "url": "/email-and-whatsapp-outreach/send-from-your-own-address"
+          },
+          {
+            "label": "Supported Email Providers",
+            "url": "/email-and-whatsapp-outreach/supported-email-providers"
+          },
+          {
+            "label": "Email Deliverability",
+            "url": "/email-and-whatsapp-outreach/email-deliverability"
+          },
+          {
+            "label": "Intro Email Templates",
+            "url": "/email-and-whatsapp-outreach/intro-email-templates"
+          },
+          {
+            "label": "WhatsApp In English",
+            "url": "/email-and-whatsapp-outreach/whatsapp-in-english"
+          },
+          {
+            "label": "WhatsApp In Hindi",
+            "url": "/email-and-whatsapp-outreach/whatsapp-in-hindi"
+          },
+          {
+            "label": "WhatsApp In Marathi",
+            "url": "/email-and-whatsapp-outreach/whatsapp-in-marathi"
+          },
+          {
+            "label": "One-Tap WhatsApp",
+            "url": "/email-and-whatsapp-outreach/one-tap-whatsapp"
+          },
+          {
+            "label": "WhatsApp Message Generation",
+            "url": "/email-and-whatsapp-outreach/whatsapp-message-generation"
+          },
+          {
+            "label": "Follow-Up Workflows",
+            "url": "/email-and-whatsapp-outreach/follow-up-workflows"
+          },
+          {
+            "label": "Follow-Up Timing",
+            "url": "/email-and-whatsapp-outreach/follow-up-timing"
+          },
+          {
+            "label": "Follow-Up Etiquette",
+            "url": "/email-and-whatsapp-outreach/follow-up-etiquette"
+          },
+          {
+            "label": "Email Vs WhatsApp",
+            "url": "/email-and-whatsapp-outreach/email-vs-whatsapp"
+          },
+          {
+            "label": "Post-Event Outreach",
+            "url": "/email-and-whatsapp-outreach/post-event-outreach"
+          },
+          {
+            "label": "Outreach Tracking",
+            "url": "/email-and-whatsapp-outreach/outreach-tracking"
+          },
+          {
+            "label": "Personalised Follow-Ups",
+            "url": "/email-and-whatsapp-outreach/personalised-follow-ups"
+          },
+          {
+            "label": "Multilingual Outreach",
+            "url": "/email-and-whatsapp-outreach/multilingual-outreach"
+          }
+        ]
+      },
+      {
+        "title": "Telegram Bot",
+        "links": [
+          {
+            "label": "Telegram Bot",
+            "url": "/telegram-bot"
+          },
+          {
+            "label": "Connect Your Workspace",
+            "url": "/telegram-bot/connect-your-workspace"
+          },
+          {
+            "label": "Snap A Card",
+            "url": "/telegram-bot/snap-a-card"
+          },
+          {
+            "label": "Open & Send Buttons",
+            "url": "/telegram-bot/open-and-send-buttons"
+          },
+          {
+            "label": "Auto Email From Telegram",
+            "url": "/telegram-bot/auto-email-from-telegram"
+          },
+          {
+            "label": "Forwarding Cards",
+            "url": "/telegram-bot/forwarding-cards"
+          },
+          {
+            "label": "Telegram Vs Browser",
+            "url": "/telegram-bot/telegram-vs-browser"
+          },
+          {
+            "label": "Telegram For Teams",
+            "url": "/telegram-bot/telegram-for-teams"
+          },
+          {
+            "label": "Telegram At Events",
+            "url": "/telegram-bot/telegram-at-events"
+          },
+          {
+            "label": "Telegram Troubleshooting",
+            "url": "/telegram-bot/telegram-troubleshooting"
+          }
+        ]
+      },
+      {
+        "title": "Analytics",
+        "links": [
+          {
+            "label": "Link Tracking & Analytics",
+            "url": "/link-tracking-and-analytics"
+          },
+          {
+            "label": "Card Views",
+            "url": "/link-tracking-and-analytics/card-views"
+          },
+          {
+            "label": "Link Clicks",
+            "url": "/link-tracking-and-analytics/link-clicks"
+          },
+          {
+            "label": "PDF Engagement",
+            "url": "/link-tracking-and-analytics/pdf-engagement"
+          },
+          {
+            "label": "WhatsApp Link Tracking",
+            "url": "/link-tracking-and-analytics/whatsapp-link-tracking"
+          },
+          {
+            "label": "Who Opened Your Card",
+            "url": "/link-tracking-and-analytics/who-opened-your-card"
+          },
+          {
+            "label": "Short-Link Analytics",
+            "url": "/link-tracking-and-analytics/short-link-analytics"
+          },
+          {
+            "label": "Analytics Dashboard",
+            "url": "/link-tracking-and-analytics/analytics-dashboard"
+          },
+          {
+            "label": "Contact Activity",
+            "url": "/link-tracking-and-analytics/contact-activity"
+          },
+          {
+            "label": "Accurate Click Counts",
+            "url": "/link-tracking-and-analytics/accurate-click-counts"
+          },
+          {
+            "label": "Engagement Signals",
+            "url": "/link-tracking-and-analytics/engagement-signals"
+          },
+          {
+            "label": "Measuring Follow-Up",
+            "url": "/link-tracking-and-analytics/measuring-follow-up"
+          },
+          {
+            "label": "Reading Your Analytics",
+            "url": "/link-tracking-and-analytics/reading-your-analytics"
+          },
+          {
+            "label": "Brochure Tracking",
+            "url": "/link-tracking-and-analytics/brochure-tracking"
+          },
+          {
+            "label": "Analytics For Teams",
+            "url": "/link-tracking-and-analytics/analytics-for-teams"
+          }
+        ]
+      },
+      {
+        "title": "Team & Security",
+        "links": [
+          {
+            "label": "Team & Security",
+            "url": "/team-and-security"
+          },
+          {
+            "label": "Roles & Permissions",
+            "url": "/team-and-security/roles-and-permissions"
+          },
+          {
+            "label": "Owner Role",
+            "url": "/team-and-security/owner-role"
+          },
+          {
+            "label": "Admin Role",
+            "url": "/team-and-security/admin-role"
+          },
+          {
+            "label": "Manager Role",
+            "url": "/team-and-security/manager-role"
+          },
+          {
+            "label": "Member Role",
+            "url": "/team-and-security/member-role"
+          },
+          {
+            "label": "Scan-Only Guests",
+            "url": "/team-and-security/scan-only-guests"
+          },
+          {
+            "label": "Two-Factor Authentication",
+            "url": "/team-and-security/two-factor-authentication"
+          },
+          {
+            "label": "Login Alerts",
+            "url": "/team-and-security/login-alerts"
+          },
+          {
+            "label": "Trusted Devices",
+            "url": "/team-and-security/trusted-devices"
+          },
+          {
+            "label": "Recovery Codes",
+            "url": "/team-and-security/recovery-codes"
+          },
+          {
+            "label": "Audit Logs",
+            "url": "/team-and-security/audit-logs"
+          },
+          {
+            "label": "Secret Encryption",
+            "url": "/team-and-security/secret-encryption"
+          },
+          {
+            "label": "White Label",
+            "url": "/team-and-security/white-label"
+          },
+          {
+            "label": "Custom Domains",
+            "url": "/team-and-security/custom-domains"
+          },
+          {
+            "label": "Compliance Checklist",
+            "url": "/team-and-security/compliance-checklist"
+          },
+          {
+            "label": "Consent",
+            "url": "/team-and-security/consent"
+          },
+          {
+            "label": "Shared Workspaces",
+            "url": "/team-and-security/shared-workspaces"
+          },
+          {
+            "label": "Onboarding Your Team",
+            "url": "/team-and-security/onboarding-your-team"
+          },
+          {
+            "label": "Security Best Practices",
+            "url": "/team-and-security/security-best-practices"
+          }
+        ]
+      },
+      {
+        "title": "Integrations",
+        "links": [
+          {
+            "label": "Integrations",
+            "url": "/integrations"
+          },
+          {
+            "label": "Telegram",
+            "url": "/integrations/telegram"
+          },
+          {
+            "label": "WhatsApp",
+            "url": "/integrations/whatsapp"
+          },
+          {
+            "label": "Gmail",
+            "url": "/integrations/gmail"
+          },
+          {
+            "label": "Outlook",
+            "url": "/integrations/outlook"
+          },
+          {
+            "label": "Google Contacts",
+            "url": "/integrations/google-contacts"
+          },
+          {
+            "label": "Google Maps",
+            "url": "/integrations/google-maps"
+          },
+          {
+            "label": "Razorpay & UPI",
+            "url": "/integrations/razorpay-and-upi"
+          },
+          {
+            "label": "Stripe",
+            "url": "/integrations/stripe"
+          },
+          {
+            "label": "Claude",
+            "url": "/integrations/claude"
+          },
+          {
+            "label": "OpenAI",
+            "url": "/integrations/openai"
+          },
+          {
+            "label": "Gemini",
+            "url": "/integrations/gemini"
+          },
+          {
+            "label": "DeepSeek",
+            "url": "/integrations/deepseek"
+          },
+          {
+            "label": "Grok",
+            "url": "/integrations/grok"
+          },
+          {
+            "label": "Azure",
+            "url": "/integrations/azure"
+          },
+          {
+            "label": "Zoho Mail",
+            "url": "/integrations/zoho-mail"
+          },
+          {
+            "label": "SendGrid",
+            "url": "/integrations/sendgrid"
+          },
+          {
+            "label": "Brevo",
+            "url": "/integrations/brevo"
+          },
+          {
+            "label": "Mailgun",
+            "url": "/integrations/mailgun"
+          },
+          {
+            "label": "Amazon SES",
+            "url": "/integrations/amazon-ses"
+          },
+          {
+            "label": "Resend",
+            "url": "/integrations/resend"
+          },
+          {
+            "label": "Any SMTP Host",
+            "url": "/integrations/any-smtp-host"
+          },
+          {
+            "label": "Webhooks",
+            "url": "/integrations/webhooks"
+          },
+          {
+            "label": "API",
+            "url": "/integrations/api"
+          },
+          {
+            "label": "CSV Import",
+            "url": "/integrations/csv-import"
+          }
+        ]
+      },
+      {
+        "title": "Use Cases",
+        "links": [
+          {
+            "label": "Use Cases",
+            "url": "/use-cases"
+          },
+          {
+            "label": "Real Estate",
+            "url": "/use-cases/real-estate"
+          },
+          {
+            "label": "Events & Expos",
+            "url": "/use-cases/events-and-expos"
+          },
+          {
+            "label": "Sales Teams",
+            "url": "/use-cases/sales-teams"
+          },
+          {
+            "label": "Agencies",
+            "url": "/use-cases/agencies"
+          },
+          {
+            "label": "Recruiters",
+            "url": "/use-cases/recruiters"
+          },
+          {
+            "label": "Consultants",
+            "url": "/use-cases/consultants"
+          },
+          {
+            "label": "Startup Founders",
+            "url": "/use-cases/startup-founders"
+          },
+          {
+            "label": "Doctors & Clinics",
+            "url": "/use-cases/doctors-and-clinics"
+          },
+          {
+            "label": "Insurance Agents",
+            "url": "/use-cases/insurance-agents"
+          },
+          {
+            "label": "Financial Advisors",
+            "url": "/use-cases/financial-advisors"
+          },
+          {
+            "label": "Manufacturers & Exporters",
+            "url": "/use-cases/manufacturers-and-exporters"
+          },
+          {
+            "label": "B2B Distributors",
+            "url": "/use-cases/b2b-distributors"
+          },
+          {
+            "label": "Event Organisers",
+            "url": "/use-cases/event-organisers"
+          },
+          {
+            "label": "Freelancers",
+            "url": "/use-cases/freelancers"
+          },
+          {
+            "label": "Lawyers",
+            "url": "/use-cases/lawyers"
+          },
+          {
+            "label": "Architects & Designers",
+            "url": "/use-cases/architects-and-designers"
+          },
+          {
+            "label": "Travel Agencies",
+            "url": "/use-cases/travel-agencies"
+          },
+          {
+            "label": "Hospitality",
+            "url": "/use-cases/hospitality"
+          },
+          {
+            "label": "Investors",
+            "url": "/use-cases/investors"
+          },
+          {
+            "label": "Chartered Accountants",
+            "url": "/use-cases/chartered-accountants"
+          },
+          {
+            "label": "IT Services",
+            "url": "/use-cases/it-services"
+          },
+          {
+            "label": "Marketing Teams",
+            "url": "/use-cases/marketing-teams"
+          },
+          {
+            "label": "Small Business Owners",
+            "url": "/use-cases/small-business-owners"
+          },
+          {
+            "label": "Education & Training",
+            "url": "/use-cases/education-and-training"
+          }
+        ]
+      },
+      {
+        "title": "Guides",
+        "links": [
+          {
+            "label": "Resources",
+            "url": "/resources"
+          },
+          {
+            "label": "Guides",
+            "url": "/resources/guides"
+          },
+          {
+            "label": "Getting Started",
+            "url": "/resources/guides/getting-started"
+          },
+          {
+            "label": "Your First Scan",
+            "url": "/resources/guides/your-first-scan"
+          },
+          {
+            "label": "Setting Up SMTP",
+            "url": "/resources/guides/setting-up-smtp"
+          },
+          {
+            "label": "Connecting Telegram",
+            "url": "/resources/guides/connecting-telegram"
+          },
+          {
+            "label": "Importing Contacts From CSV",
+            "url": "/resources/guides/importing-contacts-from-csv"
+          },
+          {
+            "label": "Creating Your Digital Card",
+            "url": "/resources/guides/creating-your-digital-card"
+          },
+          {
+            "label": "Inviting Your Team",
+            "url": "/resources/guides/inviting-your-team"
+          },
+          {
+            "label": "Enabling 2FA",
+            "url": "/resources/guides/enabling-2fa"
+          },
+          {
+            "label": "Setting Up Webhooks",
+            "url": "/resources/guides/setting-up-webhooks"
+          },
+          {
+            "label": "Trade-Show Playbook",
+            "url": "/resources/guides/trade-show-playbook"
+          },
+          {
+            "label": "Follow-Up Playbook",
+            "url": "/resources/guides/follow-up-playbook"
+          },
+          {
+            "label": "Visiting-Card Etiquette",
+            "url": "/resources/guides/visiting-card-etiquette"
+          },
+          {
+            "label": "Glossary",
+            "url": "/resources/glossary"
+          }
+        ]
+      },
+      {
+        "title": "Pricing",
+        "links": [
+          {
+            "label": "Pricing",
+            "url": "/pricing"
+          },
+          {
+            "label": "Free Plan",
+            "url": "/pricing/free-plan"
+          },
+          {
+            "label": "Starter Plan",
+            "url": "/pricing/starter-plan"
+          },
+          {
+            "label": "Professional Plan",
+            "url": "/pricing/professional-plan"
+          },
+          {
+            "label": "Business Plan",
+            "url": "/pricing/business-plan"
+          },
+          {
+            "label": "Enterprise Plan",
+            "url": "/pricing/enterprise-plan"
+          },
+          {
+            "label": "Compare Plans",
+            "url": "/pricing/compare-plans"
+          },
+          {
+            "label": "Billing & Payments",
+            "url": "/pricing/billing-and-payments"
+          },
+          {
+            "label": "14-Day Free Trial",
+            "url": "/pricing/14-day-free-trial"
+          },
+          {
+            "label": "Pricing FAQ",
+            "url": "/pricing/pricing-faq"
+          }
+        ]
+      },
+      {
+        "title": "Company",
+        "links": [
+          {
+            "label": "About eCard",
+            "url": "/about-ecard"
+          },
+          {
+            "label": "Contact",
+            "url": "/contact"
+          },
+          {
+            "label": "Contact Sales",
+            "url": "/contact-sales"
+          },
+          {
+            "label": "Why eCard",
+            "url": "/why-ecard"
+          },
+          {
+            "label": "How It Works",
+            "url": "/how-it-works"
+          },
+          {
+            "label": "Product Tour",
+            "url": "/product-tour"
+          },
+          {
+            "label": "Try A Sample Scan",
+            "url": "/try-a-sample-scan"
+          },
+          {
+            "label": "Get Started",
+            "url": "/get-started"
+          },
+          {
+            "label": "Explore All Pages",
+            "url": "/explore-all-pages"
+          }
+        ]
+      },
+      {
+        "title": "Meeting Memory",
+        "links": [
+          {
+            "label": "Meeting Memory",
+            "url": "/meeting-memory"
+          },
+          {
+            "label": "Where You Met",
+            "url": "/meeting-memory/where-you-met"
+          },
+          {
+            "label": "Meeting Locations",
+            "url": "/meeting-memory/meeting-locations"
+          },
+          {
+            "label": "Introductions",
+            "url": "/meeting-memory/introductions"
+          },
+          {
+            "label": "Meeting Context",
+            "url": "/meeting-memory/meeting-context"
+          },
+          {
+            "label": "Voice Notes",
+            "url": "/meeting-memory/voice-notes"
+          },
+          {
+            "label": "Voice Note Tips",
+            "url": "/meeting-memory/voice-note-tips"
+          },
+          {
+            "label": "AI Meeting Summaries",
+            "url": "/meeting-memory/ai-meeting-summaries"
+          },
+          {
+            "label": "Summary Examples",
+            "url": "/meeting-memory/summary-examples"
+          },
+          {
+            "label": "Searchable Memory",
+            "url": "/meeting-memory/searchable-memory"
+          },
+          {
+            "label": "Calendar & Meet Booking",
+            "url": "/meeting-memory/calendar-and-meet-booking"
+          },
+          {
+            "label": "Notes To Follow-Up",
+            "url": "/meeting-memory/notes-to-follow-up"
+          },
+          {
+            "label": "Prepare For Meetings",
+            "url": "/meeting-memory/prepare-for-meetings"
+          },
+          {
+            "label": "Memory For Teams",
+            "url": "/meeting-memory/memory-for-teams"
+          },
+          {
+            "label": "Relationship Timeline",
+            "url": "/meeting-memory/relationship-timeline"
+          }
+        ]
+      },
+      {
+        "title": "Help Center",
+        "links": [
+          {
+            "label": "Help Center",
+            "url": "/help-center"
+          },
+          {
+            "label": "FAQ",
+            "url": "/help-center/faq"
+          },
+          {
+            "label": "Account & Sign-In",
+            "url": "/help-center/account-and-sign-in"
+          },
+          {
+            "label": "Password Reset",
+            "url": "/help-center/password-reset"
+          },
+          {
+            "label": "Billing Help",
+            "url": "/help-center/billing-help"
+          },
+          {
+            "label": "Scanning Help",
+            "url": "/help-center/scanning-help"
+          },
+          {
+            "label": "Email Sending Help",
+            "url": "/help-center/email-sending-help"
+          },
+          {
+            "label": "Telegram Help",
+            "url": "/help-center/telegram-help"
+          },
+          {
+            "label": "Data & Privacy",
+            "url": "/help-center/data-and-privacy"
+          },
+          {
+            "label": "Contact Support",
+            "url": "/help-center/contact-support"
+          }
+        ]
+      },
+      {
+        "title": "Mobile",
+        "links": [
+          {
+            "label": "Mobile Experience",
+            "url": "/mobile-experience"
+          },
+          {
+            "label": "Scan From Your Phone",
+            "url": "/mobile-experience/scan-from-your-phone"
+          },
+          {
+            "label": "Share Your Card On Mobile",
+            "url": "/mobile-experience/share-your-card-on-mobile"
+          },
+          {
+            "label": "No App Needed",
+            "url": "/mobile-experience/no-app-needed"
+          },
+          {
+            "label": "Telegram On The Go",
+            "url": "/mobile-experience/telegram-on-the-go"
+          }
+        ]
+      },
+      {
+        "title": "About",
+        "links": [
+          {
+            "label": "About eCard",
+            "url": "/about-ecard"
+          },
+          {
+            "label": "Our Story",
+            "url": "/about-ecard/our-story"
+          },
+          {
+            "label": "Mission & Vision",
+            "url": "/about-ecard/mission-and-vision"
+          },
+          {
+            "label": "Our Values",
+            "url": "/about-ecard/our-values"
+          },
+          {
+            "label": "Leadership",
+            "url": "/about-ecard/leadership"
+          },
+          {
+            "label": "Our Team",
+            "url": "/about-ecard/our-team"
+          },
+          {
+            "label": "Locations",
+            "url": "/about-ecard/locations"
+          },
+          {
+            "label": "Awards & Recognition",
+            "url": "/about-ecard/awards-and-recognition"
+          }
+        ]
+      },
+      {
+        "title": "Products & Solutions",
+        "links": [
+          {
+            "label": "Products",
+            "url": "/products"
+          },
+          {
+            "label": "Services",
+            "url": "/services"
+          },
+          {
+            "label": "Solutions",
+            "url": "/solutions"
+          },
+          {
+            "label": "Industries",
+            "url": "/industries"
+          }
+        ]
+      },
+      {
+        "title": "Customers",
+        "links": [
+          {
+            "label": "Customers",
+            "url": "/customers"
+          },
+          {
+            "label": "Case Studies",
+            "url": "/case-studies"
+          },
+          {
+            "label": "Testimonials",
+            "url": "/testimonials"
+          },
+          {
+            "label": "Success Stories",
+            "url": "/success-stories"
+          }
+        ]
+      },
+      {
+        "title": "Resources",
+        "links": [
+          {
+            "label": "Resources",
+            "url": "/resources"
+          },
+          {
+            "label": "Blog",
+            "url": "/blog"
+          },
+          {
+            "label": "Insights",
+            "url": "/insights"
+          },
+          {
+            "label": "Guides Library",
+            "url": "/guides-library"
+          },
+          {
+            "label": "Reports",
+            "url": "/reports"
+          },
+          {
+            "label": "Whitepapers",
+            "url": "/whitepapers"
+          },
+          {
+            "label": "Webinars",
+            "url": "/webinars"
+          },
+          {
+            "label": "Events",
+            "url": "/events"
+          }
+        ]
+      },
+      {
+        "title": "Partners",
+        "links": [
+          {
+            "label": "Partners",
+            "url": "/partners"
+          },
+          {
+            "label": "Become A Partner",
+            "url": "/partners/become-a-partner"
+          },
+          {
+            "label": "Find A Partner",
+            "url": "/partners/find-a-partner"
+          }
+        ]
+      },
+      {
+        "title": "Vendors",
+        "links": [
+          {
+            "label": "Vendors",
+            "url": "/vendors"
+          },
+          {
+            "label": "Become A Vendor",
+            "url": "/vendors/become-a-vendor"
+          },
+          {
+            "label": "Vendor Requirements",
+            "url": "/vendors/vendor-requirements"
+          },
+          {
+            "label": "Vendor Policies",
+            "url": "/vendors/vendor-policies"
+          }
+        ]
+      },
+      {
+        "title": "Affiliates",
+        "links": [
+          {
+            "label": "Affiliates",
+            "url": "/affiliates"
+          },
+          {
+            "label": "Join The Affiliate Program",
+            "url": "/affiliates/join-the-affiliate-program"
+          },
+          {
+            "label": "Affiliate Terms",
+            "url": "/affiliates/affiliate-terms"
+          }
+        ]
+      },
+      {
+        "title": "Corporate",
+        "links": [
+          {
+            "label": "Careers",
+            "url": "/careers"
+          },
+          {
+            "label": "News",
+            "url": "/news"
+          },
+          {
+            "label": "Media",
+            "url": "/media"
+          },
+          {
+            "label": "Investors",
+            "url": "/investors"
+          },
+          {
+            "label": "Sustainability",
+            "url": "/sustainability"
+          },
+          {
+            "label": "ESG",
+            "url": "/esg"
+          },
+          {
+            "label": "CSR",
+            "url": "/csr"
+          },
+          {
+            "label": "Governance",
+            "url": "/governance"
+          }
+        ]
+      },
+      {
+        "title": "Trust & Security",
+        "links": [
+          {
+            "label": "Trust Centre",
+            "url": "/trust-centre"
+          },
+          {
+            "label": "Security",
+            "url": "/trust-centre/security"
+          },
+          {
+            "label": "Privacy",
+            "url": "/trust-centre/privacy"
+          },
+          {
+            "label": "Compliance",
+            "url": "/trust-centre/compliance"
+          },
+          {
+            "label": "Certifications",
+            "url": "/trust-centre/certifications"
+          },
+          {
+            "label": "Responsible Disclosure",
+            "url": "/trust-centre/responsible-disclosure"
+          }
+        ]
+      },
+      {
+        "title": "Feedback & Reporting",
+        "links": [
+          {
+            "label": "Feedback",
+            "url": "/feedback"
+          },
+          {
+            "label": "Complaints",
+            "url": "/feedback/complaints"
+          },
+          {
+            "label": "Speak Up",
+            "url": "/speak-up"
+          },
+          {
+            "label": "Anonymous Report",
+            "url": "/speak-up/anonymous-report"
+          },
+          {
+            "label": "Ethics Concerns",
+            "url": "/speak-up/ethics-concerns"
+          },
+          {
+            "label": "Workplace Concerns",
+            "url": "/speak-up/workplace-concerns"
+          },
+          {
+            "label": "Whistleblower",
+            "url": "/speak-up/whistleblower"
+          }
+        ]
+      },
+      {
+        "title": "Support",
+        "links": [
+          {
+            "label": "Support",
+            "url": "/support"
+          },
+          {
+            "label": "Help Centre",
+            "url": "/support/help-centre"
+          },
+          {
+            "label": "Support FAQ",
+            "url": "/support/support-faq"
+          },
+          {
+            "label": "Contact Support",
+            "url": "/support/contact-support"
+          }
+        ]
+      },
+      {
+        "title": "Contact",
+        "links": [
+          {
+            "label": "Contact",
+            "url": "/contact"
+          },
+          {
+            "label": "Contact Sales",
+            "url": "/contact-sales"
+          },
+          {
+            "label": "Sales Enquiries",
+            "url": "/contact/sales-enquiries"
+          },
+          {
+            "label": "Media Enquiries",
+            "url": "/contact/media-enquiries"
+          },
+          {
+            "label": "Partner Enquiries",
+            "url": "/contact/partner-enquiries"
+          },
+          {
+            "label": "Contact Locations",
+            "url": "/contact/contact-locations"
+          }
+        ]
+      },
+      {
+        "title": "Legal",
+        "links": [
+          {
+            "label": "Legal Centre",
+            "url": "/legal-centre"
+          },
+          {
+            "label": "Accessibility",
+            "url": "/legal-centre/accessibility"
+          },
+          {
+            "label": "Legal Notices",
+            "url": "/legal-centre/legal-notices"
+          },
+          {
+            "label": "Disclaimer",
+            "url": "/legal-centre/disclaimer"
+          },
+          {
+            "label": "Licenses",
+            "url": "/legal-centre/licenses"
+          },
+          {
+            "label": "Privacy Policy",
+            "url": "/legal-centre/privacy-policy"
+          },
+          {
+            "label": "Terms Of Service",
+            "url": "/legal-centre/terms-of-service"
+          },
+          {
+            "label": "Acceptable Use",
+            "url": "/legal-centre/acceptable-use"
+          },
+          {
+            "label": "Cookie Policy",
+            "url": "/legal-centre/cookie-policy"
+          },
+          {
+            "label": "Data Processing",
+            "url": "/legal-centre/data-processing"
+          }
+        ]
+      },
+      {
+        "title": "Customer Sites",
+        "links": [
+          {
+            "label": "Account",
+            "url": "/account"
+          },
+          {
+            "label": "Customer Portal",
+            "url": "/customer-portal"
+          },
+          {
+            "label": "Support Desk",
+            "url": "/support-desk"
+          },
+          {
+            "label": "Community",
+            "url": "/community"
+          },
+          {
+            "label": "Academy",
+            "url": "/academy"
+          },
+          {
+            "label": "Billing",
+            "url": "/billing"
+          },
+          {
+            "label": "Onboarding",
+            "url": "/onboarding"
+          },
+          {
+            "label": "Feedback Portal",
+            "url": "/feedback-portal"
+          }
+        ]
+      },
+      {
+        "title": "Business Sites",
+        "links": [
+          {
+            "label": "Partner Portal",
+            "url": "/partner-portal"
+          },
+          {
+            "label": "Vendor Portal",
+            "url": "/vendor-portal"
+          },
+          {
+            "label": "Affiliate Portal",
+            "url": "/affiliate-portal"
+          },
+          {
+            "label": "Resellers",
+            "url": "/resellers"
+          },
+          {
+            "label": "Marketplace",
+            "url": "/marketplace"
+          },
+          {
+            "label": "Procurement",
+            "url": "/procurement"
+          }
+        ]
+      },
+      {
+        "title": "Developer Sites",
+        "links": [
+          {
+            "label": "Developers",
+            "url": "/developers"
+          },
+          {
+            "label": "Docs",
+            "url": "/docs"
+          },
+          {
+            "label": "API Access",
+            "url": "/api-access"
+          },
+          {
+            "label": "Status",
+            "url": "/status"
+          },
+          {
+            "label": "Integrations Hub",
+            "url": "/integrations-hub"
+          },
+          {
+            "label": "Sandbox",
+            "url": "/sandbox"
+          },
+          {
+            "label": "Labs",
+            "url": "/labs"
+          },
+          {
+            "label": "Changelog",
+            "url": "/changelog"
+          }
+        ]
+      },
+      {
+        "title": "Reporting Sites",
+        "links": [
+          {
+            "label": "Speak-Up Site",
+            "url": "/speak-up-site"
+          },
+          {
+            "label": "Ethics Site",
+            "url": "/ethics-site"
+          },
+          {
+            "label": "Complaints Site",
+            "url": "/complaints-site"
+          },
+          {
+            "label": "Surveys",
+            "url": "/surveys"
+          }
+        ]
+      },
+      {
+        "title": "Corporate Sites",
+        "links": [
+          {
+            "label": "Careers Site",
+            "url": "/careers-site"
+          },
+          {
+            "label": "Trust Site",
+            "url": "/trust-site"
+          },
+          {
+            "label": "Media Site",
+            "url": "/media-site"
+          },
+          {
+            "label": "Investors Site",
+            "url": "/investors-site"
+          },
+          {
+            "label": "Sustainability Site",
+            "url": "/sustainability-site"
+          }
+        ]
+      },
+      {
+        "title": "Deals",
+        "links": [
+          {
+            "label": "Black Friday",
+            "url": "/black-friday"
+          },
+          {
+            "label": "Cyber Monday",
+            "url": "/cyber-monday"
+          },
+          {
+            "label": "11.11 Singles' Day",
+            "url": "/11-11-singles-day"
+          },
+          {
+            "label": "Christmas",
+            "url": "/christmas"
+          },
+          {
+            "label": "New Year",
+            "url": "/new-year"
+          },
+          {
+            "label": "Boxing Day",
+            "url": "/boxing-day"
+          },
+          {
+            "label": "Year-End Clearance",
+            "url": "/year-end-clearance"
+          },
+          {
+            "label": "Easter",
+            "url": "/easter"
+          },
+          {
+            "label": "Valentine's Day",
+            "url": "/valentines-day"
+          },
+          {
+            "label": "Summer Sale",
+            "url": "/summer-sale"
+          },
+          {
+            "label": "Back To Business",
+            "url": "/back-to-business"
+          },
+          {
+            "label": "Spring Sale",
+            "url": "/spring-sale"
+          },
+          {
+            "label": "Anniversary",
+            "url": "/anniversary"
+          },
+          {
+            "label": "Founders' Day",
+            "url": "/founders-day"
+          },
+          {
+            "label": "Flash Sale",
+            "url": "/flash-sale"
+          },
+          {
+            "label": "Lifetime Deal",
+            "url": "/lifetime-deal"
+          },
+          {
+            "label": "Startup & Small Business",
+            "url": "/startup-and-small-business"
+          },
+          {
+            "label": "World Productivity Day",
+            "url": "/world-productivity-day"
+          },
+          {
+            "label": "Halloween",
+            "url": "/halloween"
+          },
+          {
+            "label": "Secret Deal",
+            "url": "/secret-deal"
+          }
+        ]
+      }
+    ],
+    "cards": [
+      {
+        "title": "AI Card Scanning",
+        "subtitle": "Your model, reviewed before saving",
+        "badge": "Scan",
+        "url": "/ai-card-scanning"
+      },
+      {
+        "title": "Trust Centre",
+        "subtitle": "2FA, audit log, encrypted keys",
+        "badge": "Secure",
+        "url": "/trust-centre"
+      },
+      {
+        "title": "Help Centre",
+        "subtitle": "Guides and answers",
+        "badge": "Support",
+        "url": "/support/help-centre"
+      },
+      {
+        "title": "Pricing",
+        "subtitle": "Free plan · 14-day trial",
+        "badge": "Plans",
+        "url": "/pricing"
+      }
+    ],
+    "payment_groups": [
+      {
+        "title": "We Accept",
+        "items": [
+          {
+            "label": "UPI"
+          },
+          {
+            "label": "Visa"
+          },
+          {
+            "label": "Mastercard"
+          },
+          {
+            "label": "Net banking"
+          },
+          {
+            "label": "Wallets"
+          },
+          {
+            "label": "EMI"
+          }
+        ]
+      }
+    ],
+    "badges": [
+      "Every visiting card scanned by the AI you choose",
+      "Follow-ups by email and WhatsApp in three languages",
+      "Remember where you met and who introduced you",
+      "Works in any phone browser, no app to install"
+    ],
+    "cta": {
+      "button": {
+        "label": "Talk To Sales",
+        "url": "/contact-sales"
+      }
+    }
+  },
+  "layout": {
+    "header": {
+      "colors": {
+        "background": "#f6f4fa",
+        "text": "#16132a",
+        "link": "#16132a",
+        "topbar": "#0f0b1f",
+        "topbar_text": "#ffffff"
+      }
+    },
+    "footer": {
+      "colors": {
+        "background": "#0f0b1f",
+        "text": "#9ba3b4",
+        "heading": "#ffffff",
+        "link": "#c9cfdb"
+      },
+      "place": {
+        "cards": "brand",
+        "socials": "brand",
+        "badges": "col:Why eCard",
+        "cta": "col:Why eCard",
+        "legal": "bottom",
+        "copyright": "center"
+      },
+      "brand_order": [
+        "desc",
+        "socials",
+        "cards"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "slug": "privacy",
+      "title": "Privacy Policy",
+      "mode": "link",
+      "url": "/legal-centre/privacy-policy"
+    },
+    {
+      "slug": "terms",
+      "title": "Terms Of Service",
+      "mode": "link",
+      "url": "/legal-centre/terms-of-service"
+    },
+    {
+      "slug": "cookie",
+      "title": "Cookie Policy",
+      "mode": "link",
+      "url": "/legal-centre/cookie-policy"
+    },
+    {
+      "slug": "acceptable-use",
+      "title": "Acceptable Use",
+      "mode": "link",
+      "url": "/legal-centre/acceptable-use"
+    },
+    {
+      "slug": "data-processing",
+      "title": "Data Processing",
+      "mode": "link",
+      "url": "/legal-centre/data-processing"
+    },
+    {
+      "slug": "disclaimer",
+      "title": "Disclaimer",
+      "mode": "link",
+      "url": "/legal-centre/disclaimer"
+    }
+  ]
+}

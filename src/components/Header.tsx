@@ -11,6 +11,12 @@ import { Icon } from "./Icon";
 import { NAV } from "./nav";
 import { ThemeToggle } from "./ThemeToggle";
 import { SITE } from "@/content/site";
+import { isPlaceholder, useSiteContent, type MdLink } from "@/lib/md";
+
+/** Built-in header buttons (Master Dashboard can replace them; [] hides them all). */
+const BUILT_IN_BUTTONS: MdLink[] = [{ label: "Sign In", url: SITE.signIn, plain: true }, { label: "Start Free", url: SITE.signUp, primary: true }];
+const MdA = ({ l, className, children }: { l: MdLink; className?: string; children?: React.ReactNode }) =>
+  l.url ? <a href={l.url} className={className} {...(l.new_tab && { target: "_blank", rel: "noopener noreferrer" })}>{children ?? l.label}</a> : <span className={className}>{children ?? l.label}</span>;
 
 const isCurrent = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
@@ -21,6 +27,10 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
   const [search, setSearch] = useState(false);
   const pathname = usePathname();
   const ref = useRef<HTMLElement>(null);
+  // Header content from Master Dashboard (Site content → Header), else the built-in header.
+  const h = useSiteContent().header ?? {};
+  const buttons = h.buttons ?? BUILT_IN_BUTTONS;
+  const mdNav = h.nav;
 
   // Close menus on navigation (state adjusted during render, per React docs), outside click and Escape.
   const [lastPath, setLastPath] = useState(pathname);
@@ -54,13 +64,35 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
 
   return (
     <header className="site-header" ref={ref}>
-      <Link href="/new-telegram-bot" className="hdr-announce">
-        <span className="mr-2 rounded-full bg-brand-600 px-2 py-0.5 font-semibold text-white">New</span>
-        Telegram bot: snap a card, it&apos;s saved and emailed <ArrowRight className="inline size-3" aria-hidden />
-      </Link>
+      {h.topbar && !isPlaceholder(h.topbar.text) ? (
+        <MdA l={h.topbar.link ?? { label: "" }} className="hdr-announce">
+          {h.topbar.text}{h.topbar.link?.label && <> {h.topbar.link.label}</>} <ArrowRight className="inline size-3" aria-hidden />
+        </MdA>
+      ) : (
+        <Link href="/new-telegram-bot" className="hdr-announce">
+          <span className="mr-2 rounded-full bg-brand-600 px-2 py-0.5 font-semibold text-white">New</span>
+          Telegram bot: snap a card, it&apos;s saved and emailed <ArrowRight className="inline size-3" aria-hidden />
+        </Link>
+      )}
       <div className="nav-wrap">
         <Logo />
         <nav aria-label="Primary" className="contents">
+          {mdNav ? (
+            <ul className="nav">
+              {mdNav.map((n) => n.children?.length ? (
+                <li key={n.label} className="mega-host" data-open={open === n.label ? "" : undefined}>
+                  <button type="button" className="nav-link" aria-expanded={open === n.label} aria-haspopup="true" onClick={() => setOpen(open === n.label ? null : n.label)}>
+                    {n.label} <ChevronDown aria-hidden />
+                  </button>
+                  <div className="mega" style={{ width: "min(960px, 100vw - 32px)" }}>
+                    <ul className="mega-cols" style={{ "--cols": 3 } as CSSProperties}>
+                      {n.children.map((c) => <li key={c.label} className="mg"><MdA l={c} className="!flex rounded-xl !px-2 !py-2.5 font-semibold text-ink-950 hover:bg-[var(--brand-soft)]" /></li>)}
+                    </ul>
+                  </div>
+                </li>
+              ) : <li key={n.label}><MdA l={n} className={`nav-link${n.url && isCurrent(pathname, n.url) ? " current" : ""}`} /></li>)}
+            </ul>
+          ) : (
           <ul className="nav">
             <li>
               <Link href="/" className={`nav-link${pathname === "/" ? " current" : ""}`}>Home</Link>
@@ -106,20 +138,20 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
               <Link href="/pricing" className={`nav-link${isCurrent(pathname, "/pricing") ? " current" : ""}`}>Pricing</Link>
             </li>
           </ul>
+          )}
         </nav>
         <div className="nav-actions">
           <button type="button" className="hdr-search hidden md:inline-flex" onClick={() => { setOpen(null); setSearch(true); }} aria-label="Search the site" aria-keyshortcuts="/">
-            <Search aria-hidden /> <span>Search</span> <kbd>/</kbd>
+            <Search aria-hidden /> <span>{h.search_placeholder && !isPlaceholder(h.search_placeholder) ? h.search_placeholder : "Search"}</span> <kbd>/</kbd>
           </button>
           <button type="button" className="icon-btn md:hidden" onClick={() => setSearch(true)} aria-label="Search the site">
             <Search aria-hidden />
           </button>
           <ThemeToggle />
           <Link href="/contact" className="hdr-contact hidden 2xl:inline-flex">Contact</Link>
-          <a href={SITE.signIn} className="hdr-login hidden xl:inline-flex">Sign In</a>
-          <a href={SITE.signUp} className="hdr-cta hidden sm:inline-flex">
-            Start Free <span className="hdr-cta-ic"><ArrowRight aria-hidden /></span>
-          </a>
+          {buttons.map((b) => b.primary
+            ? <MdA key={b.label} l={b} className="hdr-cta hidden sm:inline-flex">{b.label} <span className="hdr-cta-ic"><ArrowRight aria-hidden /></span></MdA>
+            : <MdA key={b.label} l={b} className="hdr-login hidden xl:inline-flex" />)}
           <button type="button" className="icon-btn xl:hidden" aria-label="Open menu" aria-expanded={mobile} onClick={() => setMobile(true)}>
             <Menu aria-hidden />
           </button>
@@ -137,6 +169,12 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
               </button>
             </div>
             <nav aria-label="Mobile" className="space-y-1.5 p-3">
+              {mdNav ? mdNav.map((n) => n.children?.length ? (
+                <details key={n.label} className="m-group">
+                  <summary>{n.label} <ChevronDown aria-hidden /></summary>
+                  <ul className="px-2 pb-2">{n.children.map((c) => <li key={c.label}><MdA l={c} /></li>)}</ul>
+                </details>
+              ) : <MdA key={n.label} l={n} className="m-group block px-3.5 py-2.75 font-bold text-ink-950" />) : <>
               <Link href="/" className="m-group block px-3.5 py-2.75 font-bold text-ink-950">Home</Link>
               {NAV.map((g) => (
                 <details key={g.label} className="m-group">
@@ -157,10 +195,10 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
                 </details>
               ))}
               <Link href="/pricing" className="m-group block px-3.5 py-2.75 font-bold text-ink-950">Pricing</Link>
+              </>}
               <Link href="/contact" className="m-group block px-3.5 py-2.75 font-bold text-ink-950">Contact</Link>
               <div className="grid grid-cols-2 gap-2 pt-2">
-                <a href={SITE.signIn} className="btn-ghost">Sign In</a>
-                <a href={SITE.signUp} className="btn-primary">Start Free</a>
+                {buttons.map((b) => <MdA key={b.label} l={b} className={b.primary ? "btn-primary" : "btn-ghost"} />)}
               </div>
             </nav>
           </div>

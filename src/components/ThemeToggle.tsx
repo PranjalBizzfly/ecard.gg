@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
+import { mdSetMode } from "@/lib/md";
 
 /** Reads the current theme from the <html> class (set before paint by the inline script in layout). */
 function subscribe(cb: () => void) {
@@ -19,6 +20,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     const next = !dark;
     document.documentElement.classList.toggle("dark", next);
     try { localStorage.setItem("theme", next ? "dark" : "light"); } catch { /* storage unavailable */ }
+    mdSetMode(next);
   };
 
   return (

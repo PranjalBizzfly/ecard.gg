@@ -1,7 +1,7 @@
 import {
   ScanLine, Users, IdCard, QrCode, Mail, MessageCircle, Send, Brain, Mic, CalendarDays, BarChart3,
   Link2, ShieldCheck, KeyRound, Lock, Globe, Webhook, Code2, Upload, Download, Search, Tag, Merge,
-  Archive, Ban, MapPin, Zap, Building2, Briefcase, Phone, Layers, Settings, Check, FileText, Clock,
+  Archive, Ban, MapPin, Zap, Building2, Briefcase, Phone, Layers, Settings, Check, FileText, Clock, LayoutGrid,
   Sparkles, Eye, Bell, Smartphone, BookOpen, HelpCircle, IndianRupee, Palette, Server, type LucideIcon,
 } from "lucide-react";
 import type { IconName } from "@/content/types";
@@ -13,7 +13,7 @@ const MAP: Record<IconName, LucideIcon> = {
   search: Search, tag: Tag, merge: Merge, archive: Archive, ban: Ban, map: MapPin, zap: Zap,
   building: Building2, briefcase: Briefcase, phone: Phone, layers: Layers, settings: Settings, check: Check,
   file: FileText, clock: Clock, sparkles: Sparkles, eye: Eye, bell: Bell, smartphone: Smartphone,
-  book: BookOpen, help: HelpCircle, rupee: IndianRupee, palette: Palette, server: Server,
+  book: BookOpen, help: HelpCircle, rupee: IndianRupee, palette: Palette, server: Server, grid: LayoutGrid,
 };
 
 export function Icon({ name, className = "size-5" }: { name?: IconName; className?: string }) {

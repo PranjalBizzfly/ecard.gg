@@ -4,7 +4,7 @@ export type IconName =
   | "code" | "upload" | "download" | "search" | "tag" | "merge" | "archive" | "ban"
   | "map" | "zap" | "building" | "briefcase" | "phone" | "layers" | "settings"
   | "check" | "file" | "clock" | "sparkles" | "eye" | "bell" | "smartphone" | "book"
-  | "help" | "rupee" | "palette" | "server";
+  | "help" | "rupee" | "palette" | "server" | "grid";
 
 /** Visual mock rendered next to a page hero. All mocks display sample data only. */
 export type VisualKey =

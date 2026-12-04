@@ -9,6 +9,8 @@ import { HeroMock, isPhoneMock, mockKindOf } from "./HeroMock";
 import { JsonLd } from "./JsonLd";
 import { getExtra, isFormExtra } from "./extras";
 import { toTitleCase } from "@/lib/text";
+import { MdLegal } from "./md/MdLegal";
+import { LEGAL_SLUGS } from "@/lib/md-legal";
 
 /** Map our content variants/categories onto the reference spec's page types (§5.13). */
 function layoutOf(page: PageDef) {
@@ -107,7 +109,9 @@ export function PageView({ page }: { page: PageDef }) {
                 <div className="mt-6">{extra}</div>
               </section>
             )}
-            {page.sections.map((s, i) => <SectionBlock key={i} s={s} index={i} />)}
+            {LEGAL_SLUGS[page.slug]
+              ? <MdLegal route={page.slug}>{page.sections.map((s, i) => <SectionBlock key={i} s={s} index={i} />)}</MdLegal>
+              : page.sections.map((s, i) => <SectionBlock key={i} s={s} index={i} />)}
             {page.id === "help/faq" && <FaqList faqs={VERIFIED_FAQS} heading="The Questions People Ask Most" />}
             {page.faqs && page.faqs.length > 0 && <FaqList id="faqs" faqs={page.faqs} heading={page.id === "help/faq" ? "More Questions" : "Questions"} />}
           </article>
