@@ -6,7 +6,8 @@ import { ALL_PAGES, OLD_TO_NEW } from "@/content/registry";
  * paths, which forces a 200 status (a soft 404). Proxy runs before rendering, so
  * it serves the branded 404 page with a real 404 status for any unplanned path.
  */
-const KNOWN = new Set(ALL_PAGES.map((p) => (p.slug ? `/${p.slug}` : "/")));
+// Pages with their own route files (not in the content registry) are listed here too.
+const KNOWN = new Set([...ALL_PAGES.map((p) => (p.slug ? `/${p.slug}` : "/")), "/pricing", "/our-other-products"]);
 /** Legacy short URLs -> current title-based URLs (permanent redirect). */
 const LEGACY = new Map([...OLD_TO_NEW].filter(([o, n]) => o !== n).map(([o, n]) => [`/${o}`, `/${n}`]));
 const NOT_FOUND_PATH = "/__not-found";
