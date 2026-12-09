@@ -6,6 +6,7 @@ export const PLAN: Record<CategoryKey, [string, string][]> = {
     ["", "Home"], ["about", "About eCard"], ["contact", "Contact"], ["contact-sales", "Contact Sales"],
     ["why-ecard", "Why eCard"], ["how-it-works", "How It Works"], ["product-tour", "Product Tour"],
     ["sample-scan", "Try A Sample Scan"], ["get-started", "Get Started"], ["site-index", "Site Index"],
+    ["ecard", "Discover eCard"], ["ama", "Ask Me Anything"],
   ],
   platform: [
     ["platform", "Platform Overview"], ["platform/ai-visiting-card-crm", "AI Visiting-Card CRM"],
@@ -157,6 +158,7 @@ export const PLAN: Record<CategoryKey, [string, string][]> = {
     ["pricing", "Pricing"], ["pricing/free", "Free Plan"], ["pricing/starter", "Starter Plan"], ["pricing/professional", "Professional Plan"],
     ["pricing/business", "Business Plan"], ["pricing/enterprise", "Enterprise Plan"], ["pricing/compare-plans", "Compare Plans"],
     ["pricing/billing-and-payments", "Billing & Payments"], ["pricing/free-trial", "14-Day Free Trial"], ["pricing/faq", "Pricing FAQ"],
+    ["pricing/fair-price-guarantee", "Fair Price Guarantee"],
   ],
   mobile: [
     ["mobile", "Mobile Experience"], ["mobile/scan-from-your-phone", "Scan From Your Phone"],

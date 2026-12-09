@@ -26,6 +26,13 @@ const nextConfig: NextConfig = {
       { source: "/legal/privacy", destination: "/legal-centre/privacy-policy", permanent: true },
       { source: "/legal/cookies", destination: "/legal-centre/cookie-policy", permanent: true },
       { source: "/legal/dpa", destination: "/legal-centre/data-processing", permanent: true },
+      // Kit-style addresses for the Awards page → the site's existing Awards & Recognition page
+      { source: "/recognition", destination: "/about-ecard/awards-and-recognition", permanent: true },
+      { source: "/company/recognition", destination: "/about-ecard/awards-and-recognition", permanent: true },
+      { source: "/fair-price-guarantee", destination: "/pricing/fair-price-guarantee", permanent: true },
+      // Directory-style names → the existing Integrations Directory
+      { source: "/apps", destination: "/integrations", permanent: true },
+      { source: "/apps-directory", destination: "/integrations", permanent: true },
     ];
   },
 };

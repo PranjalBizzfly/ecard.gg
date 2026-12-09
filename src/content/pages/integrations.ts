@@ -121,7 +121,7 @@ export const pages: PageDef[] = [
       { q: "Does the bot send emails automatically?", a: "The bot shows a Send button. Intro emails go from your own SMTP mailbox, so a mailbox needs to be connected first." },
       { q: "Is Telegram included on Free?", a: "Yes. The Telegram scanning bot is part of the base feature set on every plan." },
     ],
-    related: ["features/telegram-bot", "features/telegram-bot/connect-workspace", "resources/guides/connecting-telegram", "mobile/telegram-on-the-go"],
+    related: ["features/telegram-bot", "features/telegram-bot/connect-workspace", "resources/guides/connecting-telegram", "mobile/telegram-on-the-go", "integrations"],
     source: "mixed",
   },
   {
@@ -176,7 +176,7 @@ export const pages: PageDef[] = [
       { q: "Which languages are supported?", a: "English, Hindi and Marathi." },
       { q: "Does eCard send WhatsApp messages without me?", a: "No. eCard writes the message and opens it in WhatsApp in one tap; you send it." },
     ],
-    related: ["features/whatsapp-follow-ups", "features/outreach/one-tap-whatsapp", "features/outreach/whatsapp-marathi", "features/link-tracking/whatsapp-link-tracking"],
+    related: ["features/whatsapp-follow-ups", "features/outreach/one-tap-whatsapp", "features/outreach/whatsapp-marathi", "features/link-tracking/whatsapp-link-tracking", "integrations"],
     source: "mixed",
   },
   {
@@ -232,7 +232,7 @@ export const pages: PageDef[] = [
       { q: "Will intros appear in my Gmail Sent folder?", a: "eCard’s site does not state this. Behaviour depends on how SMTP sending is handled; send yourself a test to check." },
       { q: "Can I stop an email before it sends?", a: "Yes. You preview the draft, and you can edit or cancel during the 5 seconds before it sends." },
     ],
-    related: ["integrations/smtp", "integrations/outlook", "features/outreach/five-second-send", "resources/guides/setting-up-smtp"],
+    related: ["integrations/smtp", "integrations/outlook", "features/outreach/five-second-send", "resources/guides/setting-up-smtp", "integrations"],
     source: "mixed",
   },
   {
@@ -287,7 +287,7 @@ export const pages: PageDef[] = [
       { q: "Can my whole team use Outlook?", a: "Intros send from your own SMTP mailbox. eCard’s site does not detail per-member mailbox setup, so check workspace settings." },
       { q: "Are my SMTP credentials stored safely?", a: "eCard states SMTP passwords are encrypted with AES-256-GCM." },
     ],
-    related: ["integrations/gmail", "integrations/smtp", "features/outreach/email-providers", "features/team-security/secret-encryption"],
+    related: ["integrations/gmail", "integrations/smtp", "features/outreach/email-providers", "features/team-security/secret-encryption", "integrations"],
     source: "mixed",
   },
   {
@@ -343,7 +343,7 @@ export const pages: PageDef[] = [
       { q: "Is Google Contacts sync on the Free plan?", a: "No. It starts on Starter at ₹299 per month." },
       { q: "Does sync go both ways?", a: "eCard’s site does not say. Check the sync settings in your workspace." },
     ],
-    related: ["features/contact-management/google-contacts-sync", "features/contact-management/duplicate-merge", "pricing/starter", "integrations/csv-import"],
+    related: ["features/contact-management/google-contacts-sync", "features/contact-management/duplicate-merge", "pricing/starter", "integrations/csv-import", "integrations"],
     source: "mixed",
   },
   {
@@ -396,7 +396,7 @@ export const pages: PageDef[] = [
       { q: "Is the Maps check available on every plan?", a: "It is part of AI scanning, which is in the base feature set on every plan." },
       { q: "Will it change the address automatically?", a: "eCard’s site does not say. Treat it as a check and confirm the address during review." },
     ],
-    related: ["features/ai-card-scanning/address-verification", "features/ai-card-scanning/confidence-scores", "features/ai-card-scanning/manual-review", "features/meeting-memory/meeting-locations"],
+    related: ["features/ai-card-scanning/address-verification", "features/ai-card-scanning/confidence-scores", "features/ai-card-scanning/manual-review", "features/meeting-memory/meeting-locations", "integrations"],
     source: "mixed",
   },
   {
@@ -450,7 +450,7 @@ export const pages: PageDef[] = [
       { q: "Can I get a GST invoice?", a: "GST is applied where applicable. eCard’s site does not describe the invoice format; contact sales@bizzfly.com for billing questions." },
       { q: "Is EMI available?", a: "EMI is listed as a payment option in India, subject to what your bank or card supports." },
     ],
-    related: ["pricing/billing-and-payments", "integrations/stripe", "pricing", "help/billing"],
+    related: ["pricing/billing-and-payments", "integrations/stripe", "pricing", "help/billing", "integrations"],
     source: "verified",
   },
   {
@@ -504,7 +504,7 @@ export const pages: PageDef[] = [
       { q: "Which currency will I be charged in?", a: "Prices are listed in INR; local currency is shown at checkout for supported countries." },
       { q: "Can international customers pay by UPI?", a: "International customers pay by card. UPI and other local methods are for India." },
     ],
-    related: ["integrations/razorpay-upi", "pricing/billing-and-payments", "pricing/free-trial", "help/billing"],
+    related: ["integrations/razorpay-upi", "pricing/billing-and-payments", "pricing/free-trial", "help/billing", "integrations"],
     source: "verified",
   },
   {
@@ -558,7 +558,7 @@ export const pages: PageDef[] = [
       { q: "Do I need my own Anthropic key?", a: "eCard lets you bring your own key. The site does not detail whether a built-in key is provided, so check your workspace." },
       { q: "Can I switch from Claude later?", a: "Yes: model choice is yours, and eCard supports several providers." },
     ],
-    related: ["platform/bring-your-own-ai", "features/ai-card-scanning/choosing-a-model", "features/ai-card-scanning/bring-your-own-key", "integrations/openai"],
+    related: ["platform/bring-your-own-ai", "features/ai-card-scanning/choosing-a-model", "features/ai-card-scanning/bring-your-own-key", "integrations/openai", "integrations"],
     source: "mixed",
   },
   {
@@ -605,7 +605,7 @@ export const pages: PageDef[] = [
       { q: "Is my key safe?", a: "eCard states API keys are encrypted with AES-256-GCM." },
       { q: "What happens if my key runs out of credit?", a: "If you have a key pool, eCard can fail over to another key. Otherwise, top up with your provider." },
     ],
-    related: ["integrations/claude", "integrations/gemini", "features/ai-card-scanning/key-pool", "features/ai-card-scanning/handling-rate-limits"],
+    related: ["integrations/claude", "integrations/gemini", "features/ai-card-scanning/key-pool", "features/ai-card-scanning/handling-rate-limits", "integrations"],
     source: "mixed",
   },
   {
@@ -650,7 +650,7 @@ export const pages: PageDef[] = [
       { q: "Is Gemini available on the Free plan?", a: "AI scanning is in the base set on every plan, and Gemini is one of the selectable models." },
       { q: "Which Gemini versions are supported?", a: "eCard’s site does not list versions. Check the model options in your workspace." },
     ],
-    related: ["integrations/openai", "integrations/deepseek", "features/ai-card-scanning/ai-model-selection", "platform/bring-your-own-ai"],
+    related: ["integrations/openai", "integrations/deepseek", "features/ai-card-scanning/ai-model-selection", "platform/bring-your-own-ai", "integrations"],
     source: "mixed",
   },
   {
@@ -696,7 +696,7 @@ export const pages: PageDef[] = [
       { q: "Is DeepSeek on every plan?", a: "AI scanning is included on every plan. Model choice is yours." },
       { q: "Does eCard document DeepSeek setup?", a: "The site names DeepSeek but does not publish setup steps. Follow the AI settings in your workspace." },
     ],
-    related: ["integrations/grok", "integrations/claude", "features/ai-card-scanning/choosing-a-model", "features/ai-card-scanning/accuracy-and-review"],
+    related: ["integrations/grok", "integrations/claude", "features/ai-card-scanning/choosing-a-model", "features/ai-card-scanning/accuracy-and-review", "integrations"],
     source: "mixed",
   },
   {
@@ -743,7 +743,7 @@ export const pages: PageDef[] = [
       { q: "Can I use Grok and another model together?", a: "eCard supports a key pool with failover. Whether a pool can mix providers isn’t stated; check your workspace." },
       { q: "Does Grok cost extra on eCard?", a: "eCard doesn’t list a model surcharge. Usage on your own key is billed by your provider." },
     ],
-    related: ["integrations/deepseek", "integrations/azure", "features/ai-card-scanning/key-rotation-failover", "platform/bring-your-own-ai"],
+    related: ["integrations/deepseek", "integrations/azure", "features/ai-card-scanning/key-rotation-failover", "platform/bring-your-own-ai", "integrations"],
     source: "mixed",
   },
   {
@@ -789,7 +789,7 @@ export const pages: PageDef[] = [
       { q: "Is Azure the same as a custom endpoint?", a: "eCard lists them separately in its FAQ. The site does not explain the difference in setup." },
       { q: "Is Azure only for Enterprise?", a: "eCard does not tie AI providers to plans on its site; AI scanning is on every plan." },
     ],
-    related: ["features/ai-card-scanning/custom-ai-endpoints", "features/team-security/secret-encryption", "integrations/openai", "pricing/enterprise"],
+    related: ["features/ai-card-scanning/custom-ai-endpoints", "features/team-security/secret-encryption", "integrations/openai", "pricing/enterprise", "integrations"],
     source: "mixed",
   },
   {
@@ -835,7 +835,7 @@ export const pages: PageDef[] = [
       { q: "Is Zoho Mail free to use with eCard?", a: "Email outreach from your own mailbox is in the base set on every plan. Zoho’s own plan terms apply to your mailbox." },
       { q: "Does eCard support Zoho CRM?", a: "eCard names Zoho as an email provider. It does not list Zoho CRM as an integration." },
     ],
-    related: ["integrations/smtp", "integrations/gmail", "features/outreach/send-from-your-own-address", "resources/guides/setting-up-smtp"],
+    related: ["integrations/smtp", "integrations/gmail", "features/outreach/send-from-your-own-address", "resources/guides/setting-up-smtp", "integrations"],
     source: "mixed",
   },
   {
@@ -880,7 +880,7 @@ export const pages: PageDef[] = [
       { q: "Will SendGrid tracking pixels be added?", a: "That depends on your SendGrid settings, not eCard. eCard has its own tracking for card, PDF and WhatsApp link opens." },
       { q: "Do I need a paid SendGrid plan?", a: "That’s set by SendGrid. Check their limits against your expected volume." },
     ],
-    related: ["integrations/mailgun", "integrations/amazon-ses", "features/outreach/email-deliverability", "features/events-expos/after-the-show"],
+    related: ["integrations/mailgun", "integrations/amazon-ses", "features/outreach/email-deliverability", "features/events-expos/after-the-show", "integrations"],
     source: "mixed",
   },
   {
@@ -925,7 +925,7 @@ export const pages: PageDef[] = [
       { q: "Does eCard add scanned contacts to Brevo lists?", a: "eCard’s site only names Brevo as an email-sending provider. It doesn’t describe list syncing." },
       { q: "Is Brevo on every plan?", a: "Email outreach from your own mailbox is in the base set on every plan." },
     ],
-    related: ["integrations/sendgrid", "integrations/resend", "platform/compliance-tools", "features/outreach/follow-up-etiquette"],
+    related: ["integrations/sendgrid", "integrations/resend", "platform/compliance-tools", "features/outreach/follow-up-etiquette", "integrations"],
     source: "mixed",
   },
   {
@@ -971,7 +971,7 @@ export const pages: PageDef[] = [
       { q: "Which Mailgun region should I use?", a: "Use the region where your Mailgun domain was created; the SMTP host differs by region." },
       { q: "Can I edit an intro before Mailgun sends it?", a: "Yes. eCard gives you a preview and 5 seconds to edit or cancel before sending." },
     ],
-    related: ["integrations/sendgrid", "integrations/smtp", "features/outreach/edit-and-cancel-emails", "features/outreach/email-deliverability"],
+    related: ["integrations/sendgrid", "integrations/smtp", "features/outreach/edit-and-cancel-emails", "features/outreach/email-deliverability", "integrations"],
     source: "mixed",
   },
   {
@@ -1026,7 +1026,7 @@ export const pages: PageDef[] = [
       { q: "Why aren’t my intros arriving from SES?", a: "Most often the SES account is still in sandbox mode, or the domain isn’t verified in that region." },
       { q: "Does eCard charge for SES sending?", a: "Email outreach is in every eCard plan. AWS bills SES usage to your account." },
     ],
-    related: ["integrations/resend", "integrations/smtp", "features/team-security/secret-encryption", "help/email-sending"],
+    related: ["integrations/resend", "integrations/smtp", "features/team-security/secret-encryption", "help/email-sending", "integrations"],
     source: "mixed",
   },
   {
@@ -1071,7 +1071,7 @@ export const pages: PageDef[] = [
       { q: "Is Resend better than Gmail for intros?", a: "Not necessarily. A personal mailbox suits low volume; a relay like Resend suits teams sending many intros." },
       { q: "Will replies go to Resend?", a: "Replies go to the From or Reply-To address, so use a real inbox." },
     ],
-    related: ["integrations/amazon-ses", "integrations/brevo", "features/outreach/smtp-setup", "features/outreach/email-providers"],
+    related: ["integrations/amazon-ses", "integrations/brevo", "features/outreach/smtp-setup", "features/outreach/email-providers", "integrations"],
     source: "mixed",
   },
   {
@@ -1127,7 +1127,7 @@ export const pages: PageDef[] = [
       { q: "Is my SMTP password safe?", a: "eCard encrypts SMTP passwords with AES-256-GCM." },
       { q: "Is SMTP sending on Free?", a: "Yes. Email outreach from your own mailbox is in the base set on every plan." },
     ],
-    related: ["resources/guides/setting-up-smtp", "features/outreach/smtp-setup", "features/outreach/email-deliverability", "integrations/gmail", "help/email-sending"],
+    related: ["resources/guides/setting-up-smtp", "features/outreach/smtp-setup", "features/outreach/email-deliverability", "integrations/gmail", "help/email-sending", "integrations"],
     source: "mixed",
   },
   {
@@ -1181,7 +1181,7 @@ export const pages: PageDef[] = [
       { q: "Which plans include webhooks?", a: "Professional (₹999/month), Business (₹2,999/month) and Enterprise." },
       { q: "What events are sent?", a: "eCard states signed events for each new contact. Other event types are not documented." },
     ],
-    related: ["resources/guides/setting-up-webhooks", "integrations/api", "pricing/professional", "pricing/compare-plans"],
+    related: ["resources/guides/setting-up-webhooks", "integrations/api", "pricing/professional", "pricing/compare-plans", "integrations"],
     source: "mixed",
   },
   {
@@ -1229,7 +1229,7 @@ export const pages: PageDef[] = [
       { q: "Where is the API documentation?", a: "eCard has not published an API reference. Contact sales@bizzfly.com." },
       { q: "Which plan includes the API?", a: "eCard’s pricing page does not list the API by plan. Webhooks start on Professional." },
     ],
-    related: ["integrations/webhooks", "features/contact-management/csv-export", "pricing/enterprise", "contact-sales"],
+    related: ["integrations/webhooks", "features/contact-management/csv-export", "pricing/enterprise", "contact-sales", "integrations"],
     source: "verified",
   },
   {
@@ -1283,7 +1283,7 @@ export const pages: PageDef[] = [
       { q: "Is CSV import on the Free plan?", a: "Yes. Bulk import and export are in the base set on every plan." },
       { q: "Will imports count as scans?", a: "eCard’s site doesn’t say. Scan limits relate to AI scanning; check your usage in the workspace." },
     ],
-    related: ["resources/guides/importing-contacts-csv", "features/contact-management/csv-import", "features/contact-management/migrating-from-spreadsheets", "integrations/google-contacts"],
+    related: ["resources/guides/importing-contacts-csv", "features/contact-management/csv-import", "features/contact-management/migrating-from-spreadsheets", "integrations/google-contacts", "integrations"],
     source: "mixed",
   },
 ];

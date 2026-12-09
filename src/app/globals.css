@@ -5,6 +5,7 @@
 @import "../styles/home.css";
 @import "../styles/motion.css";
 @import "../styles/intro.css";
+@import "../styles/kit/footer-recognition.css";
 
 /* Class-based dark mode (html.dark), toggled by ThemeToggle and the no-flash script in layout. */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -153,6 +154,11 @@ body { background: var(--color-page); color: var(--color-ink-900); overflow-x: c
   .foot-lower > .foot-col { break-inside: avoid; margin-bottom: 36px; }
   @media (min-width: 768px) { .foot-lower { columns: 3; } }
   @media (min-width: 1280px) { .foot-lower { columns: 5; column-gap: 40px; } }
+  /* Right gutter so the fixed Offers / scroll stack (ScrollButtons.tsx) never sits over footer links. */
+  .site-footer { --fab-gutter: calc(clamp(12px, 2.5vw, 32px) + 58px); }
+  @media (max-width: 480px) { .site-footer { --fab-gutter: 64px; } }
+  .foot-main { padding-right: max(clamp(16px, 4vw, 32px), 3.5vw, var(--fab-gutter)); }
+  .foot-lower { margin-right: max(clamp(16px, 4vw, 32px), 3.5vw, var(--fab-gutter)); }
   .foot-flow > .foot-col { break-inside: avoid; margin-bottom: 36px; }
   .foot-points { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
   .foot-points li { display: flex; align-items: center; gap: 10px; color: #e6e9f0; background: #ffffff08; border: 1px solid #ffffff1a; border-radius: 12px; padding: 11px 13px; font-size: .84rem; font-weight: 600; line-height: 1.35; }
@@ -164,6 +170,7 @@ body { background: var(--color-page); color: var(--color-ink-900); overflow-x: c
   .foot-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-mint-600); box-shadow: 0 0 0 4px #0f9d7733; }
   .foot-bottom { background: #000; border-top: 1px solid #ffffff14; }
   .foot-bottom .inner { width: 100%; padding: 18px max(clamp(16px, 4vw, 32px), 3.5vw); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 28px; font-size: .84rem; }
+  .foot-bottom .inner { padding-right: max(clamp(16px, 4vw, 32px), 3.5vw, var(--fab-gutter)); }
   .foot-bottom a { color: #9ba3b4; }
   .foot-bottom a:hover { color: #fff; }
   .fb-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
@@ -178,6 +185,7 @@ body { background: var(--color-page); color: var(--color-ink-900); overflow-x: c
   .foot-credit a { color: var(--foot-accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   .foot-credit a:hover { color: #fff; }
   .foot-bottom .fb-legal { justify-content: center; text-align: center; gap: 6px 14px; color: #7d8595; border-top: 1px solid #ffffff14; font-size: .8rem; }
+  .foot-bottom .fb-legal { padding-left: max(clamp(16px, 4vw, 32px), 3.5vw, var(--fab-gutter)); } /* keep the centred line centred */
   .foot-credit { color: #e6e9f0; font-weight: 600; }
 
   @media (min-width: 640px) { .foot-feats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

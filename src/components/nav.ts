@@ -50,6 +50,7 @@ export const NAV: NavGroup[] = [
       { label: "Getting Started", href: "/resources/guides/getting-started", icon: "zap" },
       { label: "Help Center", href: "/help-center", icon: "help" },
       { label: "FAQ", href: "/help-center/faq", icon: "help" },
+      { label: "Ask Me Anything", href: "/ama", icon: "help" },
       { label: "Glossary", href: "/resources/glossary", icon: "file" },
       { label: "Mobile Experience", href: "/mobile-experience", icon: "smartphone" },
       { label: "Our Other Products", href: "/our-other-products", icon: "grid" },

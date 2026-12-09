@@ -1456,7 +1456,7 @@ export const pages: PageDef[] = [
       { q: "Can I try booking before paying?", a: "The 14-day Professional trial needs no card, and Professional includes Google Calendar & Meet booking." },
       { q: "Does booking replace my existing calendar?", a: "No booking details are documented beyond the name Google Calendar & Meet booking. Your Google Calendar remains your calendar; check in the app how eCard connects to it." },
     ],
-    related: ["pricing/starter", "pricing/compare-plans", "pricing/free-trial", "features/meeting-memory/prepare-for-meetings", "product/feature-availability"],
+    related: ["pricing/starter", "pricing/compare-plans", "pricing/free-trial", "features/meeting-memory/prepare-for-meetings", "product/feature-availability", "integrations"],
     source: "verified",
   },
   {

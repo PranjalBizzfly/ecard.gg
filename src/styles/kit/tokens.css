@@ -1,0 +1,54 @@
+/* Shared tokens and classes for the design-kit pages (/ecard, Fair Price Guarantee).
+   Every value points at an eCard token from globals.css, so html.dark swaps them with the rest of the site. */
+.ek {
+  --font-ui: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-manrope), var(--font-inter), ui-sans-serif, sans-serif;
+  --radius: 14px; --radius-sm: 10px; --radius-lg: 20px;
+  --bg: var(--color-page); --bg-elev: var(--color-surface);
+  --surface: var(--color-surface); --surface-2: var(--color-ink-50);
+  --surface-3: color-mix(in srgb, var(--color-brand-600) 8%, var(--color-ink-50));
+  --text: var(--color-ink-950); --text-muted: var(--color-ink-500); --text-faint: var(--color-ink-500);
+  --border: var(--color-ink-100); --border-strong: color-mix(in srgb, var(--color-brand-600) 26%, var(--color-ink-100));
+  --primary: var(--color-brand-600); --primary-hover: var(--color-brand-700); --primary-soft: var(--color-brand-100);
+  --violet: var(--color-brand-400); --cyan: var(--color-brand-400); --ink-primary: var(--color-brand-700); --on-primary: #fff;
+  --success: var(--color-mint-600); --success-soft: var(--color-mint-100);
+  --warning: var(--color-amber-500); --warning-soft: var(--color-amber-100); --danger: #dc2626;
+  --lpx-grad: linear-gradient(135deg, var(--color-brand-600), var(--color-brand-800));
+  --lpx-grad-soft: linear-gradient(135deg, var(--color-brand-50), var(--color-surface));
+  --lpx-hover-border: color-mix(in srgb, var(--color-brand-600) 45%, var(--color-ink-100));
+  --lpx-pill-bg: var(--color-brand-50); --lpx-pill-border: color-mix(in srgb, var(--color-brand-600) 26%, var(--color-ink-100));
+  --lpx-icon-bg: var(--color-brand-100); --lpx-icon-fg: var(--color-brand-600); --lpx-icon-border: var(--lpx-pill-border);
+  --lpx-card-hover-shadow: 0 16px 36px -22px color-mix(in srgb, var(--color-brand-600) 50%, transparent);
+  --t-fast: .15s; --t-base: .25s; --ease-out: cubic-bezier(.22, 1, .36, 1);
+  font-family: var(--font-ui); color: var(--text); background: var(--bg);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+html.dark .ek { --text-faint: color-mix(in srgb, var(--color-ink-500) 88%, var(--color-page)); }
+
+.lpx-container { width: 100%; max-width: 1280px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; }
+.lpx-section { padding: 60px 0; position: relative; }
+@media (max-width: 768px) { .lpx-section { padding: 44px 0; } .lpx-container { padding-left: 18px; padding-right: 18px; } }
+
+.lpx-grad-text { background: linear-gradient(120deg, var(--color-brand-600), var(--color-brand-400), var(--color-brand-800), var(--color-brand-600)); background-size: 200%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: lpx-flow 8s linear infinite; padding-bottom: .1em; }
+html.dark .lpx-grad-text { background-image: linear-gradient(120deg, var(--color-brand-700), var(--color-brand-400), #f0abfc, var(--color-brand-700)); }
+@keyframes lpx-flow { to { background-position: -200% 0; } }
+.lpx-eyebrow { letter-spacing: .18em; text-transform: uppercase; color: var(--ink-primary); background: var(--lpx-pill-bg); border: 1px solid var(--lpx-pill-border); border-radius: 999px; align-items: center; gap: 8px; padding: 6px 14px; font-size: 11px; font-weight: 800; display: inline-flex; }
+.lpx-eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent); }
+
+.lpx-card { background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); transition: border-color var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out), transform var(--t-base) var(--ease-out); border-radius: 20px; position: relative; }
+.lpx-card:hover { border-color: var(--lpx-hover-border); box-shadow: var(--lpx-card-hover-shadow); }
+
+.lpx-btn { cursor: pointer; white-space: nowrap; min-height: 48px; transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-base) var(--ease-out), background-color var(--t-base) var(--ease-out), border-color var(--t-base) var(--ease-out), color var(--t-base) var(--ease-out); border: 1px solid transparent; border-radius: 14px; justify-content: center; align-items: center; gap: 9px; padding: 0 24px; font: inherit; font-size: 15px; font-weight: 700; display: inline-flex; position: relative; overflow: hidden; text-decoration: none; }
+.lpx-btn:active { transform: translateY(1px) scale(.99); }
+.lpx-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.lpx-btn-primary { background: var(--lpx-grad); color: #fff; box-shadow: 0 10px 28px -12px color-mix(in srgb, var(--primary) 75%, transparent); }
+.lpx-btn-primary:hover { box-shadow: 0 16px 36px -12px color-mix(in srgb, var(--primary) 85%, transparent); transform: translateY(-2px); }
+.lpx-btn-primary::after { content: ""; pointer-events: none; transition: transform .7s var(--ease-out); background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / .3) 50%, transparent 80%); position: absolute; inset: 0; transform: translate(-120%); }
+.lpx-btn-primary:hover::after { transform: translate(120%); }
+.lpx-btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+.lpx-btn-ghost:hover { border-color: var(--lpx-hover-border); background: var(--surface-2); transform: translateY(-2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lpx-grad-text, .lpx-btn-primary::after { animation: none !important; transition: none !important; }
+  .lpx-btn:hover, .lpx-card:hover { transform: none !important; }
+}

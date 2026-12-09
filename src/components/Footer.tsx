@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, ScanLine, ShieldCheck, LifeBuoy, IndianRupee, MessageSquare, Smartphone } from "lucide-react";
+import { ArrowRight, Award, CheckCircle2, ScanLine, ShieldCheck, LifeBuoy, IndianRupee, MessageSquare, Smartphone } from "lucide-react";
 import { Logo } from "./Logo";
 import { CREDIT, SITE, SOCIAL } from "@/content/site";
 import { PAYMENT_MARKS } from "./FooterIcons";
 import { FooterColumns } from "./FooterColumns";
 import { FootAbout, FootCopyright, FootEmail, FootGroups, FootLegal, FootPoints, FootSocials } from "./md/FooterSite";
 import { PLAN } from "@/content/plan";
-import { resolveItem } from "@/content/registry";
+import { pathFor, resolveItem } from "@/content/registry";
 import type { CategoryKey } from "@/content/types";
 
 type Group = { title: string; key: CategoryKey; items: [string, string][]; all?: boolean };
@@ -34,7 +34,7 @@ const G = {
   guides: { title: "Guides", key: "resources", items: PLAN.resources },
   help: { title: "Help Center", key: "support", items: PLAN.support },
   product: { title: "Product", key: "more", items: PLAN.more },
-  company: { title: "Company", key: "company", items: PLAN.company.filter(([s]) => s !== "") },
+  company: { title: "Company", key: "company", all: true, items: [["ecard", "Landing Page"], ["pricing/fair-price-guarantee", "Fair Pricing"], ...PLAN.company.filter(([s]) => s !== "" && s !== "ecard"), ["about/awards", "Awards & Recognition"]] },
   about: { title: "About", key: "aboutus", items: [["about", "About eCard"], ...PLAN.aboutus], all: true },
   offerings: { title: "Products & Solutions", key: "offerings", items: PLAN.offerings, all: true },
   customers: { title: "Customers", key: "customers", items: PLAN.customers, all: true },
@@ -45,7 +45,7 @@ const G = {
   corporate: { title: "Corporate", key: "corporate", items: PLAN.corporate, all: true },
   trust: { title: "Trust & Security", key: "trust", items: PLAN.trust, all: true },
   legal: { title: "Legal", key: "legalhub", items: [...PLAN.legalhub, ...PLAN.legal], all: true },
-  support: { title: "Support", key: "helpdesk", items: PLAN.helpdesk, all: true },
+  support: { title: "Support", key: "helpdesk", items: [...PLAN.helpdesk, ["ama", "Ask Me Anything"]], all: true },
   contact: { title: "Contact", key: "contacts", items: [["contact", "Contact"], ["contact-sales", "Contact Sales"], ...PLAN.contacts], all: true },
   engagement: { title: "Feedback & Reporting", key: "engagement", items: PLAN.engagement, all: true },
   customerSites: { title: "Customer Sites", key: "customerSites", items: PLAN.customerSites, all: true },
@@ -58,6 +58,9 @@ const G = {
 
 // Footer links use each page's current URL and its exact page title.
 for (const g of Object.values(G)) g.items = g.items.map(resolveItem);
+// Short footer labels for two Company links; the pages keep their own titles ("Discover eCard", "Fair Price Guarantee").
+const SHORT_LABELS = new Map([[resolveItem(["ecard", ""])[0], "Landing Page"], [resolveItem(["pricing/fair-price-guarantee", ""])[0], "Fair Pricing"]]);
+G.company.items = G.company.items.map(([s, t]) => [s, SHORT_LABELS.get(s) ?? t]);
 
 // Above the divider: the product pages we built (balanced columns).
 // Below it: company, corporate and site groups in their own five-column grid.
@@ -102,6 +105,10 @@ export function Footer() {
     <>
           <Logo invert />
           <FootAbout text={SITE.tagline} />
+          <Link href={pathFor("about/awards")} className="fx-recog">
+            <span className="fx-recog-ico" aria-hidden><Award size={20} strokeWidth={2.2} /></span>
+            <span className="fx-recog-txt"><small>Recognition</small><b>View Our Recognition</b></span>
+          </Link>
           <p className="foot-label">Follow Us</p>
           <FootSocials items={SOCIAL.map((s) => ({ name: s.name, href: s.href }))} />
           <ul className="foot-feats">

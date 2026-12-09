@@ -557,6 +557,37 @@ export const pages: PageDef[] = [
     related: ["pricing", "pricing/compare-plans", "help/billing", "help/faq"],
     source: "verified",
   },
+  {
+    // Own route: src/app/pricing/fair-price-guarantee/page.tsx (component: src/components/fair-price/FairPrice.tsx).
+    // Plan facts come from PLANS / PRICING_NOTES. The country-based part (src/content/fair-price.ts) is a DRAFT:
+    // rates and rules need owner and legal approval before publishing. No refund terms are published, so none are stated.
+    slug: "pricing/fair-price-guarantee",
+    category: "pricing",
+    title: "Fair Price Guarantee",
+    seoTitle: "Fair Price Guarantee: Transparent eCard Pricing",
+    description: "eCard's pricing commitments: published INR prices, a ₹0 Free plan, a 14-day trial with no card, cancel any time, and a plan-by-plan breakdown of what you pay.",
+    h1: "Transparent Pricing, Built For Every Team.",
+    eyebrow: "Fair Price Guarantee",
+    intro: "Every eCard plan price is published in INR. Start free, pay monthly or yearly, and cancel any time while keeping access until your billing period ends.",
+    faqs: [
+      { q: "Are prices shown in INR?", a: "Yes. Plan prices are in INR per month. Local currency is shown at checkout for supported countries, and GST is applied where applicable." },
+      { q: "How do I pay?", a: "In India by UPI, net banking, wallets, EMI or cards. International customers pay by card." },
+      { q: "Do I need a card to try eCard?", a: "No. The Free plan costs ₹0, and new workspaces get a 14-day Professional trial with no card needed." },
+      { q: "Can I change plans later?", a: "Yes, plans are tiers you can move between as your needs change. Check billing settings in the app for how a change is applied mid-period." },
+      { q: "Can I cancel any time?", a: "Yes. Cancel any time and keep access until the end of your billing period." },
+      { q: "What happens to my data if I cancel?", a: "You keep access until the end of the period. Bulk export is on every plan, so download what you need before then." },
+      { q: "How much does yearly billing save?", a: "About two months. Exact yearly totals are shown at checkout." },
+      { q: "What does using my own AI key cost?", a: "AI usage on your own key is billed by the provider you choose, such as Claude, OpenAI or Gemini, not by eCard." },
+      { q: "Will my price depend on my country?", a: "eCard plans to adjust paid plan pricing by country using World Bank GDP per capita. The rates are still being finalised; until they are published, ask the team about your country." },
+    ],
+    variant: "reference",
+    visual: "pricing",
+    icon: "rupee",
+    custom: true,
+    sections: [],
+    related: ["pricing", "pricing/billing-and-payments", "pricing/faq"],
+    source: "mixed",
+  },
 ];
 
 /* Expanded, page-specific sections and FAQs merged into the pages above. */

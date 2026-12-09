@@ -989,8 +989,50 @@ const moreFaqs: Record<string, FAQ[]> = {
   ],
 };
 
-export const pages: PageDef[] = base.map((p) => ({
-  ...p,
-  sections: [...p.sections, ...(extra[p.slug]?.sections ?? []), ...(closing[p.slug] ?? []), ...(tips[p.slug] ? [tips[p.slug]] : [])],
-  faqs: p.faqs || extra[p.slug]?.faqs ? [...(p.faqs ?? []), ...(extra[p.slug]?.faqs ?? []), ...(moreFaqs[p.slug] ?? [])] : undefined,
-}));
+/** /ama: Ask Me Anything (own route: src/app/ama/page.tsx). Questions go to /api/ama. */
+const ama: PageDef = {
+  slug: "ama",
+  category: "company",
+  title: "Ask Me Anything",
+  seoTitle: "Ask Me Anything: Questions For The eCard Team",
+  description: "Ask the eCard team about AI card scanning, follow-ups, pricing or your data. Sign in with your eCard account to ask, and choose to appear as Anonymous.",
+  h1: "Ask The eCard Team Anything",
+  eyebrow: "Ask Me Anything (AMA)",
+  intro: "Have a question about scanning cards, following up, pricing or how your data is handled? Send it here. The team reviews every question and publishes the most useful answers on this page.",
+  variant: "feature",
+  visual: "none",
+  icon: "help",
+  custom: true,
+  sections: [],
+  related: ["contact", "help", "pricing"],
+  source: "verified",
+};
+
+/** /ecard: the single-page product landing page (own route: src/app/ecard/page.tsx). */
+const landing: PageDef = {
+  slug: "ecard",
+  category: "company",
+  title: "Discover eCard",
+  seoTitle: "Discover eCard: The AI Visiting-Card CRM, In One Page",
+  description: "See everything eCard does on one page: AI card scanning, clean contacts, meeting memory, email and WhatsApp follow-ups, your digital card and pricing.",
+  h1: "Every Card You Collect, Scanned Into A Relationship",
+  eyebrow: "eCard · AI Visiting-Card CRM",
+  intro: "eCard reads visiting cards with the AI model you choose, files them as clean contacts, remembers where you met and sends the follow-up by email, WhatsApp or your own digital business card.",
+  variant: "feature",
+  visual: "scan",
+  icon: "scan",
+  custom: true,
+  sections: [],
+  related: ["pricing", "how-it-works", "features/ai-card-scanning"],
+  source: "verified",
+};
+
+export const pages: PageDef[] = [
+  ...base.map((p) => ({
+    ...p,
+    sections: [...p.sections, ...(extra[p.slug]?.sections ?? []), ...(closing[p.slug] ?? []), ...(tips[p.slug] ? [tips[p.slug]] : [])],
+    faqs: p.faqs || extra[p.slug]?.faqs ? [...(p.faqs ?? []), ...(extra[p.slug]?.faqs ?? []), ...(moreFaqs[p.slug] ?? [])] : undefined,
+  })),
+  landing,
+  ama,
+];

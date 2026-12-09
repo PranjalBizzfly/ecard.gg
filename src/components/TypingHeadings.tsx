@@ -47,7 +47,7 @@ export function TypingHeadings() {
       for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); type(e.target as HTMLElement); }
     }, { threshold: 0, rootMargin: "0px 0px -5% 0px" });
 
-    document.querySelectorAll<HTMLElement>(SELECTOR).forEach((h) => { if (h.dataset.typed === undefined) io.observe(h); });
+    document.querySelectorAll<HTMLElement>(SELECTOR).forEach((h) => { if (h.dataset.typed === undefined && !h.closest("[data-no-typing]")) io.observe(h); });
     return () => io.disconnect();
   }, [pathname]);
 

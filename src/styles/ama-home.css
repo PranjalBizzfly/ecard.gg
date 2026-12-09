@@ -1,0 +1,32 @@
+/* Home page: "Ask Me Anything" hero button and AMA banner. Brand purple tokens only; light + html.dark. */
+
+.hm-btn-ama { --ama-ink: var(--color-brand-700);
+  border: 1px solid color-mix(in srgb, var(--color-brand-600) 38%, transparent);
+  background: color-mix(in srgb, var(--color-brand-600) 9%, var(--color-surface)); color: var(--ama-ink); }
+html.dark .hm-btn-ama { --ama-ink: var(--color-brand-700);
+  border-color: color-mix(in srgb, var(--color-brand-400) 45%, transparent);
+  background: color-mix(in srgb, var(--color-brand-600) 18%, var(--color-surface)); }
+.hm-btn-ama svg { color: var(--color-brand-600); }
+html.dark .hm-btn-ama svg { color: inherit; }
+.hm-btn-ama:hover { border-color: var(--color-brand-600); transform: translateY(-2px);
+  box-shadow: 0 12px 26px -14px color-mix(in srgb, var(--color-brand-600) 80%, transparent); }
+.hm-btn-ama:hover svg:last-child { translate: 0; }
+
+.hm-ama { position: relative; overflow: hidden; display: grid; gap: 1.5rem; align-items: center; padding: 1.75rem 1.5rem; border-radius: 1.6rem;
+  border: 1px solid color-mix(in srgb, var(--color-brand-600) 22%, var(--color-ink-100));
+  background: radial-gradient(70% 140% at 100% 0%, color-mix(in srgb, var(--color-brand-400) 14%, transparent), transparent 60%),
+              radial-gradient(60% 120% at 0% 100%, color-mix(in srgb, var(--color-brand-600) 12%, transparent), transparent 60%), var(--color-surface);
+  box-shadow: var(--shadow); }
+@media (min-width: 900px) { .hm-ama { grid-template-columns: minmax(0, 1fr) auto; gap: 2.5rem; padding: 2.25rem 2.5rem; } }
+.hm-ama-copy { min-width: 0; }
+.hm-ama-pill { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .75rem; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--color-brand-600) 30%, transparent);
+  background: color-mix(in srgb, var(--color-brand-600) 9%, transparent);
+  color: var(--color-brand-700); font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+html.dark .hm-ama-pill { color: var(--color-brand-700); background: color-mix(in srgb, var(--color-brand-600) 20%, transparent); }
+.hm-ama-title { margin: .85rem 0 0; font-size: clamp(1.45rem, 3vw, 2rem); font-weight: 800; line-height: 1.15; letter-spacing: -.02em; color: var(--color-ink-950); text-wrap: balance; }
+.hm-ama-sub { margin: .6rem 0 0; max-width: 40rem; color: var(--color-ink-700); line-height: 1.6; }
+.hm-ama-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+@media (max-width: 479px) { .hm-ama-actions .hm-btn { flex: 1 1 100%; justify-content: center; } }
+
+@media (prefers-reduced-motion: reduce) { .hm-btn-ama:hover { transform: none; } }

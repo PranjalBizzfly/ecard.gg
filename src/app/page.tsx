@@ -1,7 +1,7 @@
 import { toTitleCase } from "@/lib/text";
 import { Card3D } from "@/components/home/Card3D";
 import Link from "next/link";
-import { ArrowRight, Check, Bot, Languages, Timer, Gift, Lock, Wallet, type LucideIcon } from "lucide-react";
+import { ArrowRight, Check, Bot, Languages, Timer, Gift, Lock, Wallet, CircleHelp, type LucideIcon } from "lucide-react";
 import { getPage, pathFor, titleFor } from "@/content/registry";
 import { pageMetadata } from "@/lib/seo";
 import { ROLES, SITE, VERIFIED_FAQS, WA_LANGUAGES } from "@/content/site";
@@ -15,6 +15,7 @@ import { ProductTour } from "@/components/home/ProductTour";
 import { SectionHead } from "@/components/home/SectionHead";
 import { HeroScanStory } from "@/components/home/HeroScanStory";
 import type { IconName, VisualKey } from "@/content/types";
+import "@/styles/ama-home.css";
 
 export function generateMetadata() {
   const p = getPage("");
@@ -93,6 +94,7 @@ export default function Home() {
             <div className="mt-9 flex flex-wrap gap-3">
               <a href={SITE.signUp} className="hm-btn hm-btn-primary">Start Free With A 14-Day Pro Trial <ArrowRight className="size-4" aria-hidden /></a>
               <a href="#try" className="hm-btn hm-btn-ghost">Try A Sample Scan</a>
+              <Link href="/ama" className="hm-btn hm-btn-ama"><CircleHelp className="size-4" aria-hidden />Ask Me Anything</Link>
             </div>
             <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2.5">{PROOF.map((t) => <li key={t} className="hm-hr-proof"><Check className="size-4" aria-hidden />{t}</li>)}</ul>
           </div>
@@ -214,6 +216,21 @@ export default function Home() {
         <SectionHead pill="Pricing" title="Start free, upgrade" accent="as your network grows." />
         <div className="mt-14"><PricingTable /></div>
         <div className="mt-10 text-center"><Link href="/pricing/compare-plans" className="hm-outline">Compare Every Plan In Detail <ArrowRight className="size-4" aria-hidden /></Link></div>
+      </section>
+
+      {/* 10b · Ask Me Anything banner */}
+      <section className="container-x hm-sec pt-0" aria-labelledby="hm-ama-h">
+        <div className="hm-ama">
+          <div className="hm-ama-copy">
+            <span className="hm-ama-pill"><CircleHelp className="size-3.5" aria-hidden />Ask Me Anything (AMA)</span>
+            <h2 id="hm-ama-h" className="hm-ama-title">Got A Question? Ask Our Team Anything</h2>
+            <p className="hm-ama-sub">Ask about scanning cards, follow-ups, pricing or your data. Sign in with your eCard account to ask, and choose to appear as Anonymous.</p>
+          </div>
+          <div className="hm-ama-actions">
+            <Link href="/ama#ask-form" className="hm-btn hm-btn-primary">Ask A Question</Link>
+            <Link href="/ama#published-answers" className="hm-btn hm-btn-ghost">Read Answers <ArrowRight className="size-4" aria-hidden /></Link>
+          </div>
+        </div>
       </section>
 
       {/* 11 · FAQ (plain) */}

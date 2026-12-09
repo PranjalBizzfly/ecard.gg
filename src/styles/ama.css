@@ -1,0 +1,116 @@
+/* /ama: Ask Me Anything page. Site tokens only (base.css / globals.css), light + html.dark. */
+
+.ama { --ama-warm: color-mix(in srgb, var(--color-amber-500) 62%, #000); --ama-warm-bg: var(--color-amber-100); }
+html.dark .ama { --ama-warm: var(--color-amber-500); }
+
+.ama-hero-inner { position: relative; z-index: 10; padding-block: 3rem 3.25rem; }
+@media (min-width: 640px) { .ama-hero-inner { padding-block: 4.5rem 4.5rem; } }
+.ama-hero .ip-crumbs { margin-bottom: 1.25rem; }
+
+.ama-sec { padding-block: 3.5rem; scroll-margin-top: calc(var(--nav-h) + 16px); }
+@media (min-width: 1024px) { .ama-sec { padding-block: 5rem; } }
+
+.ama-tag { display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .8rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--brand) 25%, var(--line)); background: var(--brand-soft); color: var(--brand-strong); font-size: .78rem; font-weight: 800; letter-spacing: .02em; }
+.ama-h2 { margin: .9rem 0 0; font-size: clamp(1.75rem, 3.4vw, 2.5rem); font-weight: 800; line-height: 1.12; letter-spacing: -.025em; color: var(--ink); text-wrap: balance; }
+.ama-lead { margin: 1rem 0 0; max-width: 34rem; font-size: 1.05rem; line-height: 1.65; color: var(--ink-soft); }
+
+/* ---------- Two columns ---------- */
+.ama-ask { display: grid; gap: 2.5rem; }
+@media (min-width: 1024px) { .ama-ask { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 4rem; align-items: start; } }
+.ama-ask-copy, .ama-ask-form { min-width: 0; }
+@media (min-width: 1024px) { .ama-ask-copy { position: sticky; top: calc(var(--nav-h) + 32px); } }
+
+.ama-steps { display: grid; gap: 1.1rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.ama-step { display: flex; gap: 1rem; align-items: flex-start; }
+.ama-step-ico { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--brand) 22%, var(--line)); background: var(--surface); color: var(--brand); box-shadow: var(--shadow); }
+.ama-step-ico svg { width: 20px; height: 20px; }
+.ama-step-h { margin: 0; font-size: 1.02rem; font-weight: 800; color: var(--ink); }
+.ama-step-n { margin-right: .35rem; font-variant-numeric: tabular-nums; color: var(--brand-strong); }
+.ama-step-b { margin: .25rem 0 0; font-size: .95rem; line-height: 1.55; color: var(--ink-soft); }
+
+/* ---------- Form card ---------- */
+.ama-card { position: relative; display: grid; gap: 1.25rem; padding: 1.25rem; border-radius: 1.4rem; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); }
+@media (min-width: 640px) { .ama-card { padding: 2rem; } }
+.ama-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.ama-labelrow { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.ama-count { font-size: .8rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-mute); }
+.ama-count.is-near { color: var(--ama-warm); }
+.ama-textarea { min-height: 8.5rem; resize: vertical; line-height: 1.55; }
+.ama-select { appearance: none; padding-right: 2.75rem; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-mute) 50%), linear-gradient(135deg, var(--ink-mute) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 52%, calc(100% - 14px) 52%; background-size: 6px 6px; background-repeat: no-repeat; }
+.ama-req { margin-left: .1rem; font-weight: 800; color: #dc2626; }
+html.dark .ama-req { color: #f87171; }
+.ama-req-note { margin: -.5rem 0 0; }
+.ama .ip-control[readonly] { color: var(--ink-soft); background: var(--bg-alt); cursor: default; }
+.ama-help { margin: .375rem 0 0; font-size: .8rem; line-height: 1.45; color: var(--ink-mute); }
+.ama .ip-control:disabled { opacity: 1; cursor: not-allowed; color: var(--ink-mute); background: var(--bg-alt); }
+html.dark .ama .cf-error, html.dark .ama .ama-note.is-error { color: #f87171; }
+html.dark .ama .ip-control[aria-invalid="true"] { border-color: #f87171; }
+
+.ama-two { display: grid; gap: 1.25rem; }
+@media (min-width: 640px) { .ama-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Anonymous switch card */
+.ama-anon { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.1rem; border-radius: 1rem; border: 1px solid var(--line); background: var(--bg); transition: border-color .2s, background .2s; }
+.ama-anon.is-on { border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); background: var(--brand-soft); }
+.ama-anon-text { display: grid; gap: .2rem; min-width: 0; }
+.ama-anon-h { font-weight: 800; color: var(--ink); }
+.ama-anon-d { font-size: .85rem; line-height: 1.45; color: var(--ink-soft); }
+.ama-switch { position: relative; width: 52px; height: 30px; flex: none; border-radius: 999px; background: var(--color-ink-300); transition: background .2s; }
+.ama-switch::before { content: ""; position: absolute; inset: -7px; } /* 44px tap target */
+.ama-switch-knob { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 999px; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .3); transition: transform .2s cubic-bezier(.34, 1.56, .64, 1); }
+.ama-switch[aria-checked="true"] { background: var(--brand); }
+.ama-switch[aria-checked="true"] .ama-switch-knob { transform: translateX(22px); }
+
+.ama-consent { display: flex; align-items: flex-start; gap: .75rem; cursor: pointer; font-size: .92rem; line-height: 1.5; color: var(--ink-soft); }
+.ama-consent input { width: 20px; height: 20px; margin-top: 1px; flex: none; accent-color: var(--brand); cursor: pointer; }
+.ama-consent input[aria-invalid="true"] { outline: 2px solid #dc2626; outline-offset: 2px; }
+
+.ama-submit { justify-self: stretch; justify-content: center; min-height: 48px; }
+@media (min-width: 640px) { .ama-submit { justify-self: start; } }
+.ama-submit:disabled { opacity: .7; cursor: not-allowed; }
+.ama-status:empty { display: none; }
+.ama-note { margin: 0; padding: .85rem 1rem; border-radius: .9rem; border: 1px solid color-mix(in srgb, var(--color-amber-500) 40%, var(--line)); background: var(--ama-warm-bg); color: var(--ink); font-size: .92rem; line-height: 1.5; }
+.ama-note a { font-weight: 700; color: var(--brand-strong); text-decoration: underline; text-underline-offset: 3px; }
+.ama-note.is-error { border-color: color-mix(in srgb, #dc2626 40%, var(--line)); background: color-mix(in srgb, #dc2626 7%, var(--surface)); color: #b42318; }
+
+/* Confirmation */
+.ama-done { justify-items: start; }
+.ama-done-ico { width: 40px; height: 40px; color: var(--color-mint-600); }
+.ama-done-h { margin: 0; font-size: 1.35rem; font-weight: 800; color: var(--ink); }
+.ama-done p { margin: 0; color: var(--ink-soft); line-height: 1.6; }
+.ama-done strong { color: var(--ink); }
+
+/* ---------- Published answers ---------- */
+.ama-answers { border-top: 1px solid var(--line); }
+.ama-ans-head { text-align: center; }
+.ama-empty { display: grid; justify-items: center; gap: .6rem; max-width: 36rem; margin: 2rem auto 0; padding: 2.25rem 1.5rem; border-radius: 1.4rem; border: 1px dashed color-mix(in srgb, var(--brand) 30%, var(--line)); background: var(--surface); text-align: center; color: var(--ink-soft); }
+.ama-empty p { margin: 0; line-height: 1.6; }
+.ama-empty .btn-primary { margin-top: .75rem; }
+.ama-empty-ico { width: 36px; height: 36px; color: var(--brand); }
+.ama-empty-h { font-size: 1.15rem; font-weight: 800; color: var(--ink); }
+.ama-list { display: grid; gap: 1rem; max-width: 52rem; margin: 2rem auto 0; padding: 0; list-style: none; }
+.ama-qa { padding: 1.5rem; border-radius: 1.2rem; border: 1px solid var(--line); background: var(--surface); }
+.ama-qa-meta { margin: 0; font-size: .8rem; color: var(--ink-mute); }
+.ama-qa-q { margin: .5rem 0 0; font-size: 1.1rem; font-weight: 800; color: var(--ink); }
+.ama-qa-a { margin: .75rem 0 0; line-height: 1.65; color: var(--ink-soft); }
+.ama-qa-by { margin: .75rem 0 0; font-size: .85rem; font-weight: 700; color: var(--brand-strong); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ama-switch, .ama-switch-knob, .ama-anon { transition: none; }
+}
+
+/* Sign-in status above the form (eCard account required to send) */
+.ama-auth { margin: 0; display: flex; align-items: center; gap: .6rem; padding: .8rem 1rem; border-radius: 1rem; border: 1px solid var(--line); background: var(--bg); color: var(--ink-soft); font-size: .9rem; line-height: 1.45; }
+.ama-auth.is-loading { color: var(--ink-mute); }
+.ama-auth.is-in { border-color: color-mix(in srgb, var(--color-mint-600) 35%, var(--line)); background: color-mix(in srgb, var(--color-mint-600) 7%, var(--surface)); }
+.ama-auth.is-in svg { width: 18px; height: 18px; flex: none; color: var(--color-mint-600); }
+.ama-auth.is-in strong { color: var(--ink); overflow-wrap: anywhere; }
+.ama-auth.is-out { flex-wrap: wrap; justify-content: space-between; gap: .9rem 1.25rem; padding: 1rem 1.1rem;
+  border-color: color-mix(in srgb, var(--brand) 40%, var(--line)); background: var(--brand-soft); }
+.ama-auth.is-out > div { flex: 1 1 16rem; min-width: 0; }
+.ama-auth-h { margin: 0; font-weight: 800; color: var(--ink); }
+.ama-auth-d { margin: .25rem 0 0; font-size: .85rem; color: var(--ink-soft); }
+.ama-auth-btn { flex: none; min-height: 44px; justify-content: center; }
+@media (max-width: 479px) { .ama-auth-btn { flex: 1 1 100%; } }

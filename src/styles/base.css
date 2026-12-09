@@ -246,9 +246,39 @@ html.dark {
   .srch-foot:hover { background: var(--bg-alt); }
   .srch-count { display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; font-weight: 500; color: var(--ink-mute); }
 
-  .scroll-fab { position: fixed; right: clamp(16px, 2.5vw, 32px); bottom: clamp(16px, 3vh, 32px); z-index: 60; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--brand); box-shadow: var(--shadow); transition: transform .2s, border-color .2s; animation: m-fade .2s ease; }
-  .scroll-fab:hover { transform: translateY(-2px); border-color: var(--brand); }
-  .scroll-fab svg { width: 20px; height: 20px; }
+  /* Floating stack (every page): Offers pill above round ↑ / ↓ buttons. --fab-lift is set by ScrollButtons.tsx. */
+  .fab-stack { position: fixed; right: clamp(12px, 2.5vw, 32px); bottom: max(clamp(12px, 3vh, 32px), env(safe-area-inset-bottom)); z-index: 60;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none;
+    transform: translateY(calc(-1 * var(--fab-lift, 0px))); transition: transform .3s cubic-bezier(.22,1,.36,1); }
+  .fab-stack > * { pointer-events: auto; }
+  .fab-offers { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px 0 14px; border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--color-brand-600) 60%, transparent); background: var(--color-brand-600); color: #fff;
+    font-size: .9rem; font-weight: 800; letter-spacing: .01em; white-space: nowrap;
+    box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--color-brand-600) 85%, transparent), var(--shadow);
+    transition: transform .2s, box-shadow .2s, filter .2s; animation: m-fade .2s ease; }
+  .fab-offers:hover { transform: translateY(-2px); filter: brightness(1.08);
+    box-shadow: 0 14px 30px -10px color-mix(in srgb, var(--color-brand-600) 90%, transparent), 0 0 0 4px color-mix(in srgb, var(--color-brand-600) 18%, transparent); }
+  .fab-offers svg { width: 18px; height: 18px; flex: none; }
+  /* Over the footer: round icon only, same width as the arrows, so it fits the footer's right gutter. */
+  .fab-stack[data-compact] .fab-offers { width: 44px; padding: 0; justify-content: center; }
+  .fab-stack[data-compact] .fab-offers-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .fab-arrows { display: flex; flex-direction: column; overflow: hidden; border-radius: 999px; border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(12px) saturate(140%); -webkit-backdrop-filter: blur(12px) saturate(140%);
+    box-shadow: var(--shadow); animation: m-fade .2s ease; }
+  html.dark .fab-arrows { border-color: color-mix(in srgb, var(--color-brand-400) 24%, var(--line)); }
+  .fab-round { display: grid; place-items: center; width: 44px; height: 44px; color: var(--ink); background: transparent; cursor: pointer; transition: color .2s, background-color .2s; }
+  .fab-round + .fab-round { border-top: 1px solid var(--line); }
+  .fab-round:hover { color: var(--brand); background: var(--brand-soft); }
+  .fab-round svg { width: 20px; height: 20px; }
+  .fab-offers:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+  .fab-round:focus-visible { outline: 2px solid var(--brand); outline-offset: -4px; border-radius: 999px; }
+  @media (max-width: 480px) {
+    .fab-stack { gap: 8px; }
+    .fab-offers { height: 40px; padding: 0 14px 0 12px; font-size: .85rem; }
+    .fab-round, .fab-stack[data-compact] .fab-offers { width: 40px; height: 40px; }
+    .fab-round svg { width: 18px; height: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .fab-stack { transition: none; } .fab-offers:hover { transform: none; } }
 
   /* ---------- Explore All Pages directory ---------- */
   .dir-wrap { padding-top: 48px; padding-bottom: 32px; }

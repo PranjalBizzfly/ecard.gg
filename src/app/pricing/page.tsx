@@ -67,6 +67,15 @@ export default function PricingPage() {
           {PLANS.map((p) => <li key={p.id}><Link href={pathFor(`pricing/${p.id}`)} className="ip-card flex h-full flex-col"><span className="ip-kicker">Plan</span><span className="mt-2 text-lg font-extrabold text-ink-950">{titleFor(`pricing/${p.id}`)}</span><span className="mt-3 text-sm font-bold text-brand-600">Full Details →</span></Link></li>)}
         </ul>
 
+        <Link href={pathFor("pricing/fair-price-guarantee")} className="ip-card mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <span className="min-w-0">
+            <span className="ip-kicker">Pricing Policy</span>
+            <span className="mt-2 block text-lg font-extrabold text-ink-950">Fair Price Guarantee</span>
+            <span className="mt-1 block text-sm leading-relaxed text-ink-700">How country-based pricing works, eligibility rules and the tier for every country.</span>
+          </span>
+          <span className="shrink-0 text-sm font-bold text-brand-600">Find Your Country →</span>
+        </Link>
+
         {page.faqs && <div className="mt-12"><FaqList id="faqs" faqs={page.faqs} heading="Pricing questions" /></div>}
       </div>
       <CtaBand />
