@@ -729,6 +729,13 @@ export function EcardLanding({ mocks, pricing, faq, links }: Slots) {
   useEffect(() => {
     if (!location.hash) window.scrollTo(0, 0);
   }, []);
+  // /ecard has its own footer, so hide the site-wide one while this page is shown. Done in an effect (not with
+  // body:has(.ek-landing)) because Next keeps the previous page in the DOM, hidden, after navigating away;
+  // the effect cleanup runs when that happens, so the main footer comes back on the next page.
+  useEffect(() => {
+    document.documentElement.classList.add("ek-no-site-footer");
+    return () => document.documentElement.classList.remove("ek-no-site-footer");
+  }, []);
   return (
     <div className="ek ek-landing l7 l3" data-no-typing="">
       <Hero />

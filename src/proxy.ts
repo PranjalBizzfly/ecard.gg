@@ -7,7 +7,7 @@ import { ALL_PAGES, OLD_TO_NEW } from "@/content/registry";
  * it serves the branded 404 page with a real 404 status for any unplanned path.
  */
 // Pages with their own route files (not in the content registry) are listed here too.
-const KNOWN = new Set([...ALL_PAGES.map((p) => (p.slug ? `/${p.slug}` : "/")), "/pricing", "/our-other-products"]);
+const KNOWN = new Set([...ALL_PAGES.map((p) => (p.slug ? `/${p.slug}` : "/")), "/pricing", "/our-other-products", "/ecard"]);
 /** Legacy short URLs -> current title-based URLs (permanent redirect). */
 const LEGACY = new Map([...OLD_TO_NEW].filter(([o, n]) => o !== n).map(([o, n]) => [`/${o}`, `/${n}`]));
 const NOT_FOUND_PATH = "/__not-found";

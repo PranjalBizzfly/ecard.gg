@@ -848,7 +848,7 @@ html:not(.dark) .l3-tabs button:hover{background:rgb(128 24 247/.07)}
    eCard additions (not in the kit): site chrome, sample screens, scan demo
    ===================================================================== */
 /* /ecard has its own footer, so the site-wide footer is hidden on this page only. */
-body:has(.ek-landing) .site-footer { display: none; }
+html.ek-no-site-footer .site-footer { display: none; }
 .ek-landing .l7f { margin-top: 0; }
 /* The site header is sticky (76px, 62px once scrolled): heroes and pinned sections sit below it. */
 .ek-landing .l3-hero { min-height: max(calc(100svh - 76px), 640px); padding-top: 96px; }
