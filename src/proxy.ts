@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { ALL_PAGES, OLD_TO_NEW } from "@/content/registry";
+import { ALL_PAGES, OLD_TO_NEW, PREV_TO_NEW } from "@/content/registry";
 
 /**
  * With Cache Components, the catch-all route streams the not-found UI for unknown
@@ -9,7 +9,7 @@ import { ALL_PAGES, OLD_TO_NEW } from "@/content/registry";
 // Pages with their own route files (not in the content registry) are listed here too.
 const KNOWN = new Set([...ALL_PAGES.map((p) => (p.slug ? `/${p.slug}` : "/")), "/pricing", "/our-other-products", "/ecard"]);
 /** Legacy short URLs -> current title-based URLs (permanent redirect). */
-const LEGACY = new Map([...OLD_TO_NEW].filter(([o, n]) => o !== n).map(([o, n]) => [`/${o}`, `/${n}`]));
+const LEGACY = new Map([...OLD_TO_NEW, ...PREV_TO_NEW].filter(([o, n]) => o !== n).map(([o, n]) => [`/${o}`, `/${n}`]));
 const NOT_FOUND_PATH = "/__not-found";
 
 export async function proxy(request: NextRequest) {

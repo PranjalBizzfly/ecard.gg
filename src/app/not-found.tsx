@@ -13,7 +13,7 @@ export default function NotFound() {
           <div className="ip-actions justify-center">
             <Link href="/" className="btn-primary">Go Home</Link>
             <Link href="/explore-all-pages" className="btn-ghost">Browse All Pages</Link>
-            <Link href="/help-center" className="btn-ghost">Help Center</Link>
+            <Link href="/resources/help-center" className="btn-ghost">Help Center</Link>
           </div>
         </div>
       </div>

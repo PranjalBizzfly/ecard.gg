@@ -64,16 +64,6 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
 
   return (
     <header className="site-header" ref={ref}>
-      {h.topbar && !isPlaceholder(h.topbar.text) ? (
-        <MdA l={h.topbar.link ?? { label: "" }} className="hdr-announce">
-          {h.topbar.text}{h.topbar.link?.label && <> {h.topbar.link.label}</>} <ArrowRight className="inline size-3" aria-hidden />
-        </MdA>
-      ) : (
-        <Link href="/new-telegram-bot" className="hdr-announce">
-          <span className="mr-2 rounded-full bg-brand-600 px-2 py-0.5 font-semibold text-white">New</span>
-          Telegram bot: snap a card, it&apos;s saved and emailed <ArrowRight className="inline size-3" aria-hidden />
-        </Link>
-      )}
       <div className="nav-wrap">
         <Logo />
         <nav aria-label="Primary" className="contents">

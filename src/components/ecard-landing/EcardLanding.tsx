@@ -369,16 +369,16 @@ function Engine({ openFeature, mocks }: { openFeature: (k: string) => void; mock
 
 type View = { mock: MockKey } | { rows: [string, string][] };
 const TABS: { key: string; label: string; icon: string; title: string; body: string; note?: string; href: string; view: View }[] = [
-  { key: "scan", label: "AI Scanning", icon: P.scan, title: "AI card scanning", body: `Read cards with ${AI_MODELS.slice(0, -1).join(", ")} or ${AI_MODELS[AI_MODELS.length - 1]}. Bring your own key or use eCard's. Every field gets a confidence score, and nothing is saved until you check it.`, note: "Included on every plan. Free covers 50 scans a month.", href: "/ai-card-scanning", view: { mock: "scan" } },
-  { key: "contacts", label: "Contacts", icon: P.users, title: "Contact management", body: "Clean, searchable contacts from every card. Tag by event, city and intent, merge duplicates, blacklist, archive and import from CSV.", note: "Google Contacts sync starts on the Starter plan.", href: "/contact-management", view: { mock: "crm" } },
-  { key: "card", label: "Digital Card", icon: P.card, title: "Your digital business card", body: "Premium templates, a QR code, Save-to-contacts and short links that count every click, with bots filtered out.", note: "Included on every plan.", href: "/digital-business-card", view: { mock: "card" } },
-  { key: "email", label: "Email Intros", icon: P.mail, title: "Intros that send themselves", body: "Preview the AI draft; it goes out from your own mailbox five seconds later. Edit or cancel any time. Works with Gmail, Outlook, Zoho, SendGrid, Brevo, Mailgun, Amazon SES, Resend or any SMTP host.", note: "Included on every plan.", href: "/email-and-whatsapp-outreach", view: { mock: "email" } },
-  { key: "whatsapp", label: "WhatsApp", icon: P.chat, title: "WhatsApp follow-ups", body: `eCard writes a personal WhatsApp message in ${WA_LANGUAGES.map((l) => l.split(" ")[0]).join(", ").replace(/, ([^,]*)$/, " or $1")} and opens WhatsApp in one tap.`, note: "Included on every plan.", href: "/email-and-whatsapp-outreach", view: { mock: "whatsapp" } },
-  { key: "telegram", label: "Telegram Bot", icon: P.send, title: "Telegram scanning bot", body: "Send a photo to the eCard bot and the contact is saved, with Open and Send buttons right in the chat. Link it once with a one-time code from Settings → Telegram.", note: "Included on every plan.", href: "/telegram-bot", view: { mock: "telegram" } },
-  { key: "meeting", label: "Meeting Memory", icon: P.mic, title: "Meeting memory", body: "Capture where you met, who introduced you and voice notes. eCard turns them into a searchable AI summary.", href: "/meeting-memory", view: { mock: "meeting" } },
-  { key: "events", label: "Events & Expos", icon: P.calendar, title: "Events & expos", body: "Group every card from a trade show and follow up with the whole room.", href: "/events-and-expos", view: { mock: "event" } },
-  { key: "tracking", label: "Link Tracking", icon: P.eye, title: "Link tracking & analytics", body: "See who opened your card, PDFs and WhatsApp links.", href: "/link-tracking-and-analytics", view: { mock: "analytics" } },
-  { key: "team", label: "Team & Security", icon: P.shield, title: "Team & security", body: "Roles for owners, admins, managers, members and scan-only guests, with two-factor sign-in, recovery codes, trusted devices, login alerts and an audit log.", note: "White label and a custom domain are on the Business plan.", href: "/team-and-security", view: { mock: "admin" } },
+  { key: "scan", label: "AI Scanning", icon: P.scan, title: "AI card scanning", body: `Read cards with ${AI_MODELS.slice(0, -1).join(", ")} or ${AI_MODELS[AI_MODELS.length - 1]}. Bring your own key or use eCard's. Every field gets a confidence score, and nothing is saved until you check it.`, note: "Included on every plan. Free covers 50 scans a month.", href: "/product/ai-card-scanning", view: { mock: "scan" } },
+  { key: "contacts", label: "Contacts", icon: P.users, title: "Contact management", body: "Clean, searchable contacts from every card. Tag by event, city and intent, merge duplicates, blacklist, archive and import from CSV.", note: "Google Contacts sync starts on the Starter plan.", href: "/product/contact-management", view: { mock: "crm" } },
+  { key: "card", label: "Digital Card", icon: P.card, title: "Your digital business card", body: "Premium templates, a QR code, Save-to-contacts and short links that count every click, with bots filtered out.", note: "Included on every plan.", href: "/product/digital-business-card", view: { mock: "card" } },
+  { key: "email", label: "Email Intros", icon: P.mail, title: "Intros that send themselves", body: "Preview the AI draft; it goes out from your own mailbox five seconds later. Edit or cancel any time. Works with Gmail, Outlook, Zoho, SendGrid, Brevo, Mailgun, Amazon SES, Resend or any SMTP host.", note: "Included on every plan.", href: "/product/email-and-whatsapp-outreach", view: { mock: "email" } },
+  { key: "whatsapp", label: "WhatsApp", icon: P.chat, title: "WhatsApp follow-ups", body: `eCard writes a personal WhatsApp message in ${WA_LANGUAGES.map((l) => l.split(" ")[0]).join(", ").replace(/, ([^,]*)$/, " or $1")} and opens WhatsApp in one tap.`, note: "Included on every plan.", href: "/product/email-and-whatsapp-outreach", view: { mock: "whatsapp" } },
+  { key: "telegram", label: "Telegram Bot", icon: P.send, title: "Telegram scanning bot", body: "Send a photo to the eCard bot and the contact is saved, with Open and Send buttons right in the chat. Link it once with a one-time code from Settings → Telegram.", note: "Included on every plan.", href: "/product/telegram-bot", view: { mock: "telegram" } },
+  { key: "meeting", label: "Meeting Memory", icon: P.mic, title: "Meeting memory", body: "Capture where you met, who introduced you and voice notes. eCard turns them into a searchable AI summary.", href: "/product/meeting-memory", view: { mock: "meeting" } },
+  { key: "events", label: "Events & Expos", icon: P.calendar, title: "Events & expos", body: "Group every card from a trade show and follow up with the whole room.", href: "/product/events-and-expos", view: { mock: "event" } },
+  { key: "tracking", label: "Link Tracking", icon: P.eye, title: "Link tracking & analytics", body: "See who opened your card, PDFs and WhatsApp links.", href: "/product/link-tracking-and-analytics", view: { mock: "analytics" } },
+  { key: "team", label: "Team & Security", icon: P.shield, title: "Team & security", body: "Roles for owners, admins, managers, members and scan-only guests, with two-factor sign-in, recovery codes, trusted devices, login alerts and an audit log.", note: "White label and a custom domain are on the Business plan.", href: "/product/team-and-security", view: { mock: "admin" } },
   { key: "google", label: "Google Sync", icon: P.sync, title: "Google Contacts & Calendar", body: "Sync contacts to Google Contacts and book meetings with Google Calendar & Meet.", note: "Google Contacts sync and Calendar & Meet booking start on the Starter plan.", href: "/integrations/google-contacts", view: { rows: [["Google Contacts", "Contact sync"], ["Google Calendar & Meet", "Meeting booking"], ["Available", "Starter plan and above"]] } },
   { key: "webhooks", label: "Webhooks", icon: P.webhook, title: "Webhooks & API", body: "Send a signed event to your own tools for every new contact.", note: "Webhooks are on the Professional plan and above.", href: "/integrations/webhooks", view: { rows: [["Event", "Every new contact"], ["Security", "Signed events"], ["Available", "Professional plan and above"]] } },
 ];
@@ -446,7 +446,7 @@ function Showcase({ tab, setTab, mocks }: { tab: string; setTab: (k: string) => 
         </div>
         <div className="l3-cta-row l3-cta-c">
           <Btn href={SITE.signUp}>Try eCard Free</Btn>
-          <Btn kind="ghost" href="/platform-overview">See The Platform Overview</Btn>
+          <Btn kind="ghost" href="/product/platform-overview">See The Platform Overview</Btn>
         </div>
       </div>
     </section>
@@ -621,11 +621,11 @@ function Compare() {
 /* =================================================== 8. WHO IT IS FOR */
 
 const AUDIENCE = [
-  { icon: P.building, name: "Real estate", body: "Turn site-visit cards into booked visits. Send the brochure with your card, see who opened it, follow up in Marathi or Hindi.", href: "/use-cases/real-estate" },
-  { icon: P.calendar, name: "Events & expos", body: "Scan the stack from every booth and follow up with the whole room the same evening.", href: "/use-cases/events-and-expos" },
-  { icon: P.briefcase, name: "Sales teams", body: "Shared workspace, roles and one place for every card the team collects.", href: "/use-cases/sales-teams" },
-  { icon: P.palette, name: "Agencies", body: "White-label cards on your own domain for the brands you represent (Business plan).", href: "/use-cases/agencies" },
-  { icon: P.rocket, name: "Startup founders", body: "Start on the Free plan with 5 users and 50 scans a month, then follow up with every investor and customer you meet.", href: "/use-cases/startup-founders" },
+  { icon: P.building, name: "Real estate", body: "Turn site-visit cards into booked visits. Send the brochure with your card, see who opened it, follow up in Marathi or Hindi.", href: "/solutions/real-estate" },
+  { icon: P.calendar, name: "Events & expos", body: "Scan the stack from every booth and follow up with the whole room the same evening.", href: "/solutions/events-and-expos" },
+  { icon: P.briefcase, name: "Sales teams", body: "Shared workspace, roles and one place for every card the team collects.", href: "/solutions/sales-teams" },
+  { icon: P.palette, name: "Agencies", body: "White-label cards on your own domain for the brands you represent (Business plan).", href: "/solutions/agencies" },
+  { icon: P.rocket, name: "Startup founders", body: "Start on the Free plan with 5 users and 50 scans a month, then follow up with every investor and customer you meet.", href: "/solutions/startup-founders" },
 ];
 
 function Tilt({ children, className }: { children: ReactNode; className?: string }) {
@@ -663,7 +663,7 @@ function Audience() {
             </Reveal>
           ))}
         </div>
-        <div className="l3-cta-row l3-cta-c"><Btn href="/use-cases">Find Your Use Case</Btn></div>
+        <div className="l3-cta-row l3-cta-c"><Btn href="/solutions/use-cases">Find Your Use Case</Btn></div>
       </div>
     </section>
   );

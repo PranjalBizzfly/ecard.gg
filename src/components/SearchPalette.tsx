@@ -10,8 +10,8 @@ export type SearchEntry = { t: string; h: string; c: string };
 
 /** Pages shown before the visitor types anything (reference: "Start here"). */
 const START_HERE = [
-  "/ai-card-scanning", "/digital-business-card", "/email-and-whatsapp-outreach",
-  "/meeting-memory", "/pricing", "/contact-sales",
+  "/product/ai-card-scanning", "/product/digital-business-card", "/product/email-and-whatsapp-outreach",
+  "/product/meeting-memory", "/pricing", "/contact-sales",
 ];
 
 const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N} ]/gu, " ");

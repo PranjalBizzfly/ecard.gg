@@ -92,7 +92,7 @@ const WHY = [
 ];
 
 const FEATURED = [
-  { icon: ScanLine, label: "AI Card Scanning", body: "Your model, reviewed before saving", href: "/ai-card-scanning", tag: "Scan" },
+  { icon: ScanLine, label: "AI Card Scanning", body: "Your model, reviewed before saving", href: "/product/ai-card-scanning", tag: "Scan" },
   { icon: ShieldCheck, label: "Trust Centre", body: "2FA, audit log, encrypted keys", href: "/trust-centre", tag: "Secure" },
   { icon: LifeBuoy, label: "Help Centre", body: "Guides and answers", href: "/support/help-centre", tag: "Support" },
   { icon: IndianRupee, label: "Pricing", body: "Free plan · 14-day trial", href: "/pricing", tag: "Plans" },

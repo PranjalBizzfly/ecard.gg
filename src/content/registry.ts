@@ -50,12 +50,19 @@ const SOURCE_PAGES: PageDef[] = [
 const REMAPPED = remapSlugs(SOURCE_PAGES);
 export const ALL_PAGES: PageDef[] = REMAPPED.pages;
 export const OLD_TO_NEW = REMAPPED.oldToNew;
+/** Section-less URLs from the previous scheme (e.g. /ai-card-scanning) -> current URLs (e.g. /features/ai-card-scanning). */
+const SECTIONLESS = remapSlugs(SOURCE_PAGES, false).oldToNew;
+export const PREV_TO_NEW = new Map([...SECTIONLESS].map(([old, prev]) => [prev, OLD_TO_NEW.get(old)!]));
 
 const bySlug = new Map(ALL_PAGES.map((p) => [p.slug, p]));
 
 export const getPage = (slug: string) => bySlug.get(slug);
 export const pagesIn = (c: CategoryKey) => ALL_PAGES.filter((p) => p.category === c);
 export const href = (slug: string) => (slug ? `/${slug}` : "/");
+
+const SECTION_CRUMBS: Record<string, { title: string; href: string }> = {
+  product: { title: "Product", href: "/product/platform-overview" },
+};
 
 /** Breadcrumb trail from slug path segments that exist as pages. */
 export function trail(slug: string) {
@@ -65,6 +72,8 @@ export function trail(slug: string) {
     const s = parts.slice(0, i).join("/");
     const p = bySlug.get(s);
     if (p) out.push({ title: p.title, href: href(s) });
+    // Section folders that are not pages themselves still show in the trail (e.g. Home > Product > AI Card Scanning).
+    else if (i < parts.length && SECTION_CRUMBS[s]) out.push(SECTION_CRUMBS[s]);
   }
   return out;
 }

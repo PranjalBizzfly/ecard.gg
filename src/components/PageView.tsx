@@ -42,7 +42,7 @@ function HeroButtons({ page, isDeal }: { page: PageDef; isDeal: boolean }) {
     page.variant === "feature" || page.variant === "guide" || page.variant === "reference"
       ? { href: "/try-a-sample-scan", label: "Try A Sample Scan" }
       : page.variant === "support"
-        ? { href: "/help-center/contact-support", label: "Contact Support" }
+        ? { href: "/resources/help-center/contact-support", label: "Contact Support" }
         : { href: "/contact", label: "Contact" };
   return (
     <div className="ip-actions">

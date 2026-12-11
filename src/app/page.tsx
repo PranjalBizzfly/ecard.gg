@@ -25,20 +25,20 @@ export function generateMetadata() {
 const STATS: [string, string, LucideIcon][] = [["7", "AI models to choose from", Bot], ["3", "WhatsApp languages", Languages], ["5s", "to auto-send an intro", Timer], ["14 days", "free Pro trial", Gift], ["256-bit", "encryption for your keys", Lock], ["₹0", "to start on Free", Wallet]];
 
 const SHOWCASE: { eyebrow: string; icon: IconName; title: string; body: string; points: string[]; href: string; visual: VisualKey }[] = [
-  { eyebrow: "AI card scanning", icon: "scan", title: "Your model. Your keys. Your review.", body: "Read cards with Claude, OpenAI, Gemini, DeepSeek or Grok. Bring your own key or use ours. Every field gets a confidence score, and nothing is saved until you check it.", points: ["Front and back of the card", "Addresses checked against Google Maps", "Key pool with automatic failover"], href: "/ai-card-scanning", visual: "scan" },
-  { eyebrow: "Telegram capture", icon: "send", title: "Snap a card in Telegram. It's saved and emailed.", body: "Send a photo to the eCard bot. The contact lands in your workspace with Open and Send buttons right in the chat. Link it once with a one-time code from Settings → Telegram.", points: ["No app switch at the booth", "Every forwarded card lands in your workspace", "Works for the whole team"], href: "/telegram-bot", visual: "telegram" },
-  { eyebrow: "WhatsApp follow-ups", icon: "message", title: `Personal messages in ${WA_LANGUAGES.length} languages.`, body: "eCard writes a personal WhatsApp message in English, Hindi or Marathi and opens WhatsApp in one tap.", points: WA_LANGUAGES, href: "/whatsapp-follow-ups", visual: "whatsapp" },
-  { eyebrow: "Intros that send themselves", icon: "mail", title: "Preview it. It sends in five seconds.", body: "Preview the AI draft; it goes out from your own SMTP five seconds later. Edit or cancel any time. Works with Gmail, Outlook, Zoho, SendGrid and any SMTP host.", points: ["From your own mailbox", "Edit or cancel before it sends", "Includes your digital card"], href: "/automated-email-outreach", visual: "email" },
-  { eyebrow: "Meeting memory", icon: "mic", title: "Remember where you met and what was said.", body: "Capture the place, who introduced you, and voice notes. eCard turns them into a searchable AI summary.", points: ["Where you met & who introduced you", "Voice notes", "Searchable AI summary"], href: "/meeting-memory", visual: "meeting" },
+  { eyebrow: "AI card scanning", icon: "scan", title: "Your model. Your keys. Your review.", body: "Read cards with Claude, OpenAI, Gemini, DeepSeek or Grok. Bring your own key or use ours. Every field gets a confidence score, and nothing is saved until you check it.", points: ["Front and back of the card", "Addresses checked against Google Maps", "Key pool with automatic failover"], href: "/product/ai-card-scanning", visual: "scan" },
+  { eyebrow: "Telegram capture", icon: "send", title: "Snap a card in Telegram. It's saved and emailed.", body: "Send a photo to the eCard bot. The contact lands in your workspace with Open and Send buttons right in the chat. Link it once with a one-time code from Settings → Telegram.", points: ["No app switch at the booth", "Every forwarded card lands in your workspace", "Works for the whole team"], href: "/product/telegram-bot", visual: "telegram" },
+  { eyebrow: "WhatsApp follow-ups", icon: "message", title: `Personal messages in ${WA_LANGUAGES.length} languages.`, body: "eCard writes a personal WhatsApp message in English, Hindi or Marathi and opens WhatsApp in one tap.", points: WA_LANGUAGES, href: "/product/whatsapp-follow-ups", visual: "whatsapp" },
+  { eyebrow: "Intros that send themselves", icon: "mail", title: "Preview it. It sends in five seconds.", body: "Preview the AI draft; it goes out from your own SMTP five seconds later. Edit or cancel any time. Works with Gmail, Outlook, Zoho, SendGrid and any SMTP host.", points: ["From your own mailbox", "Edit or cancel before it sends", "Includes your digital card"], href: "/product/automated-email-outreach", visual: "email" },
+  { eyebrow: "Meeting memory", icon: "mic", title: "Remember where you met and what was said.", body: "Capture the place, who introduced you, and voice notes. eCard turns them into a searchable AI summary.", points: ["Where you met & who introduced you", "Voice notes", "Searchable AI summary"], href: "/product/meeting-memory", visual: "meeting" },
 ];
 
 const GRID: { icon: IconName; title: string; body: string; href: string; chips?: string[] }[] = [
-  { icon: "card", title: "Your own digital business card", body: "Premium templates, QR code, Save-to-contacts and short links that count every click, with bots filtered out.", href: "/digital-business-card", chips: ["Templates", "QR code", "Save to contacts", "Short links"] },
-  { icon: "chart", title: "Link-click tracking", body: "See who opened your card, PDFs and WhatsApp links.", href: "/link-tracking-and-analytics" },
-  { icon: "search", title: "Ask in plain English", body: "“Investors I met in Mumbai last month.”", href: "/contact-management/natural-language-search" },
-  { icon: "calendar", title: "Events & expos", body: "Group every card from a trade show and follow up with the whole room.", href: "/events-and-expos", chips: ["Group by event", "Follow up with the room"] },
-  { icon: "merge", title: "Clean data", body: "Duplicate merge, blacklist, archive, CSV import and Google Contacts sync.", href: "/contact-management", chips: ["Duplicate merge", "Blacklist", "Archive", "CSV import", "Google Contacts sync"] },
-  { icon: "shield", title: "Team & admin", body: "Roles, 2FA, login alerts, audit log, white-label and signed webhooks.", href: "/team-and-security" },
+  { icon: "card", title: "Your own digital business card", body: "Premium templates, QR code, Save-to-contacts and short links that count every click, with bots filtered out.", href: "/product/digital-business-card", chips: ["Templates", "QR code", "Save to contacts", "Short links"] },
+  { icon: "chart", title: "Link-click tracking", body: "See who opened your card, PDFs and WhatsApp links.", href: "/product/link-tracking-and-analytics" },
+  { icon: "search", title: "Ask in plain English", body: "“Investors I met in Mumbai last month.”", href: "/product/contact-management/natural-language-search" },
+  { icon: "calendar", title: "Events & expos", body: "Group every card from a trade show and follow up with the whole room.", href: "/product/events-and-expos", chips: ["Group by event", "Follow up with the room"] },
+  { icon: "merge", title: "Clean data", body: "Duplicate merge, blacklist, archive, CSV import and Google Contacts sync.", href: "/product/contact-management", chips: ["Duplicate merge", "Blacklist", "Archive", "CSV import", "Google Contacts sync"] },
+  { icon: "shield", title: "Team & admin", body: "Roles, 2FA, login alerts, audit log, white-label and signed webhooks.", href: "/product/team-and-security" },
 ];
 // Bento rhythm: [wide][1] / [1][wide] / [wide][1]
 const WIDE = [true, false, false, true, true, false];
@@ -46,10 +46,10 @@ const WIDE = [true, false, false, true, true, false];
 const STEPS: [IconName, string, string][] = [["scan", "Scan", "Snap the front and back in any phone browser or Telegram."], ["check", "Review", "Check fields with confidence scores before saving."], ["tag", "Organize", "Tag by event, city and intent. Merge duplicates."], ["send", "Follow up", "Email from your SMTP or WhatsApp in three languages."]];
 
 const USE_CASES: { icon: IconName; title: string; body: string; href: string }[] = [
-  { icon: "building", title: "Real estate", body: "Turn site-visit cards into booked visits. Send the brochure with your card, see who opened it, follow up in Marathi or Hindi.", href: "/use-cases/real-estate" },
-  { icon: "calendar", title: "Events & expos", body: "Scan the stack from every booth and follow up with the whole room the same evening.", href: "/use-cases/events-and-expos" },
-  { icon: "briefcase", title: "Sales teams", body: "Shared workspace, roles and one place for every card the team collects.", href: "/use-cases/sales-teams" },
-  { icon: "palette", title: "Agencies", body: "White-label cards on your own domain for the brands you represent.", href: "/use-cases/agencies" },
+  { icon: "building", title: "Real estate", body: "Turn site-visit cards into booked visits. Send the brochure with your card, see who opened it, follow up in Marathi or Hindi.", href: "/solutions/real-estate" },
+  { icon: "calendar", title: "Events & expos", body: "Scan the stack from every booth and follow up with the whole room the same evening.", href: "/solutions/events-and-expos" },
+  { icon: "briefcase", title: "Sales teams", body: "Shared workspace, roles and one place for every card the team collects.", href: "/solutions/sales-teams" },
+  { icon: "palette", title: "Agencies", body: "White-label cards on your own domain for the brands you represent.", href: "/solutions/agencies" },
 ];
 
 const INTEGRATIONS = [["Telegram", "telegram"], ["WhatsApp", "whatsapp"], ["Gmail", "gmail"], ["Outlook", "outlook"], ["Google Contacts", "google-contacts"], ["Google Maps", "google-maps"], ["Razorpay · UPI", "razorpay-upi"], ["Stripe", "stripe"], ["Claude", "claude"], ["OpenAI", "openai"], ["Gemini", "gemini"], ["Zoho Mail", "zoho-mail"], ["SendGrid", "sendgrid"], ["Webhooks", "webhooks"], ["CSV import", "csv-import"]];
@@ -138,7 +138,7 @@ export default function Home() {
             </li>
           ))}
         </ul>
-        <div className="mt-10 text-center"><Link href="/platform-overview" className="hm-outline">Explore The Platform <ArrowRight className="size-4" aria-hidden /></Link></div>
+        <div className="mt-10 text-center"><Link href="/product/platform-overview" className="hm-outline">Explore The Platform <ArrowRight className="size-4" aria-hidden /></Link></div>
       </section>
 
       {/* 5 · How it works (band) */}
@@ -164,7 +164,7 @@ export default function Home() {
           <SectionHead align="left" pill="Team & admin" title="Controls your admin" accent="will actually like." />
           <div className="mt-6 flex flex-wrap gap-2">{ROLES.map((r) => <span key={r} className="hm-chip">{r}</span>)}</div>
           <ul className="mt-8 grid gap-4">{TEAM_POINTS.map((t) => <li key={t} className="flex items-start gap-3 text-ink-700"><span className="hm-tick" aria-hidden><Check className="size-3.5" /></span>{t}</li>)}</ul>
-          <Link href="/team-and-security" className="mt-8 inline-flex items-center gap-1 font-bold text-brand-600">Team & Security <ArrowRight className="size-4" aria-hidden /></Link>
+          <Link href="/product/team-and-security" className="mt-8 inline-flex items-center gap-1 font-bold text-brand-600">Team & Security <ArrowRight className="size-4" aria-hidden /></Link>
         </div>
         <div className="grid min-w-0 gap-4 sm:grid-cols-2"><Visual kind="team" /><Visual kind="security" /></div>
       </section>
@@ -193,7 +193,7 @@ export default function Home() {
             {INTEGRATIONS.map(([n, s], i) => <li key={s}><Link href={pathFor(`integrations/${s}`)} className="hm-uc-item hm-card-hover"><span className="hm-uc-num" aria-hidden>{String(i + 1).padStart(2, "0")}</span>{titleFor(`integrations/${s}`)}</Link></li>)}
           </ul>
         </div>
-        <div className="mt-10 text-center"><Link href="/use-cases" className="hm-outline">All Use Cases <ArrowRight className="size-4" aria-hidden /></Link></div>
+        <div className="mt-10 text-center"><Link href="/solutions/use-cases" className="hm-outline">All Use Cases <ArrowRight className="size-4" aria-hidden /></Link></div>
       </section>
 
       {/* 8 · Try it (band) */}
@@ -221,7 +221,7 @@ export default function Home() {
       <section id="faq" className="container-x hm-sec scroll-mt-28 pt-0">
         <SectionHead pill="FAQ" title="Questions," accent="answered." />
         <div className="hm-faq mx-auto mt-10 max-w-3xl"><FaqList faqs={FAQS} /></div>
-        <div className="mt-10 text-center"><Link href="/help-center" className="hm-outline">Help &amp; FAQ <ArrowRight className="size-4" aria-hidden /></Link></div>
+        <div className="mt-10 text-center"><Link href="/resources/help-center" className="hm-outline">Help &amp; FAQ <ArrowRight className="size-4" aria-hidden /></Link></div>
       </section>
 
       {/* 12 · Closing CTA panel */}
