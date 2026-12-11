@@ -36,7 +36,7 @@ export const pages: PageDef[] = [
           ["Starter", "₹299", "20", "1,000", "Google Contacts sync, Calendar & Meet booking"],
           ["Professional", "₹999", "100", "5,000", "+ Webhooks"],
           ["Business", "₹2,999", "Unlimited", "Unlimited", "+ White label & custom domain"],
-          ["Enterprise", "Custom", "Unlimited", "Unlimited", "Same as Business; contact sales@bizzfly.com"],
+          ["Enterprise", "Custom", "Unlimited", "Unlimited", "Same as Business; contact contact@ecard.gg"],
         ],
       },
       {
@@ -110,7 +110,7 @@ export const pages: PageDef[] = [
           "Getting-started and setup guides in the resources section",
           "The help centre at /help for account, billing, scanning and email questions",
           "The glossary for CRM and networking terms",
-          "sales@bizzfly.com for Enterprise and commercial questions",
+          "contact@ecard.gg for Enterprise and commercial questions",
         ],
       },
       {
@@ -121,12 +121,12 @@ export const pages: PageDef[] = [
           "Useful details to include are the number of users, how many cards you expect to scan each month, which email provider and AI model you plan to use, any security or procurement questionnaires you need completed, and your timeline. A clear brief makes it easier for eCard to say what it can and cannot offer.",
         ],
       },
-      {"type":"table","heading":"What is and is not offered","headers":["Type of help","Status"],"rows":[["Setup guides and help centre","Available on the site"],["14-day Professional trial","Available, no card needed"],["Enterprise plan with custom pricing","Available via sales@bizzfly.com"],["Implementation or migration services","Not published"],["Training courses or certification","Not published"],["Dedicated support SLA","Not published"]]},
-      {"type":"callout","tone":"tip","title":"Before you ask for services","body":"Try the self-serve route first during the 14-day Professional trial. Note exactly where you got stuck, then send those specifics to sales@bizzfly.com. A concrete list of blockers is far easier to answer than a general request for help, and it shows quickly whether self-serve is enough for your team."},
+      {"type":"table","heading":"What is and is not offered","headers":["Type of help","Status"],"rows":[["Setup guides and help centre","Available on the site"],["14-day Professional trial","Available, no card needed"],["Enterprise plan with custom pricing","Available via contact@ecard.gg"],["Implementation or migration services","Not published"],["Training courses or certification","Not published"],["Dedicated support SLA","Not published"]]},
+      {"type":"callout","tone":"tip","title":"Before you ask for services","body":"Try the self-serve route first during the 14-day Professional trial. Note exactly where you got stuck, then send those specifics to contact@ecard.gg. A concrete list of blockers is far easier to answer than a general request for help, and it shows quickly whether self-serve is enough for your team."},
     ],
     faqs: [
       { q: "Can I get help migrating from a spreadsheet?", a: "The CSV import guide covers bringing contacts in from a spreadsheet. No paid migration service is published." },
-      { q: "Does eCard offer onboarding or training services?", a: "eCard has not published any paid services. Self-serve guides cover setup, and you can ask about Enterprise needs at sales@bizzfly.com." },
+      { q: "Does eCard offer onboarding or training services?", a: "eCard has not published any paid services. Self-serve guides cover setup, and you can ask about Enterprise needs at contact@ecard.gg." },
       { q: "Is there a service-level agreement?", a: "No SLA is published. Ask eCard directly if your procurement process requires one." },
       { q: "Can eCard set up my SMTP for me?", a: "eCard does not publish a setup service. The SMTP setup guide walks you through connecting your own mailbox." },
     ],

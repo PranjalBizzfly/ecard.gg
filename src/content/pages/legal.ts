@@ -4,7 +4,7 @@ const DRAFT = (doc: string) => ({
   type: "callout" as const,
   tone: "note" as const,
   title: "Draft Pending Review",
-  body: `This ${doc} is a draft pending review by eCard. It is not yet the binding policy and may change before publication. For questions in the meantime, contact sales@bizzfly.com.`,
+  body: `This ${doc} is a draft pending review by eCard. It is not yet the binding policy and may change before publication. For questions in the meantime, contact contact@ecard.gg.`,
 });
 
 export const pages: PageDef[] = [
@@ -203,7 +203,7 @@ export const pages: PageDef[] = [
         type: "prose",
         heading: "Changes And Contact",
         paragraphs: [
-          "Updated terms will be posted on this page. Questions can be sent to sales@bizzfly.com."
+          "Updated terms will be posted on this page. Questions can be sent to contact@ecard.gg."
         ]
       },
       {
@@ -319,7 +319,7 @@ export const pages: PageDef[] = [
           },
           {
             title: "Contact eCard",
-            body: "Send the report to sales@bizzfly.com or the contact on the eCard contact page."
+            body: "Send the report to contact@ecard.gg or the contact on the eCard contact page."
           },
           {
             title: "Do Not Retaliate",
@@ -370,7 +370,7 @@ export const pages: PageDef[] = [
         type: "prose",
         heading: "Questions About This Policy",
         paragraphs: [
-          "If you are unsure whether a planned use is acceptable, ask before you start by contacting sales@bizzfly.com."
+          "If you are unsure whether a planned use is acceptable, ask before you start by contacting contact@ecard.gg."
         ]
       },
     ],
@@ -607,7 +607,7 @@ export const pages: PageDef[] = [
         type: "prose",
         heading: "Requesting A Data Processing Agreement",
         paragraphs: [
-          "Organisations that need a signed agreement can contact sales@bizzfly.com. The final terms will be provided once review is complete."
+          "Organisations that need a signed agreement can contact contact@ecard.gg. The final terms will be provided once review is complete."
         ]
       },
       {
@@ -639,7 +639,7 @@ export const pages: PageDef[] = [
         type: "prose",
         heading: "Questions About This Draft",
         paragraphs: [
-          "Customers reviewing eCard for procurement can send questions about processing, security features or providers to sales@bizzfly.com while this document is pending review."
+          "Customers reviewing eCard for procurement can send questions about processing, security features or providers to contact@ecard.gg while this document is pending review."
         ]
       },
     ],

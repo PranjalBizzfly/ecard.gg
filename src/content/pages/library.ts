@@ -35,7 +35,7 @@ export const pages: PageDef[] = [
       ] },
       { type: "split", heading: "Want Something Written About?", body: [
         "If there is a topic you would like eCard to explain, the feedback page is the right place to say so. Suggestions from people who actually collect visiting cards are the best signal for what is worth writing.",
-        "For commercial questions, such as Enterprise plans, the verified contact is sales@bizzfly.com.",
+        "For commercial questions, such as Enterprise plans, the verified contact is contact@ecard.gg.",
       ], points: ["Suggest topics on the feedback page", "Browse the glossary for definitions", "Check use-case pages for your industry"] },
     ],
     faqs: [
@@ -177,7 +177,7 @@ export const pages: PageDef[] = [
         { title: "Use Cases", body: "How different roles and industries might apply a visiting-card CRM.", icon: "briefcase" },
       ] },
       { type: "split", heading: "Looking For Data For A Decision?", body: [
-        "If you are evaluating eCard for a team and need specific information, the plan comparison and pricing FAQ pages set out what is published. For Enterprise questions, write to sales@bizzfly.com.",
+        "If you are evaluating eCard for a team and need specific information, the plan comparison and pricing FAQ pages set out what is published. For Enterprise questions, write to contact@ecard.gg.",
       ], points: ["Compare plans side by side", "Read the pricing FAQ", "Try the 14-day Professional trial"] },
       { type: "prose", heading: "Measuring Your Own Results Instead", paragraphs: [
         "In the absence of published research, the most relevant numbers are your own. A useful exercise after any event is to count three things: how many cards you collected, how many contacts you followed up within two days, and how many of those led to a reply or meeting. Tracked over a few events, those figures tell you more about what works for you than any industry average.",
@@ -227,15 +227,15 @@ export const pages: PageDef[] = [
       ] },
       { type: "prose", heading: "What A Good Technical Paper Should Answer", paragraphs: [
         "When eCard or any vendor does publish a technical paper, a few questions are worth checking it against. Does it explain where data is processed and stored? Does it describe how credentials and keys are protected, and who inside the company can access customer data? Does it state what happens to data when an account is closed?",
-        "For eCard today, some of these are answered by verified pages, such as encryption of API keys and SMTP passwords with AES-256-GCM and the compliance checklist for consent, export and deletion. Others, such as hosting location or retention periods, are not published, and you should ask directly at sales@bizzfly.com rather than assume an answer.",
+        "For eCard today, some of these are answered by verified pages, such as encryption of API keys and SMTP passwords with AES-256-GCM and the compliance checklist for consent, export and deletion. Others, such as hosting location or retention periods, are not published, and you should ask directly at contact@ecard.gg rather than assume an answer.",
       ] },
     ],
     faqs: [
       { q: "Can I use the verified pages in a procurement document?", a: "Yes. Quote the specific pages and check them again close to your decision, since product pages are updated in place." },
-      { q: "Where is eCard's data hosted?", a: "eCard has not published its hosting location. Ask sales@bizzfly.com if it matters for your evaluation." },
+      { q: "Where is eCard's data hosted?", a: "eCard has not published its hosting location. Ask contact@ecard.gg if it matters for your evaluation." },
       { q: "Does eCard have a security whitepaper?", a: "No. eCard has not published one. The security-related pages describe the verified controls, such as 2FA and AES-256-GCM encryption of API keys and SMTP passwords." },
       { q: "Does eCard hold certifications like SOC 2 or ISO 27001?", a: "eCard has not published any certifications. Do not assume any are held." },
-      { q: "Who can I ask for more technical detail?", a: "For Enterprise enquiries, write to sales@bizzfly.com." },
+      { q: "Who can I ask for more technical detail?", a: "For Enterprise enquiries, write to contact@ecard.gg." },
     ],
     related: ["reports", "trust/security", "integrations/api", "pricing/compare-plans", "pricing/free-trial"],
   },
@@ -272,7 +272,7 @@ export const pages: PageDef[] = [
       ] },
       { type: "prose", heading: "Questions You Would Have Asked Live", paragraphs: [
         "One advantage of a webinar is the chance to ask questions. Without one, the Help Center collects answers to common questions about accounts and sign-in, password reset, billing, scanning, email sending and Telegram. Most first-week questions are covered there.",
-        "If your question is about whether eCard suits a particular kind of team, the use-case pages and the plan comparison are the best starting points. For Enterprise-level questions, such as larger teams or specific requirements, email sales@bizzfly.com with a short description of what you need. Writing the question down is often quicker than waiting for a scheduled session.",
+        "If your question is about whether eCard suits a particular kind of team, the use-case pages and the plan comparison are the best starting points. For Enterprise-level questions, such as larger teams or specific requirements, email contact@ecard.gg with a short description of what you need. Writing the question down is often quicker than waiting for a scheduled session.",
       ] },
       { type: "bullets", heading: "Make Your Own Session Stick", intro: "General tips for any internal training on a new tool.", items: [
         "Use real cards from a recent meeting, not invented examples, so the result feels relevant.",
@@ -284,7 +284,7 @@ export const pages: PageDef[] = [
     faqs: [
       { q: "Can I register for an eCard webinar?", a: "Not yet. eCard has not published any webinars or registration pages." },
       { q: "Are there recorded demos?", a: "eCard has not published recorded demos. The product tour page gives an overview in text." },
-      { q: "Can my team get a live walkthrough?", a: "eCard has not published a training offer. For Enterprise enquiries, write to sales@bizzfly.com." },
+      { q: "Can my team get a live walkthrough?", a: "eCard has not published a training offer. For Enterprise enquiries, write to contact@ecard.gg." },
       { q: "What should a new team read first?", a: "The Getting Started guide and Inviting Your Team guide." },
     ],
     related: ["product-tour", "how-it-works", "resources/guides/getting-started", "resources/guides/inviting-your-team", "help"],

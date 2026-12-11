@@ -60,20 +60,20 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "note",
         title: "Publication Status",
-        body: "No developer subdomain, API reference, SDK or developer terms have been published. Questions about API access go to sales@bizzfly.com.",
+        body: "No developer subdomain, API reference, SDK or developer terms have been published. Questions about API access go to contact@ecard.gg.",
       },
       {
         type: "prose",
         heading: "Who This Page Is For",
         paragraphs: [
           "The main API and Webhooks pages in the integrations section explain what those features are. This page is aimed at the engineer or technical founder deciding whether eCard can slot into an existing stack. The short answer is that the push route (webhooks) is ready to try on a trial workspace, while anything that depends on a published API contract needs a written conversation with eCard first.",
-          "If your organisation needs formal developer terms, service levels or a stable API before committing, put those requirements in writing to sales@bizzfly.com and treat the reply as the reference, because nothing equivalent is published on this site.",
+          "If your organisation needs formal developer terms, service levels or a stable API before committing, put those requirements in writing to contact@ecard.gg and treat the reply as the reference, because nothing equivalent is published on this site.",
         ],
       },
     ],
     faqs: [
       { q: "Is there a developers.ecard.gg site?", a: "No. Developer-relevant information is on the integrations pages and the webhook setup guide of this site." },
-      { q: "Can I get API documentation?", a: "No public API reference is published. Ask sales@bizzfly.com about access for your use case." },
+      { q: "Can I get API documentation?", a: "No public API reference is published. Ask contact@ecard.gg about access for your use case." },
       { q: "Which plan includes webhooks?", a: "Professional (₹999 a month) and above. The 14-day trial is on Professional, so you can test them." },
       { q: "Can I use my own AI model?", a: "Yes. eCard supports bring-your-own-key for several providers and custom endpoints, with a key pool and failover." },
       { q: "Is there a developer community or Discord?", a: "None has been published." },
@@ -195,7 +195,7 @@ export const pages: PageDef[] = [
           "No self-service key console",
           "No published endpoints",
           "Webhooks on Professional and above",
-          "Enquiries to sales@bizzfly.com",
+          "Enquiries to contact@ecard.gg",
         ],
       },
       {
@@ -205,7 +205,7 @@ export const pages: PageDef[] = [
           { title: "Describe The Use Case", body: "For example: send each new contact to our internal sales system within minutes." },
           { title: "Say What Data You Need", body: "List the fields and the direction: reading from eCard, writing to it, or both." },
           { title: "Mention Volume And Plan", body: "Roughly how many contacts a month, and which plan you're on or considering." },
-          { title: "Email sales@bizzfly.com", body: "Keep the written reply as your reference until documentation is published." },
+          { title: "Email contact@ecard.gg", body: "Keep the written reply as your reference until documentation is published." },
         ],
       },
       {
@@ -229,11 +229,11 @@ export const pages: PageDef[] = [
       },
     ],
     faqs: [
-      { q: "How do I get an eCard API key?", a: "No self-service API key process is published. Ask sales@bizzfly.com." },
+      { q: "How do I get an eCard API key?", a: "No self-service API key process is published. Ask contact@ecard.gg." },
       { q: "What are the rate limits?", a: "None are published." },
       { q: "Is the API available on the Free plan?", a: "eCard hasn't published API plan availability. Webhooks are on Professional and above." },
       { q: "Are webhook events signed?", a: "Yes. eCard says webhooks send signed events for each new contact. Verify the signature before trusting a payload." },
-      { q: "Can I build a public product on the eCard API?", a: "Not on the basis of anything published today. There are no developer terms, no stability promises and no listing programme. If you have a commercial idea, describe it to sales@bizzfly.com and wait for a written answer before investing engineering time." },
+      { q: "Can I build a public product on the eCard API?", a: "Not on the basis of anything published today. There are no developer terms, no stability promises and no listing programme. If you have a commercial idea, describe it to contact@ecard.gg and wait for a written answer before investing engineering time." },
     ],
     related: ["integrations/api", "integrations/webhooks", "resources/guides/setting-up-webhooks", "developer-sites/sandbox", "pricing/professional"],
     source: "mixed",
@@ -307,7 +307,7 @@ export const pages: PageDef[] = [
     ],
     faqs: [
       { q: "Where is the eCard status page?", a: "There isn't one published." },
-      { q: "What uptime does eCard guarantee?", a: "No uptime figure or SLA is published. Enterprise buyers can ask sales@bizzfly.com." },
+      { q: "What uptime does eCard guarantee?", a: "No uptime figure or SLA is published. Enterprise buyers can ask contact@ecard.gg." },
       { q: "How will I know about an outage?", a: "eCard hasn't published an incident notification process." },
       { q: "Scanning is failing for everyone on my team. What first?", a: "Check your AI provider's status and your key's limits, since scanning uses the model and key you configure." },
       { q: "Could the problem be my plan's scan limit?", a: "Yes. Each plan has a monthly scan limit: 50 on Free, 1,000 on Starter and 5,000 on Professional, with unlimited scans on Business and Enterprise. Check your usage before assuming an outage." },
@@ -463,7 +463,7 @@ export const pages: PageDef[] = [
     ],
     faqs: [
       { q: "Is there an eCard sandbox?", a: "No. eCard hasn't published one." },
-      { q: "Can I get test API keys?", a: "No test keys are published. Ask sales@bizzfly.com about API access." },
+      { q: "Can I get test API keys?", a: "No test keys are published. Ask contact@ecard.gg about API access." },
       { q: "Will test scans use my quota?", a: "Yes. Scans count towards your plan's monthly limit and use your own AI provider key." },
       { q: "Can I use the sample scan demo for testing?", a: "The sample scan demo shows three fictional personas. It's for seeing how scanning works, not for integration testing." },
       { q: "Can I test webhooks on the Free plan?", a: "No. Webhooks are on Professional and above. The 14-day trial runs on Professional, so you can test them there without paying." },
@@ -617,7 +617,7 @@ export const pages: PageDef[] = [
     ],
     faqs: [
       { q: "Where can I see eCard updates?", a: "No changelog is published." },
-      { q: "Will I be told about breaking API changes?", a: "No deprecation policy is published. Enterprise buyers can raise this with sales@bizzfly.com." },
+      { q: "Will I be told about breaking API changes?", a: "No deprecation policy is published. Enterprise buyers can raise this with contact@ecard.gg." },
       { q: "Is the 'What's new: Telegram' page a release note?", a: "No. It describes the feature, not a dated release." },
       { q: "Does eCard use version numbers?", a: "None are published. eCard is a browser-based service, so you always use the current version." },
       { q: "Will this page become a real changelog?", a: "If eCard publishes release notes, this page will point to them. Until then it explains the gap and how to manage without it, so your team isn't caught out." },

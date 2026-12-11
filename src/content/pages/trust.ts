@@ -31,7 +31,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "note",
         title: "What Has Not Been Published",
-        body: "eCard has not yet published security certifications or attestations, third-party audit reports, a status page, uptime figures, a dedicated security contact or a bug bounty. The pages in this section say so plainly rather than implying otherwise. For questions, write to sales@bizzfly.com.",
+        body: "eCard has not yet published security certifications or attestations, third-party audit reports, a status page, uptime figures, a dedicated security contact or a bug bounty. The pages in this section say so plainly rather than implying otherwise. For questions, write to contact@ecard.gg.",
       },
       {
         type: "split",
@@ -72,7 +72,7 @@ export const pages: PageDef[] = [
     faqs: [
       { q: "Is my data safe with eCard?", a: "Secrets are encrypted at rest with AES-256-GCM, accounts support two-factor sign-in, and workspaces have roles, an audit log and export/delete tools for compliance." },
       { q: "Is eCard certified to any security standard?", a: "eCard has not published any certifications or attestations." },
-      { q: "How do I report a security issue?", a: "There is no dedicated security contact published yet. See the Responsible Disclosure page for how to raise it safely via sales@bizzfly.com." },
+      { q: "How do I report a security issue?", a: "There is no dedicated security contact published yet. See the Responsible Disclosure page for how to raise it safely via contact@ecard.gg." },
       { q: "Where are eCard’s legal policies?", a: "Draft privacy, terms, cookie, data processing and acceptable-use documents are in the Legal Centre. They are pending review and not yet binding." },
     ],
     related: ["trust/security", "trust/privacy", "trust/compliance", "features/team-security", "legal"],
@@ -138,7 +138,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "note",
         title: "Not Published",
-        body: "eCard has not published penetration-test results, hosting details, uptime figures, a status page or certifications. If you need this information for a procurement review, write to sales@bizzfly.com.",
+        body: "eCard has not published penetration-test results, hosting details, uptime figures, a status page or certifications. If you need this information for a procurement review, write to contact@ecard.gg.",
       },
       {
         type: "prose",
@@ -206,7 +206,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "note",
         title: "Policy Status",
-        body: "eCard’s privacy policy and data processing terms are currently drafts pending review. eCard has not published specific retention periods, sub-processor lists or data locations. Questions can go to sales@bizzfly.com.",
+        body: "eCard’s privacy policy and data processing terms are currently drafts pending review. eCard has not published specific retention periods, sub-processor lists or data locations. Questions can go to contact@ecard.gg.",
       },
       {
         type: "prose",
@@ -331,7 +331,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "note",
         title: "None Published",
-        body: "eCard has not published any certifications, attestations or third-party audit reports. Please do not describe eCard as certified to any standard. If you need this for procurement, contact sales@bizzfly.com.",
+        body: "eCard has not published any certifications, attestations or third-party audit reports. Please do not describe eCard as certified to any standard. If you need this for procurement, contact contact@ecard.gg.",
       },
       {
         type: "prose",
@@ -371,15 +371,15 @@ export const pages: PageDef[] = [
         paragraphs: [
           "Some websites show certification logos without a report behind them, or describe themselves as “compliant” with a framework they have never been audited against. That can mislead buyers who rely on those signals. eCard does not display any certification badges because none have been published, and this page exists so the absence is clear rather than hidden.",
           "If certifications are obtained in future, this page will name them, describe their scope and explain how to request the related report. Until then, the most reliable information is the list of verified controls on the Security page, which you can test yourself in a free workspace.",
-          "For larger organisations that need formal assurance before buying, the Enterprise route through sales@bizzfly.com is the right place to discuss requirements.",
+          "For larger organisations that need formal assurance before buying, the Enterprise route through contact@ecard.gg is the right place to discuss requirements.",
         ],
       },
     ],
     faqs: [
       { q: "Is eCard SOC 2 or ISO 27001 certified?", a: "eCard has not published any certifications, including these." },
-      { q: "Can I get an audit report?", a: "No audit reports are published. You can ask sales@bizzfly.com." },
+      { q: "Can I get an audit report?", a: "No audit reports are published. You can ask contact@ecard.gg." },
       { q: "What security facts are verified?", a: "2FA with authenticator and recovery codes, trusted devices, login alerts, AES-256-GCM for secrets, roles, an audit log and a compliance checklist." },
-      { q: "Will eCard get certified in future?", a: "No plans have been published. Ask sales@bizzfly.com if this affects your decision." },
+      { q: "Will eCard get certified in future?", a: "No plans have been published. Ask contact@ecard.gg if this affects your decision." },
       { q: "Can I describe eCard as compliant in my own vendor register?", a: "Please don’t. Record the verified controls instead, such as 2FA, AES-256-GCM for secrets, roles, the audit log and the compliance checklist, and note that no certifications are published." },
     ],
     related: ["trust", "trust/security", "trust/compliance", "pricing/enterprise"],
@@ -402,13 +402,13 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "note",
         title: "No Dedicated Channel Yet",
-        body: "eCard has not published a security email address, disclosure policy, safe-harbour statement or bug bounty. For now, contact sales@bizzfly.com to ask for a security contact. Do not send exploit details until a dedicated channel has been confirmed.",
+        body: "eCard has not published a security email address, disclosure policy, safe-harbour statement or bug bounty. For now, contact contact@ecard.gg to ask for a security contact. Do not send exploit details until a dedicated channel has been confirmed.",
       },
       {
         type: "steps",
         heading: "How To Report Today",
         steps: [
-          { title: "Write A Short First Message", body: "Email sales@bizzfly.com with the subject “Security report”. Say that you believe you have found a security issue and ask who should receive the details." },
+          { title: "Write A Short First Message", body: "Email contact@ecard.gg with the subject “Security report”. Say that you believe you have found a security issue and ask who should receive the details." },
           { title: "Describe Impact, Not Method", body: "You can say which area is affected, for example sign-in or link sharing, without including steps to reproduce." },
           { title: "Wait For A Confirmed Contact", body: "Share technical details only once eCard confirms the right recipient and channel." },
           { title: "Keep It Confidential", body: "Give eCard reasonable time to investigate before discussing the issue publicly." },
@@ -446,7 +446,7 @@ export const pages: PageDef[] = [
     ],
     faqs: [
       { q: "Does eCard have a bug bounty?", a: "No bug bounty is published." },
-      { q: "Is there a security email address?", a: "Not yet. Use sales@bizzfly.com to request a security contact, without exploit details." },
+      { q: "Is there a security email address?", a: "Not yet. Use contact@ecard.gg to request a security contact, without exploit details." },
       { q: "Will I be protected legally if I test eCard?", a: "eCard has not published a safe-harbour statement. Do not assume any legal protection." },
       { q: "My account looks compromised. What should I do?", a: "Change your password, review trusted devices and login alerts, rotate stored keys and SMTP passwords, and check the audit log." },
     ],

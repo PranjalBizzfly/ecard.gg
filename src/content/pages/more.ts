@@ -852,7 +852,7 @@ const extra: Record<string, { sections: Section[]; faqs?: FAQ[] }> = {
           "Check whether it is in the base set, most core features are",
           "Check the pricing page's extras for your plan",
           "Remember storage limits too: 1 GB, 25 GB, 250 GB or unlimited",
-          "Ask sales@bizzfly.com for anything the pricing page does not cover",
+          "Ask contact@ecard.gg for anything the pricing page does not cover",
         ],
       },
     ],
@@ -891,7 +891,7 @@ const extra: Record<string, { sections: Section[]; faqs?: FAQ[] }> = {
         type: "callout",
         tone: "info",
         title: "Questions From Your Security Team",
-        body: "For details the site does not cover, such as hosting, certifications or contractual terms, contact sales@bizzfly.com.",
+        body: "For details the site does not cover, such as hosting, certifications or contractual terms, contact contact@ecard.gg.",
       },
     ],
     faqs: [
@@ -1078,7 +1078,7 @@ const closing: Record<string, { sections: Section[]; faqs?: FAQ[] }> = {
       },
     ],
     faqs: [
-      { q: "Does eCard hold a security certification?", a: "eCard's site does not state any certifications, uptime figures or hosting locations. Ask sales@bizzfly.com if your review requires them." },
+      { q: "Does eCard hold a security certification?", a: "eCard's site does not state any certifications, uptime figures or hosting locations. Ask contact@ecard.gg if your review requires them." },
     ],
   },
 };

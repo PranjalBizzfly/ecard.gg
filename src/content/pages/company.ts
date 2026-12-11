@@ -85,13 +85,13 @@ const base: PageDef[] = [
         type: "callout",
         tone: "info",
         title: "Get In Touch",
-        body: "For Enterprise plans, custom pricing or partnership questions, write to sales@bizzfly.com.",
+        body: "For Enterprise plans, custom pricing or partnership questions, write to contact@ecard.gg.",
       },
     ],
     faqs: [
       { q: "Is eCard an app?", a: "No download is needed. eCard works in any phone browser, and you can also scan cards through the Telegram bot." },
       { q: "Can I try eCard for free?", a: "Yes. The Free plan costs ₹0 and includes 50 scans a month, and new workspaces get a 14-day Professional trial with no card needed." },
-      { q: "How do I contact the eCard team?", a: "For sales and Enterprise questions, email sales@bizzfly.com." },
+      { q: "How do I contact the eCard team?", a: "For sales and Enterprise questions, email contact@ecard.gg." },
     ],
     related: ["why-ecard", "how-it-works", "contact", "platform"],
     source: "verified",
@@ -113,7 +113,7 @@ const base: PageDef[] = [
         type: "cards",
         heading: "Choose The Right Channel",
         cards: [
-          { title: "Sales & Enterprise", body: "Email sales@bizzfly.com for custom pricing, Enterprise plans or volume questions.", icon: "briefcase" },
+          { title: "Sales & Enterprise", body: "Email contact@ecard.gg for custom pricing, Enterprise plans or volume questions.", icon: "briefcase" },
           { title: "Sign-in Problems", body: "Use the forgot-password page at ecard.gg/forgot-password to reset your password.", icon: "key" },
           { title: "Common Questions", body: "The help centre and FAQ cover scanning, email sending, Telegram, billing and privacy.", icon: "help" },
         ],
@@ -137,15 +137,9 @@ const base: PageDef[] = [
           "For teams that simply want to start, the Free, Starter, Professional and Business plans can be chosen at sign-up without talking to anyone.",
         ],
       },
-      {
-        type: "callout",
-        tone: "tip",
-        title: "Fastest Answer",
-        body: "Many questions about scanning, SMTP setup and the Telegram bot are already answered in the help centre, check there first.",
-      },
     ],
     faqs: [
-      { q: "What is the sales email address?", a: "sales@bizzfly.com." },
+      { q: "What is the sales email address?", a: "contact@ecard.gg." },
       { q: "I forgot my password. What should I do?", a: "Go to ecard.gg/forgot-password to reset it." },
     ],
     related: ["contact-sales", "help", "help/contact-support", "help/password-reset"],
@@ -159,7 +153,7 @@ const base: PageDef[] = [
     description: "Planning eCard for a large team? Contact sales for Enterprise pricing with unlimited users, storage and scans plus white label and a custom domain.",
     h1: "Plan An eCard Rollout With Our Sales Team",
     eyebrow: "Enterprise",
-    intro: "Enterprise is eCard's custom-priced plan for large organisations. Email sales@bizzfly.com and we will work out the right fit.",
+    intro: "Enterprise is eCard's custom-priced plan for large organisations. Email contact@ecard.gg and we will work out the right fit.",
     variant: "reference",
     visual: "pricing",
     icon: "briefcase",
@@ -192,7 +186,7 @@ const base: PageDef[] = [
         type: "steps",
         heading: "How The Conversation Usually Goes",
         steps: [
-          { title: "Email Us", body: "Write to sales@bizzfly.com with your team size and goals." },
+          { title: "Email Us", body: "Write to contact@ecard.gg with your team size and goals." },
           { title: "Try It", body: "Start a 14-day Professional trial, no card needed, so your team can test real cards." },
           { title: "Agree Terms", body: "We discuss pricing and the plan that fits." },
           { title: "Roll Out", body: "Invite your team with the right roles: owner, admin, manager, member or scan-only guest." },
@@ -206,7 +200,7 @@ const base: PageDef[] = [
       },
     ],
     faqs: [
-      { q: "How is Enterprise priced?", a: "Enterprise pricing is custom. Contact sales@bizzfly.com." },
+      { q: "How is Enterprise priced?", a: "Enterprise pricing is custom. Contact contact@ecard.gg." },
       { q: "Can we trial before buying?", a: "Yes. New workspaces get a 14-day Professional trial with no card required." },
       { q: "Is white label included?", a: "White label and custom domain are included on Business and Enterprise." },
     ],
@@ -525,7 +519,7 @@ const base: PageDef[] = [
       {
         type: "prose",
         heading: "Can't Find Something?",
-        paragraphs: ["Check the help centre, or email sales@bizzfly.com for sales questions."],
+        paragraphs: ["Check the help centre, or email contact@ecard.gg for sales questions."],
       },
       {
         type: "callout",
@@ -580,18 +574,12 @@ const extra: Record<string, { sections: Section[]; faqs?: FAQ[] }> = {
         intro: "Use this to pick a route before you write.",
         headers: ["Your question", "Best route"],
         rows: [
-          ["Price for a large team", "sales@bizzfly.com"],
+          ["Price for a large team", "contact@ecard.gg"],
           ["Can't remember my password", "ecard.gg/forgot-password"],
           ["Lost my 2FA phone", "Sign in with a saved recovery code"],
           ["Telegram bot not linked", "Get a new one-time code from Settings → Telegram"],
           ["Which plan has webhooks", "Pricing pages: Professional and above"],
         ],
-      },
-      {
-        type: "callout",
-        tone: "note",
-        title: "Sample Message",
-        body: "Sample: \"Hi, I'm Priya Shah from a fictional agency. Our workspace is on the 14-day trial and we'd like to understand Enterprise pricing for about 40 people who attend trade shows. Could you share next steps?\"",
       },
       {
         type: "bullets",
@@ -841,7 +829,7 @@ const extra: Record<string, { sections: Section[]; faqs?: FAQ[] }> = {
     faqs: [
       { q: "Where are the legal pages?", a: "Under Legal. They are drafts pending review by eCard." },
       { q: "Is there API documentation?", a: "The site does not publish API reference documentation." },
-      { q: "How do I reach sales?", a: "Email sales@bizzfly.com." },
+      { q: "How do I reach sales?", a: "Email contact@ecard.gg." },
     ],
   },
 };
@@ -866,7 +854,7 @@ const closing: Record<string, Section[]> = {
         { title: "Set Roles", body: "Make the admin an admin, reps members, and temporary helpers scan-only guests." },
         { title: "Connect Email And AI", body: "Use the mailbox provider and AI key your organisation would use in production." },
         { title: "Run One Real Event", body: "Group cards from one meeting or show into an event and follow up with everyone." },
-        { title: "Bring Results To Sales", body: "Share what worked and what you still need when you email sales@bizzfly.com." },
+        { title: "Bring Results To Sales", body: "Share what worked and what you still need when you email contact@ecard.gg." },
       ],
     },
   ],
@@ -956,7 +944,7 @@ const tips: Record<string, Section> = {
   "contact-sales": { type: "callout", tone: "tip", title: "Billing Details", body: "Prices are in INR with GST where applicable, and local currency is shown at checkout for supported countries." },
   "product-tour": { type: "callout", tone: "info", title: "Booking Meetings", body: "Google Calendar & Meet booking is available from Starter, so a follow-up can turn straight into a scheduled call." },
   "sample-scan": { type: "callout", tone: "tip", title: "Addresses Get A Second Check", body: "Scanned addresses are checked against Google Maps, which helps catch misread street names or pin codes before you save the contact." },
-  "site-index": { type: "callout", tone: "info", title: "Key Links", body: "Sign up at ecard.gg/sign-up, sign in at ecard.gg/sign-in, and reset a forgotten password at ecard.gg/forgot-password. Sales questions go to sales@bizzfly.com, and Enterprise pricing is arranged there too." },
+  "site-index": { type: "callout", tone: "info", title: "Key Links", body: "Sign up at ecard.gg/sign-up, sign in at ecard.gg/sign-in, and reset a forgotten password at ecard.gg/forgot-password. Sales questions go to contact@ecard.gg, and Enterprise pricing is arranged there too." },
 };
 
 const moreFaqs: Record<string, FAQ[]> = {

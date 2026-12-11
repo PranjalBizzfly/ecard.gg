@@ -18,14 +18,14 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "note",
         title: "Publication Status",
-        body: "eCard has not yet published a partner programme, partner tiers, benefits, commission rates or a partner directory. Nothing on this page should be read as an offer. Partnership enquiries can be sent to sales@bizzfly.com, and any arrangement would be confirmed in writing by eCard.",
+        body: "eCard has not yet published a partner programme, partner tiers, benefits, commission rates or a partner directory. Nothing on this page should be read as an offer. Partnership enquiries can be sent to contact@ecard.gg, and any arrangement would be confirmed in writing by eCard.",
       },
       {
         type: "prose",
         heading: "Why A Partner Page Exists At All",
         paragraphs: [
           "Most software companies eventually work with consultants, agencies and implementers who help customers adopt the product. A partner section is where those relationships are usually explained: who the partners are, what they do, and how a new firm can join. eCard keeps this page in place so that visitors who arrive looking for that information get an honest answer rather than a dead link.",
-          "Today, eCard is a self-serve product. Anyone can sign up at ecard.gg, start on the Free plan with 50 scans a month, or try Professional for 14 days without entering a card. That means most teams do not need a partner to get started. Where a larger organisation wants help, the published route is the Enterprise contact, sales@bizzfly.com.",
+          "Today, eCard is a self-serve product. Anyone can sign up at ecard.gg, start on the Free plan with 50 scans a month, or try Professional for 14 days without entering a card. That means most teams do not need a partner to get started. Where a larger organisation wants help, the published route is the Enterprise contact, contact@ecard.gg.",
         ],
       },
       {
@@ -61,13 +61,13 @@ export const pages: PageDef[] = [
         steps: [
           { title: "Try The Product Yourself", body: "Create a free workspace and scan a few cards so you understand the workflow you would be recommending." },
           { title: "Write A Short Introduction", body: "Explain who you are, who your clients are and what kind of collaboration you have in mind." },
-          { title: "Email The Published Contact", body: "Send it to sales@bizzfly.com. This is the only contact eCard currently publishes for commercial enquiries." },
+          { title: "Email The Published Contact", body: "Send it to contact@ecard.gg. This is the only contact eCard currently publishes for commercial enquiries." },
           { title: "Wait For Written Confirmation", body: "Treat any arrangement as unconfirmed until eCard sets it out in writing." },
         ],
       },
     ],
     faqs: [
-      { q: "Does eCard have a partner programme?", a: "eCard has not yet published one. There are no published tiers, benefits or commission rates. You can still send an enquiry to sales@bizzfly.com." },
+      { q: "Does eCard have a partner programme?", a: "eCard has not yet published one. There are no published tiers, benefits or commission rates. You can still send an enquiry to contact@ecard.gg." },
       { q: "Can I resell eCard to my clients?", a: "No reseller terms are published. Please ask the team directly before making any commitment to a client." },
       { q: "Is there a list of certified eCard partners?", a: "No. eCard has not published a partner directory, and no firm should be described as an official eCard partner unless eCard confirms it in writing." },
       { q: "Can my clients sign up on their own?", a: "Yes. eCard is self-serve: anyone can create a workspace at ecard.gg, start free and upgrade later." },
@@ -92,7 +92,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "note",
         title: "No Published Application Process",
-        body: "eCard has not yet published partner eligibility rules, an application form, onboarding steps or partner benefits. Enquiries go to sales@bizzfly.com. Nothing is agreed until eCard confirms it in writing.",
+        body: "eCard has not yet published partner eligibility rules, an application form, onboarding steps or partner benefits. Enquiries go to contact@ecard.gg. Nothing is agreed until eCard confirms it in writing.",
       },
       {
         type: "bullets",
@@ -138,7 +138,7 @@ export const pages: PageDef[] = [
       },
     ],
     faqs: [
-      { q: "Is there an application form?", a: "Not yet. eCard has not published one. Send your enquiry to sales@bizzfly.com." },
+      { q: "Is there an application form?", a: "Not yet. eCard has not published one. Send your enquiry to contact@ecard.gg." },
       { q: "Will I earn a commission?", a: "eCard has not published any commission or referral fee. Do not assume one exists unless eCard confirms it in writing." },
       { q: "Do I need to be a large firm?", a: "No eligibility criteria are published, so there is no stated minimum size. Explain your situation in your enquiry." },
       { q: "Can I get a demo account?", a: "Anyone can create a free workspace at ecard.gg, and new workspaces get a 14-day Professional trial with no card needed." },
@@ -163,7 +163,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "note",
         title: "No Partner Directory Yet",
-        body: "eCard has not yet published a list of partners, consultants or implementers. Be cautious of any firm that describes itself as an official eCard partner unless eCard has confirmed it. For Enterprise help, write to sales@bizzfly.com.",
+        body: "eCard has not yet published a list of partners, consultants or implementers. Be cautious of any firm that describes itself as an official eCard partner unless eCard has confirmed it. For Enterprise help, write to contact@ecard.gg.",
       },
       {
         type: "steps",
@@ -195,7 +195,7 @@ export const pages: PageDef[] = [
         cards: [
           { title: "Guides", body: "Step-by-step articles in the guides section cover getting started, scanning and follow-up.", icon: "book" },
           { title: "Help Centre", body: "Answers to common questions about sign-in, billing, scanning and the Telegram bot.", icon: "help" },
-          { title: "Enterprise Contact", body: "Larger organisations can write to sales@bizzfly.com about custom terms.", icon: "mail" },
+          { title: "Enterprise Contact", body: "Larger organisations can write to contact@ecard.gg about custom terms.", icon: "mail" },
         ],
       },
       {
@@ -208,10 +208,10 @@ export const pages: PageDef[] = [
       },
     ],
     faqs: [
-      { q: "Who can help me set up eCard?", a: "Most teams set it up themselves using the guides and help centre. Enterprise enquiries can go to sales@bizzfly.com." },
-      { q: "Is a firm claiming to be an eCard partner legitimate?", a: "eCard has not published a partner list. Ask the firm for written confirmation from eCard, or check with sales@bizzfly.com." },
+      { q: "Who can help me set up eCard?", a: "Most teams set it up themselves using the guides and help centre. Enterprise enquiries can go to contact@ecard.gg." },
+      { q: "Is a firm claiming to be an eCard partner legitimate?", a: "eCard has not published a partner list. Ask the firm for written confirmation from eCard, or check with contact@ecard.gg." },
       { q: "Can a consultant have limited access?", a: "Yes. eCard workspaces have roles including manager, member and scan-only guest, so you can give the least access needed." },
-      { q: "Does eCard offer onboarding help for Enterprise?", a: "Enterprise is offered on custom terms through sales@bizzfly.com. eCard has not published what onboarding support is included, so ask when you get in touch." },
+      { q: "Does eCard offer onboarding help for Enterprise?", a: "Enterprise is offered on custom terms through contact@ecard.gg. eCard has not published what onboarding support is included, so ask when you get in touch." },
     ],
     related: ["partners", "resources/guides", "help", "features/team-security/roles-and-permissions", "pricing/enterprise"],
     source: "mixed",
@@ -233,7 +233,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "note",
         title: "Not Yet Published",
-        body: "eCard has not yet published vendor registration, supplier requirements, payment terms or procurement policies. Supplier enquiries can be sent to sales@bizzfly.com. Any purchase would be confirmed in writing by eCard.",
+        body: "eCard has not yet published vendor registration, supplier requirements, payment terms or procurement policies. Supplier enquiries can be sent to contact@ecard.gg. Any purchase would be confirmed in writing by eCard.",
       },
       {
         type: "prose",
@@ -276,7 +276,7 @@ export const pages: PageDef[] = [
           "Become a vendor: how to make contact today",
           "Vendor requirements: what suppliers are commonly asked for",
           "Vendor policies: typical conduct expectations",
-          "Contact: sales@bizzfly.com",
+          "Contact: contact@ecard.gg",
         ],
       },
       {
@@ -289,10 +289,10 @@ export const pages: PageDef[] = [
       },
     ],
     faqs: [
-      { q: "How do I register as an eCard supplier?", a: "eCard has not published a registration process. Send a short enquiry to sales@bizzfly.com." },
+      { q: "How do I register as an eCard supplier?", a: "eCard has not published a registration process. Send a short enquiry to contact@ecard.gg." },
       { q: "Does eCard have a supplier portal?", a: "No supplier portal is published." },
       { q: "What are eCard’s payment terms for vendors?", a: "No vendor payment terms are published. Any terms would be agreed in writing for a specific purchase." },
-      { q: "Can I send a proposal or price list?", a: "You can send a short enquiry to sales@bizzfly.com. Keep the first message brief and avoid large attachments until there is interest." },
+      { q: "Can I send a proposal or price list?", a: "You can send a short enquiry to contact@ecard.gg. Keep the first message brief and avoid large attachments until there is interest." },
     ],
     related: ["vendors/become-a-vendor", "vendors/requirements", "vendors/policies", "contact/sales", "help/billing"],
     source: "educational",
@@ -314,7 +314,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "note",
         title: "Publication Status",
-        body: "eCard has not yet published a vendor onboarding process, supplier criteria or a procurement contact. The only published commercial contact is sales@bizzfly.com. Nothing is agreed until eCard confirms it in writing.",
+        body: "eCard has not yet published a vendor onboarding process, supplier criteria or a procurement contact. The only published commercial contact is contact@ecard.gg. Nothing is agreed until eCard confirms it in writing.",
       },
       {
         type: "steps",
@@ -323,7 +323,7 @@ export const pages: PageDef[] = [
           { title: "Understand What eCard Does", body: "eCard is an AI visiting-card CRM that runs in the browser. It scans cards, stores contacts, sends intros from the user’s own mailbox and offers a digital business card." },
           { title: "Identify A Real Fit", body: "Be specific about the problem your offer solves for a company like this. Generic pitches are hard to evaluate." },
           { title: "Write One Concise Email", body: "Include your company name, what you provide, a relevant example and how to reach you. Avoid attachments in the first message." },
-          { title: "Send It To The Published Contact", body: "Use sales@bizzfly.com and put “Supplier enquiry” in the subject so it is easy to route." },
+          { title: "Send It To The Published Contact", body: "Use contact@ecard.gg and put “Supplier enquiry” in the subject so it is easy to route." },
           { title: "Follow Up Once, Politely", body: "If you have not heard back after a reasonable period, a single short follow-up is fine. Repeated messages rarely help." },
         ],
       },
@@ -357,7 +357,7 @@ export const pages: PageDef[] = [
       },
     ],
     faqs: [
-      { q: "Is there a vendor registration form?", a: "No. eCard has not published one. Email sales@bizzfly.com with “Supplier enquiry” in the subject." },
+      { q: "Is there a vendor registration form?", a: "No. eCard has not published one. Email contact@ecard.gg with “Supplier enquiry” in the subject." },
       { q: "How long will a response take?", a: "No response time is published for supplier enquiries." },
       { q: "Do I need certifications to supply eCard?", a: "eCard has not published supplier requirements, so no specific certification is stated. If asked, be ready to describe your security and privacy practices." },
       { q: "Will eCard sign my standard supplier contract?", a: "No vendor contract terms are published. Any agreement would be discussed and confirmed in writing by eCard for the specific purchase." },
@@ -382,7 +382,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "note",
         title: "Not Yet Published",
-        body: "The items below are general guidance about what vendor requirements typically include. They are not eCard’s requirements. eCard has not published supplier criteria. For questions, contact sales@bizzfly.com.",
+        body: "The items below are general guidance about what vendor requirements typically include. They are not eCard’s requirements. eCard has not published supplier criteria. For questions, contact contact@ecard.gg.",
       },
       {
         type: "cards",
@@ -465,7 +465,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "note",
         title: "Publication Status",
-        body: "eCard has not yet published a vendor code of conduct, anti-bribery policy, gifts policy or supplier data-protection terms. The descriptions below are general and are not eCard policy. Questions can be sent to sales@bizzfly.com.",
+        body: "eCard has not yet published a vendor code of conduct, anti-bribery policy, gifts policy or supplier data-protection terms. The descriptions below are general and are not eCard policy. Questions can be sent to contact@ecard.gg.",
       },
       {
         type: "table",
@@ -503,7 +503,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "info",
         title: "Raising A Concern",
-        body: "eCard has not published a dedicated ethics or whistleblowing channel. For concerns about a supplier relationship, write to sales@bizzfly.com. For serious legal matters, consider contacting the relevant local authority or regulator.",
+        body: "eCard has not published a dedicated ethics or whistleblowing channel. For concerns about a supplier relationship, write to contact@ecard.gg. For serious legal matters, consider contacting the relevant local authority or regulator.",
       },
       {
         type: "prose",
@@ -517,7 +517,7 @@ export const pages: PageDef[] = [
     faqs: [
       { q: "Does eCard have a supplier code of conduct?", a: "Not a published one. This page describes typical policies only." },
       { q: "Can I offer a gift to an eCard employee?", a: "No gifts policy is published. As general good practice, avoid gifts connected to any purchase decision." },
-      { q: "How do I report a concern about a vendor?", a: "There is no published ethics channel. Use sales@bizzfly.com, and contact local authorities for serious legal matters." },
+      { q: "How do I report a concern about a vendor?", a: "There is no published ethics channel. Use contact@ecard.gg, and contact local authorities for serious legal matters." },
       { q: "Will eCard publish a supplier code of conduct?", a: "No publication date is stated. When it is published, it will be linked from this page." },
     ],
     related: ["vendors", "vendors/requirements", "speak-up", "legal", "trust/privacy"],
@@ -540,7 +540,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "note",
         title: "No Affiliate Programme Is Published",
-        body: "eCard has not yet published an affiliate programme, referral links, tracking, commission rates or payout terms. Do not present any link as an eCard affiliate link. Enquiries can be sent to sales@bizzfly.com.",
+        body: "eCard has not yet published an affiliate programme, referral links, tracking, commission rates or payout terms. Do not present any link as an eCard affiliate link. Enquiries can be sent to contact@ecard.gg.",
       },
       {
         type: "prose",
@@ -597,7 +597,7 @@ export const pages: PageDef[] = [
     faqs: [
       { q: "Can I earn money referring people to eCard?", a: "eCard has not published any affiliate or referral reward. Do not assume one exists." },
       { q: "Is there an eCard discount code I can share?", a: "No. eCard publishes no coupon codes. The verified ways to save are the Free plan, the 14-day Professional trial and yearly billing." },
-      { q: "How do I register interest in a future programme?", a: "Write to sales@bizzfly.com. There is no published waiting list." },
+      { q: "How do I register interest in a future programme?", a: "Write to contact@ecard.gg. There is no published waiting list." },
       { q: "Is there a partner programme instead?", a: "eCard has not published a partner programme either. See the Partners page for what is known and how to enquire." },
     ],
     related: ["affiliates/join", "affiliates/terms", "partners", "pricing", "pricing/free-trial"],
@@ -620,7 +620,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "note",
         title: "Sign-up Not Available",
-        body: "eCard has not published an affiliate application, dashboard, tracking links or payouts. Registering interest by email does not create any agreement. Contact sales@bizzfly.com, and treat nothing as confirmed until eCard puts it in writing.",
+        body: "eCard has not published an affiliate application, dashboard, tracking links or payouts. Registering interest by email does not create any agreement. Contact contact@ecard.gg, and treat nothing as confirmed until eCard puts it in writing.",
       },
       {
         type: "steps",
@@ -689,7 +689,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "note",
         title: "No Terms Are Published",
-        body: "eCard has not published affiliate terms, commission rates, cookie windows or payout schedules. Nothing on this page forms an agreement. If eCard offers affiliate terms in future, they will be confirmed in writing. Contact: sales@bizzfly.com.",
+        body: "eCard has not published affiliate terms, commission rates, cookie windows or payout schedules. Nothing on this page forms an agreement. If eCard offers affiliate terms in future, they will be confirmed in writing. Contact: contact@ecard.gg.",
       },
       {
         type: "table",
@@ -737,7 +737,7 @@ export const pages: PageDef[] = [
       { q: "What commission does eCard pay affiliates?", a: "None is published. eCard has no published affiliate programme." },
       { q: "Are these the terms I would sign?", a: "No. This page lists typical clauses for general guidance only." },
       { q: "Where are eCard’s customer terms?", a: "The draft terms of service are in the Legal Centre." },
-      { q: "Who should I ask about future affiliate terms?", a: "Write to sales@bizzfly.com. That is the only contact eCard currently publishes." },
+      { q: "Who should I ask about future affiliate terms?", a: "Write to contact@ecard.gg. That is the only contact eCard currently publishes." },
       { q: "Can I promote eCard on coupon or deal sites?", a: "eCard publishes no coupon codes or deal prices, so listing any would be misleading. The verified ways to save are the Free plan, the 14-day trial and yearly billing." },
     ],
     related: ["affiliates", "affiliates/join", "legal/terms-of-service", "legal", "pricing/faq"],

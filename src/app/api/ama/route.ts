@@ -32,15 +32,13 @@ export async function POST(request: Request) {
 
   // Sign-in is compulsory.
   const session = await getAmaSession(request);
-  if (session.state === "not_configured") {
-    console.warn("[ama] AMA_AUTH_ME_URL is not set; sign-in cannot be checked, question not collected.");
-    return Response.json({ ok: false, code: "auth_not_configured" }, { status: 503 });
-  }
+  // While AMA_AUTH_ME_URL is unset there is no sign-in to check, so the typed name and email are used (guest).
+  // Once it is set, sign-in is compulsory again.
   if (session.state === "error") return Response.json({ ok: false, code: "auth_unavailable" }, { status: 502 });
   if (session.state === "signed_out") {
     return Response.json({ ok: false, code: "auth_required", signInUrl: amaSignInUrl(request) }, { status: 401 });
   }
-  const account = session.user;
+  const account = session.state === "signed_in" ? session.user : null;
 
   const str = (k: string) => (typeof body[k] === "string" ? (body[k] as string) : "");
   const values: AmaValues = {
@@ -48,7 +46,7 @@ export async function POST(request: Request) {
     topic: str("topic"),
     anonymous: body.anonymous === true,
     name: str("name").trim(),
-    email: account.email, // from the account, whatever the browser sent
+    email: account ? account.email : str("email").trim(), // signed in: from the account, whatever the browser sent
     consent: body.consent === true,
   };
   const errors = validateAma(values);
@@ -71,7 +69,7 @@ export async function POST(request: Request) {
     publishedAs,
     name: values.name, // never published when anonymous
     email: values.email, // for "answered" notices only: never published
-    account: { name: account.name || null, email: account.email, verified: true },
+    account: account ? { name: account.name || null, email: account.email, verified: true } : { name: null, email: null, verified: false, guest: true },
     consentToPublish: true,
     submittedAt: new Date().toISOString(),
     page: typeof body.page === "string" ? body.page.slice(0, 500) : null,

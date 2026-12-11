@@ -115,7 +115,7 @@ export const pages: PageDef[] = [
         type: "prose",
         heading: "What eCard Does Not Offer As A Portal",
         paragraphs: [
-          "eCard has not published a ticketing portal, a document vault for contracts, or a downloadable invoice archive described on its public site. Where you need paperwork for procurement or accounts, write to sales@bizzfly.com and say exactly what you need.",
+          "eCard has not published a ticketing portal, a document vault for contracts, or a downloadable invoice archive described on its public site. Where you need paperwork for procurement or accounts, write to contact@ecard.gg and say exactly what you need.",
         ],
       },
       {
@@ -141,8 +141,8 @@ export const pages: PageDef[] = [
     faqs: [
       { q: "Do I need a separate login to manage my subscription?", a: "No. The same eCard login gives you the workspace and, depending on your role, its administrative settings." },
       { q: "Who in my team can change settings?", a: "That depends on role. eCard publishes five roles: owner, admin, manager, member and scan-only guest. Give administrative roles only to the people who need them." },
-      { q: "Can I get invoices for my accounts team?", a: "eCard's public site does not describe an invoice archive. Ask through Contact Support, or write to sales@bizzfly.com for Enterprise." },
-      { q: "Is there a portal for Enterprise customers?", a: "No separate portal is published. Enterprise conversations start at sales@bizzfly.com." },
+      { q: "Can I get invoices for my accounts team?", a: "eCard's public site does not describe an invoice archive. Ask through Contact Support, or write to contact@ecard.gg for Enterprise." },
+      { q: "Is there a portal for Enterprise customers?", a: "No separate portal is published. Enterprise conversations start at contact@ecard.gg." },
       { q: "Can I use my own domain for the workspace?", a: "White-label options, including logo, colours and a custom domain, are part of the Business and Enterprise plans. That is branding for your workspace and cards, not a separate customer portal." },
     ],
     related: ["customer-sites/account", "customer-sites/billing", "features/team-security/roles-and-permissions", "pricing/enterprise"],
@@ -214,7 +214,7 @@ export const pages: PageDef[] = [
       { q: "Is there a support.ecard.gg site?", a: "No. eCard's help articles are at /help on the main site." },
       { q: "Can I track a ticket?", a: "eCard has not published a ticket-tracking portal. Keep a copy of what you send so you can refer back to it." },
       { q: "What should I never include in a support request?", a: "Passwords, recovery codes, full API keys or SMTP passwords. No legitimate support process needs them." },
-      { q: "Is there a published response time?", a: "No response-time commitment is published. If you're on Enterprise or evaluating it, ask sales@bizzfly.com about support expectations." },
+      { q: "Is there a published response time?", a: "No response-time commitment is published. If you're on Enterprise or evaluating it, ask contact@ecard.gg about support expectations." },
       { q: "Is there phone or live-chat support?", a: "eCard has not published a support phone number or live chat. Use the help articles first, then the Contact Support page." },
     ],
     related: ["help", "help/faq", "help/contact-support", "support"],
@@ -354,7 +354,7 @@ export const pages: PageDef[] = [
     ],
     faqs: [
       { q: "Is there an eCard certification?", a: "No. eCard has not published any certification or course." },
-      { q: "Does eCard run training sessions for teams?", a: "None are published. Enterprise buyers can ask about onboarding needs at sales@bizzfly.com." },
+      { q: "Does eCard run training sessions for teams?", a: "None are published. Enterprise buyers can ask about onboarding needs at contact@ecard.gg." },
       { q: "Where should a new user start?", a: "The Getting started guide, then Your first scan. After that, follow the order in the learning path above, and leave the team and security guides to whoever administers the workspace." },
       { q: "Are there video tutorials?", a: "eCard has not published a video course. The written guides and the sample scan demo, which uses three fictional personas, are the published learning material." },
       { q: "Can I build internal training on eCard?", a: "Yes. Many teams write a short internal guide covering their own tagging rules and follow-up timing, linking to eCard's published guides for the product steps." },
@@ -409,7 +409,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "note",
         title: "Publication Status",
-        body: "No separate billing subdomain is published. Plan selection and payment happen at sign-up and inside the app at ecard.gg. Enterprise pricing is arranged through sales@bizzfly.com.",
+        body: "No separate billing subdomain is published. Plan selection and payment happen at sign-up and inside the app at ecard.gg. Enterprise pricing is arranged through contact@ecard.gg.",
       },
       {
         type: "prose",
@@ -425,7 +425,7 @@ export const pages: PageDef[] = [
       { q: "Can I pay by UPI?", a: "Yes. In India eCard accepts UPI, cards, net banking, wallets and EMI." },
       { q: "Do I need a card for the trial?", a: "No. The 14-day Professional trial needs no card." },
       { q: "What happens when I cancel?", a: "You keep access until the end of the current period." },
-      { q: "How do I get Enterprise pricing?", a: "Enterprise is priced on request. Write to sales@bizzfly.com." },
+      { q: "How do I get Enterprise pricing?", a: "Enterprise is priced on request. Write to contact@ecard.gg." },
       { q: "Is there a yearly price I can budget for?", a: "eCard says yearly billing saves about two months, but it does not publish yearly prices. Check the amount shown at checkout before you commit, and plan your budget from the monthly prices in the table above." },
     ],
     related: ["pricing", "pricing/billing-and-payments", "help/billing", "pricing/free-trial"],
@@ -477,7 +477,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "note",
         title: "Publication Status",
-        body: "No onboarding subdomain, onboarding call or customer success programme is published. Enterprise buyers can discuss rollout needs at sales@bizzfly.com.",
+        body: "No onboarding subdomain, onboarding call or customer success programme is published. Enterprise buyers can discuss rollout needs at contact@ecard.gg.",
       },
       {
         type: "table",
@@ -542,7 +542,7 @@ export const pages: PageDef[] = [
           ["Suggest an improvement", "Feedback page"],
           ["Raise a complaint about service", "Feedback → Complaints"],
           ["Fix a problem you're having now", "Help and Contact Support"],
-          ["Discuss an Enterprise requirement", "sales@bizzfly.com"],
+          ["Discuss an Enterprise requirement", "contact@ecard.gg"],
         ],
       },
       {
@@ -566,7 +566,7 @@ export const pages: PageDef[] = [
       { q: "Is there a public roadmap?", a: "No roadmap is published." },
       { q: "Will I hear back?", a: "eCard hasn't published a reply commitment for feedback." },
       { q: "Where do I report a bug?", a: "Use Contact Support so the problem can be looked at directly. Include the steps to repeat it, your browser and device, and a screenshot with personal data blurred, but never passwords or keys." },
-      { q: "Can Enterprise customers discuss requirements directly?", a: "Yes. If a requirement affects whether your organisation can adopt eCard, write to sales@bizzfly.com with the situation, the requirement and any deadline, rather than using the general feedback page." },
+      { q: "Can Enterprise customers discuss requirements directly?", a: "Yes. If a requirement affects whether your organisation can adopt eCard, write to contact@ecard.gg with the situation, the requirement and any deadline, rather than using the general feedback page." },
     ],
     related: ["feedback", "feedback/complaints", "help/contact-support", "customer-sites/community"],
     source: "mixed",

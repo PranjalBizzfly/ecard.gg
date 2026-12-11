@@ -6,7 +6,7 @@ export const SITE = {
   appUrl: "https://ecard.gg",
   tagline: "The AI visiting-card CRM. Scan, remember and follow up with every person you meet.",
   heroTitle: "Every card you collect, scanned into a relationship.",
-  salesEmail: "sales@bizzfly.com",
+  salesEmail: "contact@ecard.gg",
   signUp: "https://ecard.gg/sign-up",
   signIn: "https://ecard.gg/sign-in",
   forgotPassword: "https://ecard.gg/forgot-password",

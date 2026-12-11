@@ -24,7 +24,7 @@ export const pages: PageDef[] = [
       ] },
       { type: "prose", heading: "Protecting Yourself From Recruitment Scams", paragraphs: [
         "Fake job offers using real company names are common. They usually ask for money for training, equipment or visa processing, or push you to move quickly over messaging apps. A genuine employer does not ask candidates to pay to be hired.",
-        "Until eCard publishes a careers process on this site, treat unsolicited offers in its name with caution. If you are unsure, you can write to sales@bizzfly.com, the only verified contact address eCard publishes, and ask whether the approach is genuine.",
+        "Until eCard publishes a careers process on this site, treat unsolicited offers in its name with caution. If you are unsure, you can write to contact@ecard.gg, the only verified contact address eCard publishes, and ask whether the approach is genuine.",
       ] },
       { type: "cards", heading: "Get To Know The Product In The Meantime", cards: [
         { title: "About eCard", body: "What eCard is and what it is for, in its own words.", icon: "building" },
@@ -47,7 +47,7 @@ export const pages: PageDef[] = [
     ],
     faqs: [
       { q: "Is eCard hiring?", a: "eCard has not published any job openings. This page will list roles if and when they are published." },
-      { q: "Can I send my CV?", a: "No application route has been published. The only verified contact is sales@bizzfly.com, which is intended for sales enquiries." },
+      { q: "Can I send my CV?", a: "No application route has been published. The only verified contact is contact@ecard.gg, which is intended for sales enquiries." },
       { q: "Someone offered me an eCard job and asked for a fee. Is it real?", a: "Treat it as suspicious. Legitimate employers do not charge candidates to be hired. Do not pay, and verify independently." },
       { q: "Where are eCard's offices?", a: "eCard has not published office locations." },
     ],
@@ -82,7 +82,7 @@ export const pages: PageDef[] = [
       { type: "steps", heading: "For Journalists And Writers", steps: [
         { title: "Check The Site", body: "Confirm facts against the product, pricing and trust pages." },
         { title: "Read The Media Page", body: "It explains what press material is and is not available." },
-        { title: "Ask", body: "Send enquiries through the media enquiries page or to sales@bizzfly.com." },
+        { title: "Ask", body: "Send enquiries through the media enquiries page or to contact@ecard.gg." },
       ] },
       { type: "bullets", heading: "What A Future News Page Would Include", items: [
         "Dated product announcements with a short summary.",
@@ -135,7 +135,7 @@ export const pages: PageDef[] = [
       { type: "steps", heading: "Making A Media Enquiry", steps: [
         { title: "Prepare Your Questions", body: "Be specific about what you need and your deadline." },
         { title: "Use The Media Enquiries Page", body: "It explains the current route for press questions." },
-        { title: "Or Email", body: "The verified address published by eCard is sales@bizzfly.com." },
+        { title: "Or Email", body: "The verified address published by eCard is contact@ecard.gg." },
       ] },
       { type: "prose", heading: "Screenshots And Product Images", paragraphs: [
         "eCard has not published approved screenshots for press use. If you need visuals, ask in your enquiry. Any example data shown on eCard's site is sample data and does not represent real people.",
@@ -154,7 +154,7 @@ export const pages: PageDef[] = [
     faqs: [
       { q: "Can I reproduce sample data from the site?", a: "Yes, but label it as sample data so readers do not mistake it for real details." },
       { q: "Can I download the eCard logo?", a: "No brand assets are published for download. Ask through the media enquiries route." },
-      { q: "Who is eCard's spokesperson?", a: "eCard has not published a spokesperson or press contact. Use sales@bizzfly.com." },
+      { q: "Who is eCard's spokesperson?", a: "eCard has not published a spokesperson or press contact. Use contact@ecard.gg." },
       { q: "Can I quote prices from the site?", a: "Yes, the pricing page lists monthly prices in INR. Check it close to publication." },
     ],
     related: ["news", "contact/media", "about", "pricing", "trust"],
@@ -190,7 +190,7 @@ export const pages: PageDef[] = [
         { title: "Trust Centre", body: "The verified security controls.", icon: "shield" },
       ] },
       { type: "split", heading: "If You Have A Genuine Question", body: [
-        "The only verified contact eCard publishes is sales@bizzfly.com. It is intended for sales enquiries, but it is the right place to confirm whether any approach claiming to be from eCard is genuine.",
+        "The only verified contact eCard publishes is contact@ecard.gg. It is intended for sales enquiries, but it is the right place to confirm whether any approach claiming to be from eCard is genuine.",
       ], points: ["Verify before you act", "Do not share financial details", "Report suspected fraud to the authorities"] },
       { type: "prose", heading: "Doing Your Own Due Diligence On Any Company", paragraphs: [
         "If you are assessing any private company, start with official sources: company registries, regulatory filings and documents provided directly by the company. Marketing pages, including this one, are not a substitute for those sources. For eCard specifically, the site does not publish registration details, so any such information must come from official records or the company directly.",
@@ -293,7 +293,7 @@ export const pages: PageDef[] = [
         "A compliance checklist covering consent, export and deletion.",
       ] },
       { type: "prose", heading: "If Your Procurement Process Asks For ESG", paragraphs: [
-        "Some organisations require suppliers to complete ESG questionnaires. If yours does, note that eCard has not published ESG documentation, and send the questionnaire to sales@bizzfly.com so you get a direct answer rather than relying on assumptions.",
+        "Some organisations require suppliers to complete ESG questionnaires. If yours does, note that eCard has not published ESG documentation, and send the questionnaire to contact@ecard.gg so you get a direct answer rather than relying on assumptions.",
         "For the security and privacy parts of a questionnaire, the Trust Centre pages hold the verified answers.",
       ] },
       { type: "split", heading: "Related Corporate Pages", body: [
@@ -301,21 +301,21 @@ export const pages: PageDef[] = [
       ], points: ["Sustainability", "CSR", "Governance", "Trust Centre"] },
       { type: "prose", heading: "What To Ask Any Software Supplier About ESG", paragraphs: [
         "If ESG matters to your purchasing, a short list of questions works better than a long questionnaire for a small supplier. Ask where the service is hosted and whether the hosting provider publishes its own environmental data. Ask how customer data is protected and who can access it. Ask whether the company has a code of conduct and how concerns can be raised.",
-        "For eCard, the data-protection answers are on the trust pages listed above. Hosting location, environmental data and a code of conduct are not published, so those questions should go to sales@bizzfly.com. A clear written answer is more useful than an assumption, whichever way it goes.",
+        "For eCard, the data-protection answers are on the trust pages listed above. Hosting location, environmental data and a code of conduct are not published, so those questions should go to contact@ecard.gg. A clear written answer is more useful than an assumption, whichever way it goes.",
       ] },
       { type: "steps", heading: "Handling An ESG Requirement In Procurement", steps: [
         { title: "Separate Must-haves From Nice-to-haves", body: "Decide which ESG items are genuine requirements for a tool of this size and which are general preferences." },
         { title: "Collect The Verified Answers", body: "Take security and privacy answers from the Trust Centre, Security and Privacy pages, and note where each came from." },
-        { title: "Ask For The Rest In Writing", body: "Send the remaining questions to sales@bizzfly.com and keep the reply with your procurement records." },
+        { title: "Ask For The Rest In Writing", body: "Send the remaining questions to contact@ecard.gg and keep the reply with your procurement records." },
         { title: "Record The Gaps Honestly", body: "Where information is not published, record it as not available rather than estimating an answer." },
       ] },
     ],
     faqs: [
       { q: "Does eCard publish a sustainability report?", a: "No. See the Sustainability page for the current status and general guidance on reducing paper use." },
-      { q: "Where is eCard hosted?", a: "Hosting location is not published. Ask sales@bizzfly.com and request the answer in writing for your records." },
+      { q: "Where is eCard hosted?", a: "Hosting location is not published. Ask contact@ecard.gg and request the answer in writing for your records." },
       { q: "Does eCard have an ESG rating?", a: "No ESG rating has been published." },
       { q: "Where can I find eCard's privacy controls?", a: "On the Trust Centre and Privacy pages, which list the verified controls." },
-      { q: "Can eCard complete our supplier ESG questionnaire?", a: "Send it to sales@bizzfly.com and ask directly. eCard has not published ESG documentation." },
+      { q: "Can eCard complete our supplier ESG questionnaire?", a: "Send it to contact@ecard.gg and ask directly. eCard has not published ESG documentation." },
     ],
     related: ["sustainability", "governance", "csr", "trust", "trust/privacy"],
   },
@@ -350,7 +350,7 @@ export const pages: PageDef[] = [
         { title: "Freelancers", body: "Keeping track of clients met in person.", icon: "users" },
       ] },
       { type: "split", heading: "Proposing An Initiative", body: [
-        "If you represent a non-profit or community organisation and want to discuss something with eCard, there is no published CSR contact. Write to sales@bizzfly.com with a short description of your organisation and your request.",
+        "If you represent a non-profit or community organisation and want to discuss something with eCard, there is no published CSR contact. Write to contact@ecard.gg with a short description of your organisation and your request.",
       ], points: ["Keep the first message brief", "Explain who benefits", "Expect no published response timeline"] },
       { type: "prose", heading: "Small Ways Any Team Can Contribute", paragraphs: [
         "CSR is not only for large companies. Small teams often contribute through mentoring, sharing skills with local organisations, or helping community groups get organised. A tidy contact list helps here too: volunteers and organisers meet many people at community events, and following up properly is part of being a reliable partner.",
@@ -363,7 +363,7 @@ export const pages: PageDef[] = [
       { q: "Will eCard publish CSR information?", a: "eCard has not announced any plans to do so. If it does, the focus areas, programmes and any partner organisations will be described on this page." },
       { q: "Does eCard offer free plans for non-profits?", a: "No non-profit programme is published. Anyone can use the Free plan at ₹0." },
       { q: "Does eCard sponsor events or causes?", a: "eCard has not published any sponsorships." },
-      { q: "Who do I contact about a CSR partnership?", a: "There is no dedicated contact. Use sales@bizzfly.com." },
+      { q: "Who do I contact about a CSR partnership?", a: "There is no dedicated contact. Use contact@ecard.gg." },
     ],
     related: ["sustainability", "esg", "use-cases/education", "pricing/free", "contact"],
   },
@@ -392,7 +392,7 @@ export const pages: PageDef[] = [
         { title: "Handle Requests", body: "Use the export and deletion options when a contact asks about their data." },
       ] },
       { type: "prose", heading: "Questions About The Company Itself", paragraphs: [
-        "If you need information about eCard's corporate structure for procurement or due diligence, it is not available on this site. Write to sales@bizzfly.com and state precisely what you need, so the request can be answered directly.",
+        "If you need information about eCard's corporate structure for procurement or due diligence, it is not available on this site. Write to contact@ecard.gg and state precisely what you need, so the request can be answered directly.",
         "Concerns about conduct or ethics are covered on the Speak Up pages, which also explain that no anonymous channel is published.",
       ] },
       { type: "bullets", heading: "Related Pages", items: [

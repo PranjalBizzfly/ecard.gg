@@ -53,7 +53,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "info",
         title: "One Verified Contact",
-        body: "eCard publishes one contact address: sales@bizzfly.com. There is no published support phone line, live chat or ticket portal.",
+        body: "eCard publishes one contact address: contact@ecard.gg. There is no published support phone line, live chat or ticket portal.",
       },
       {
         type: "prose",
@@ -77,7 +77,7 @@ export const pages: PageDef[] = [
       },
     ],
     faqs: [
-      { q: "Does eCard have phone support?", a: "No support phone number is published. The verified contact is sales@bizzfly.com." },
+      { q: "Does eCard have phone support?", a: "No support phone number is published. The verified contact is contact@ecard.gg." },
       { q: "Is there live chat?", a: "eCard has not published a live chat service." },
       { q: "Which page should I read first?", a: "Use the table on this page to match your problem to a help article. If none fit, see Contact Support." },
     ],
@@ -136,7 +136,7 @@ export const pages: PageDef[] = [
         type: "prose",
         heading: "When The Help Centre Isn't Enough",
         paragraphs: [
-          "Some questions are about your account specifically: a payment you made, a workspace you can't reach, an Enterprise arrangement. Those need a person. Contact Support explains how to write to the eCard team at sales@bizzfly.com and what to include so the first reply can be useful. It also has a form that opens your email app with the message started.",
+          "Some questions are about your account specifically: a payment you made, a workspace you can't reach, an Enterprise arrangement. Those need a person. Contact Support explains how to write to the eCard team at contact@ecard.gg and what to include so the first reply can be useful. It also has a form that opens your email app with the message started.",
           "If your question is about eCard's plans rather than a problem, the Pricing FAQ and Compare Plans pages are often quicker.",
         ],
       },
@@ -181,7 +181,7 @@ export const pages: PageDef[] = [
         heading: "Support Channels: What Is And Isn't Published",
         headers: ["Channel", "Status"],
         rows: [
-          ["Email to sales@bizzfly.com", "Published"],
+          ["Email to contact@ecard.gg", "Published"],
           ["Help articles and guides on this site", "Published"],
           ["Phone line", "Not published"],
           ["Live chat", "Not published"],
@@ -252,7 +252,7 @@ export const pages: PageDef[] = [
     description: "Use the form to email eCard about an account, billing or product problem. Learn what to include, what never to send and which help pages to try first.",
     h1: "Write To The eCard Team About A Problem",
     eyebrow: "Contact Support",
-    intro: "If the help pages didn't solve it, use the form on this page. It opens your email app with a message to sales@bizzfly.com, eCard's only published contact. It is a normal named email, not an anonymous form.",
+    intro: "If the help pages didn't solve it, use the form on this page. It opens your email app with a message to contact@ecard.gg, eCard's only published contact. It is a normal named email, not an anonymous form.",
     variant: "support",
     visual: "none",
     icon: "mail",

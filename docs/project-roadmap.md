@@ -10,7 +10,7 @@ Audit, content inventory, 300-route plan, design system, components, all 300 pag
 4. **API and webhook reference:** endpoints, payloads and signature scheme, so the API pages can be expanded.
 5. **Role permission matrix:** the exact rights of each role.
 6. **Use-case copy:** for Events & expos, Sales teams and Agencies. The site has only labels for these.
-7. **Support channel:** confirm whether `sales@bizzfly.com` should also receive support requests.
+7. **Support channel:** confirm whether `contact@ecard.gg` should also receive support requests.
 
 ## Next
 - A contact form backend (Route Handler, spam protection).

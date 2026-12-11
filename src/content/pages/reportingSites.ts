@@ -37,7 +37,7 @@ export const pages: PageDef[] = [
           ["Anonymous submission", "Not available"],
           ["Case tracking", "Not available"],
           ["Published policy", "Not published"],
-          ["Only published contact", "sales@bizzfly.com (not confidential, not anonymous)"],
+          ["Only published contact", "contact@ecard.gg (not confidential, not anonymous)"],
         ],
       },
       {
@@ -45,7 +45,7 @@ export const pages: PageDef[] = [
         heading: "Choosing Where To Raise A Concern Today",
         steps: [
           { title: "Consider The Seriousness", body: "Fraud, danger to people or a possible crime belong with the police or the relevant regulator, not a vendor's sales inbox." },
-          { title: "Think About Identity", body: "Email to sales@bizzfly.com will show who you are. If that's a problem, use an external authority's channel instead." },
+          { title: "Think About Identity", body: "Email to contact@ecard.gg will show who you are. If that's a problem, use an external authority's channel instead." },
           { title: "Keep Your Own Record", body: "Note dates, facts and any evidence you're entitled to keep, without taking data you're not authorised to hold." },
           { title: "Get Independent Advice", body: "A lawyer or recognised advice service can explain protections in your country." },
         ],
@@ -66,13 +66,13 @@ export const pages: PageDef[] = [
         type: "prose",
         heading: "Product Concerns Are Different",
         paragraphs: [
-          "If your concern is about the eCard product itself, such as a bug, a billing error or a data question, it isn't a speak-up matter. Use Contact Support, the complaints page or, for security vulnerabilities, ask sales@bizzfly.com for a security contact without sending exploit details.",
+          "If your concern is about the eCard product itself, such as a bug, a billing error or a data question, it isn't a speak-up matter. Use Contact Support, the complaints page or, for security vulnerabilities, ask contact@ecard.gg for a security contact without sending exploit details.",
         ],
       },
     ],
     faqs: [
       { q: "Can I report something anonymously to eCard?", a: "No. eCard has not published an anonymous reporting channel." },
-      { q: "Is sales@bizzfly.com confidential?", a: "No confidentiality is promised. It's a sales address." },
+      { q: "Is contact@ecard.gg confidential?", a: "No confidentiality is promised. It's a sales address." },
       { q: "Where should I report a crime or serious wrongdoing?", a: "To the police or the relevant regulator in your country." },
       { q: "Will eCard protect me from retaliation?", a: "eCard has published no whistleblower policy, so no protections are promised by eCard. Laws in your country may give you protections; seek independent advice." },
       { q: "Will eCard launch a speak-up platform?", a: "Nothing has been announced. If a reporting channel is published, this page will describe how it works, who runs it and what it can and can't promise. Until then, treat any site claiming to be eCard's speak-up platform with caution." },
@@ -205,7 +205,7 @@ export const pages: PageDef[] = [
         rows: [
           ["Product not working", "Help and Contact Support"],
           ["Unhappy with service or a billing outcome", "Complaints page"],
-          ["Enterprise contract matter", "sales@bizzfly.com"],
+          ["Enterprise contract matter", "contact@ecard.gg"],
           ["Possible fraud using eCard's name", "Your local police or cybercrime authority"],
         ],
       },
@@ -230,7 +230,7 @@ export const pages: PageDef[] = [
     faqs: [
       { q: "Will I get a complaint reference number?", a: "No complaints portal or reference system is published." },
       { q: "How long will a response take?", a: "No response time is published." },
-      { q: "Can I escalate a complaint?", a: "No escalation levels are published. Enterprise customers can raise matters with sales@bizzfly.com." },
+      { q: "Can I escalate a complaint?", a: "No escalation levels are published. Enterprise customers can raise matters with contact@ecard.gg." },
       { q: "Is a complaint the same as feedback?", a: "No. Feedback is a suggestion; a complaint is about something that went wrong for you." },
       { q: "Can I complain about an email someone sent me through eCard?", a: "Intro emails are sent from the user's own mailbox via their SMTP, so the sender is responsible for them. Ask the sender to stop; they can add you to their blacklist. If the messages are abusive or fraudulent, contact your local authorities, and you can also tell eCard through Contact Support." },
     ],
@@ -289,7 +289,7 @@ export const pages: PageDef[] = [
         steps: [
           { title: "Ideas And Suggestions", body: "Use the feedback page." },
           { title: "Something Went Wrong", body: "Use the complaints page or Contact Support." },
-          { title: "Research For A Large Organisation", body: "Enterprise buyers can write to sales@bizzfly.com with requirements." },
+          { title: "Research For A Large Organisation", body: "Enterprise buyers can write to contact@ecard.gg with requirements." },
         ],
       },
       {

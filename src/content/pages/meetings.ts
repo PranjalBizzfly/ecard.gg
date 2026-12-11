@@ -1357,7 +1357,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "note",
         title: "Details Not On The Site",
-        body: "eCard's pricing page lists Google Calendar & Meet booking but doesn't describe how booking works, booking pages, or calendar sync direction. Check the app or ask sales@bizzfly.com.",
+        body: "eCard's pricing page lists Google Calendar & Meet booking but doesn't describe how booking works, booking pages, or calendar sync direction. Check the app or ask contact@ecard.gg.",
       },
       {
         type: "bullets",

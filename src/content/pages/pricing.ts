@@ -259,7 +259,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "info",
         title: "Need A Contract Or Custom Terms?",
-        body: "Enterprise has the same features as Business with custom pricing. Contact sales@bizzfly.com.",
+        body: "Enterprise has the same features as Business with custom pricing. Contact contact@ecard.gg.",
       },
     ],
     faqs: [
@@ -274,7 +274,7 @@ export const pages: PageDef[] = [
     category: "pricing",
     title: "Enterprise Plan",
     seoTitle: "eCard Enterprise: Custom Pricing Via Sales",
-    description: "Enterprise includes unlimited users, storage and scans, webhooks and white label with custom pricing. Contact sales@bizzfly.com to discuss your needs.",
+    description: "Enterprise includes unlimited users, storage and scans, webhooks and white label with custom pricing. Contact contact@ecard.gg to discuss your needs.",
     h1: "Enterprise: Talk To Us",
     eyebrow: "Custom Pricing",
     intro: "Enterprise has the same listed features as Business (unlimited everything, webhooks, white label and custom domain) with pricing agreed with the eCard sales team.",
@@ -301,7 +301,7 @@ export const pages: PageDef[] = [
           { title: "Count Your Users", body: "Estimate who will scan, who will follow up and who only needs to view." },
           { title: "Estimate Card Volume", body: "Think about events per year and cards per event." },
           { title: "List Security Needs", body: "2FA, audit logs, encryption and your AI provider preferences." },
-          { title: "Email Sales", body: "Write to sales@bizzfly.com with what you’ve gathered." },
+          { title: "Email Sales", body: "Write to contact@ecard.gg with what you’ve gathered." },
         ],
       },
       {
@@ -319,7 +319,7 @@ export const pages: PageDef[] = [
       },
     ],
     faqs: [
-      { q: "How do I contact sales?", a: "Email sales@bizzfly.com." },
+      { q: "How do I contact sales?", a: "Email contact@ecard.gg." },
       { q: "Is there an Enterprise trial?", a: "New workspaces get a 14-day Professional trial. Ask sales about anything beyond that." },
     ],
     related: ["contact-sales", "pricing/business", "features/team-security", "integrations/api"],
@@ -442,7 +442,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "info",
         title: "Billing Questions",
-        body: "For invoices or payment issues, see Billing Help or email sales@bizzfly.com.",
+        body: "For invoices or payment issues, see Billing Help or email contact@ecard.gg.",
       },
     ],
     faqs: [
@@ -768,7 +768,7 @@ const extras: Record<string, Extra> = {
     ],
     faqs: [
       { q: "Is Enterprise more capable than Business?", a: "The pricing page lists the same features for both. Enterprise is for organisations that want custom pricing and terms." },
-      { q: "Is there a published Enterprise price?", a: "No. Pricing is custom; email sales@bizzfly.com." },
+      { q: "Is there a published Enterprise price?", a: "No. Pricing is custom; email contact@ecard.gg." },
     ],
   },
   "pricing/compare-plans": {
@@ -955,7 +955,7 @@ const more: Record<string, Section[]> = {
         ["Price", "₹2,999 a month, listed", "Custom, via sales"],
         ["Users, storage, scans", "Unlimited", "Unlimited"],
         ["White label & custom domain", "Included", "Included"],
-        ["How to start", "Choose the plan at sign-up", "Email sales@bizzfly.com"],
+        ["How to start", "Choose the plan at sign-up", "Email contact@ecard.gg"],
       ],
     },
   ],
@@ -978,7 +978,7 @@ const more: Record<string, Section[]> = {
       cards: [
         { title: "In India", body: "Pay by UPI, net banking, wallets, EMI or cards. Prices are listed in INR and GST is applied where applicable.", icon: "rupee" },
         { title: "Outside India", body: "Pay by card. Local currency is shown at checkout for supported countries.", icon: "globe" },
-        { title: "Enterprise", body: "Custom pricing and terms are arranged through sales@bizzfly.com.", icon: "briefcase" },
+        { title: "Enterprise", body: "Custom pricing and terms are arranged through contact@ecard.gg.", icon: "briefcase" },
       ],
     },
     {

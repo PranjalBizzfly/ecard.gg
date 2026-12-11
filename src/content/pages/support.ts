@@ -259,7 +259,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "info",
         title: "Enterprise Pricing",
-        body: "Enterprise is custom-priced. Email sales@bizzfly.com to discuss it.",
+        body: "Enterprise is custom-priced. Email contact@ecard.gg to discuss it.",
       },
     ],
     faqs: [
@@ -478,7 +478,7 @@ export const pages: PageDef[] = [
     category: "support",
     title: "Contact Support",
     seoTitle: "Contact eCard Support",
-    description: "How to get help with eCard: check the help pages first, gather the right details, and reach the eCard team. Enterprise enquiries go to sales@bizzfly.com.",
+    description: "How to get help with eCard: check the help pages first, gather the right details, and reach the eCard team. Enterprise enquiries go to contact@ecard.gg.",
     h1: "Contact Support",
     eyebrow: "Help",
     intro: "Most questions are answered in the Help Center. If yours isn't, here's how to reach the eCard team and what to include.",
@@ -499,7 +499,7 @@ export const pages: PageDef[] = [
         type: "cards",
         heading: "Who To Contact",
         cards: [
-          { title: "Sales And Enterprise", body: "Email sales@bizzfly.com for Enterprise pricing and larger rollouts.", icon: "briefcase" },
+          { title: "Sales And Enterprise", body: "Email contact@ecard.gg for Enterprise pricing and larger rollouts.", icon: "briefcase" },
           { title: "Product Questions", body: "Use the contact page on this site, or any help option shown inside the app when signed in.", icon: "help" },
         ],
       },
@@ -517,7 +517,7 @@ export const pages: PageDef[] = [
     ],
     faqs: [
       { q: "Is there a phone support line?", a: "eCard's site does not list a support phone number." },
-      { q: "How do I ask about Enterprise?", a: "Email sales@bizzfly.com." },
+      { q: "How do I ask about Enterprise?", a: "Email contact@ecard.gg." },
     ],
     related: ["help", "help/faq", "contact", "contact-sales"],
     source: "verified",
@@ -688,7 +688,7 @@ const EXTRA: Record<string, { sections: Section[]; faqs?: FAQ[]; replaceFaqs?: b
           ["Starter", "₹299", "Google Contacts sync, Calendar & Meet booking; 20 users, 25 GB, 1,000 scans"],
           ["Professional", "₹999", "Webhooks; 100 users, 250 GB, 5,000 scans"],
           ["Business", "₹2,999", "White label and custom domain; unlimited users, storage and scans"],
-          ["Enterprise", "Custom", "Same as Business; contact sales@bizzfly.com"],
+          ["Enterprise", "Custom", "Same as Business; contact contact@ecard.gg"],
         ],
       },
       {
@@ -901,7 +901,7 @@ const EXTRA: Record<string, { sections: Section[]; faqs?: FAQ[]; replaceFaqs?: b
       },
     ],
     faqs: [
-      { q: "Is there a support email address?", a: "eCard's site only publishes sales@bizzfly.com, for Enterprise and sales enquiries. For product questions use the contact page on this site or any help option inside the app." },
+      { q: "Is there a support email address?", a: "eCard's site only publishes contact@ecard.gg, for Enterprise and sales enquiries. For product questions use the contact page on this site or any help option inside the app." },
       { q: "What if I think my account has been compromised?", a: "Reset your password, review trusted devices, and ask your workspace admin to check the audit log before contacting the eCard team." },
     ],
   },

@@ -172,7 +172,7 @@ export function Footer() {
           </div>
         </div>
         <div className="inner fb-legal">
-          <FootCopyright text="© {year} eCard. All rights reserved. Prices in INR. GST applied where applicable." />
+          <FootCopyright text="© {year} eCard. All rights reserved." />
           <span className="foot-credit">Made With <a href={CREDIT.href} target="_blank" rel="noopener noreferrer">{CREDIT.label}</a></span>
         </div>
       </div>

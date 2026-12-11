@@ -18,7 +18,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "note",
         title: "Draft Documents Pending Review",
-        body: "The documents listed here are drafts pending review by eCard. They are not yet the binding policies and may change before publication. For questions in the meantime, contact sales@bizzfly.com.",
+        body: "The documents listed here are drafts pending review by eCard. They are not yet the binding policies and may change before publication. For questions in the meantime, contact contact@ecard.gg.",
       },
       {
         type: "table",
@@ -85,7 +85,7 @@ export const pages: PageDef[] = [
     ],
     faqs: [
       { q: "Are these the final policies?", a: "No. They are drafts pending review by eCard and are not yet binding." },
-      { q: "Who do I contact with a legal question?", a: "Write to sales@bizzfly.com, the only contact eCard currently publishes." },
+      { q: "Who do I contact with a legal question?", a: "Write to contact@ecard.gg, the only contact eCard currently publishes." },
       { q: "Where is the data processing agreement?", a: "The Data Processing draft is listed above, pending review." },
       { q: "Is there a cookie policy?", a: "Yes. A draft cookie policy is listed above, pending review." },
       { q: "Will I be told when the final versions are published?", a: "eCard has not published a notification process. Check this Legal Centre, where final documents will replace the drafts." },
@@ -110,7 +110,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "note",
         title: "Draft Pending Review",
-        body: "This accessibility statement is a draft pending review by eCard. It is not yet the binding statement and may change before publication. For questions in the meantime, contact sales@bizzfly.com.",
+        body: "This accessibility statement is a draft pending review by eCard. It is not yet the binding statement and may change before publication. For questions in the meantime, contact contact@ecard.gg.",
       },
       {
         type: "prose",
@@ -145,7 +145,7 @@ export const pages: PageDef[] = [
         steps: [
           { title: "Describe The Problem", body: "Tell us which page or feature, what you were trying to do and what went wrong." },
           { title: "Mention Your Setup", body: "The browser, device and any assistive technology you use helps us reproduce it." },
-          { title: "Send It", body: "Email sales@bizzfly.com with “Accessibility” in the subject, or use the feedback page." },
+          { title: "Send It", body: "Email contact@ecard.gg with “Accessibility” in the subject, or use the feedback page." },
         ],
       },
       {
@@ -167,7 +167,7 @@ export const pages: PageDef[] = [
     faqs: [
       { q: "Does eCard meet WCAG?", a: "eCard has not published a conformance claim or audit. This draft describes aims, not certified conformance." },
       { q: "Can I add contacts without the camera?", a: "Yes. Bulk import by CSV is available on every plan." },
-      { q: "How do I report an accessibility problem?", a: "Email sales@bizzfly.com with “Accessibility” in the subject, or use the feedback page." },
+      { q: "How do I report an accessibility problem?", a: "Email contact@ecard.gg with “Accessibility” in the subject, or use the feedback page." },
       { q: "Is there an app with accessibility settings?", a: "eCard works in any phone browser with no app to install, so you can use your browser and device accessibility settings." },
     ],
     related: ["legal", "feedback", "mobile", "help", "legal/notices"],
@@ -190,13 +190,13 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "note",
         title: "Draft Pending Review",
-        body: "These legal notices are a draft pending review by eCard. They are not yet binding and may change before publication. For questions in the meantime, contact sales@bizzfly.com.",
+        body: "These legal notices are a draft pending review by eCard. They are not yet binding and may change before publication. For questions in the meantime, contact contact@ecard.gg.",
       },
       {
         type: "prose",
         heading: "1. About This Website",
         paragraphs: [
-          "This website describes eCard, an AI visiting-card CRM available at ecard.gg. eCard has not yet published company registration details on this site; they will be added to the final version of these notices. Commercial and Enterprise enquiries can be sent to sales@bizzfly.com.",
+          "This website describes eCard, an AI visiting-card CRM available at ecard.gg. eCard has not yet published company registration details on this site; they will be added to the final version of these notices. Commercial and Enterprise enquiries can be sent to contact@ecard.gg.",
         ],
       },
       {
@@ -229,7 +229,7 @@ export const pages: PageDef[] = [
         type: "prose",
         heading: "5. Sending A Notice",
         paragraphs: [
-          "If you need to send eCard a formal notice, for example about content on this site, email sales@bizzfly.com with a clear subject line. A dedicated legal contact will be confirmed in the final version of this document.",
+          "If you need to send eCard a formal notice, for example about content on this site, email contact@ecard.gg with a clear subject line. A dedicated legal contact will be confirmed in the final version of this document.",
         ],
       },
       {
@@ -237,7 +237,7 @@ export const pages: PageDef[] = [
         heading: "6. Links To Other Websites",
         paragraphs: [
           "This site links to other websites, including ecard.gg for sign-up and sign-in and the sites of third-party services that work with eCard. Those websites are run by others under their own terms and privacy policies. eCard is not responsible for their content or practices.",
-          "Digital business cards created by eCard users may also contain links chosen by those users. Those links are the user’s responsibility. If you believe a card or link breaches the Acceptable Use draft, please report it by email to sales@bizzfly.com with the link and a short explanation.",
+          "Digital business cards created by eCard users may also contain links chosen by those users. Those links are the user’s responsibility. If you believe a card or link breaches the Acceptable Use draft, please report it by email to contact@ecard.gg with the link and a short explanation.",
           "The final version of these notices will replace this draft once eCard’s review is complete.",
         ],
       },
@@ -246,7 +246,7 @@ export const pages: PageDef[] = [
       { q: "Is eCard affiliated with OpenAI, Google or WhatsApp?", a: "Names of third-party services are used to describe compatibility only. eCard has not published any partnerships." },
       { q: "Are the people in screenshots real?", a: "No. All examples are fictional sample data." },
       { q: "Where are eCard’s company details?", a: "eCard has not yet published registration details. They will be added when these notices are finalised." },
-      { q: "How do I report a misused digital card?", a: "Email sales@bizzfly.com with the card link and a short description of the problem." },
+      { q: "How do I report a misused digital card?", a: "Email contact@ecard.gg with the card link and a short description of the problem." },
       { q: "Can I quote content from this site?", a: "Short, accurate quotes with a link back to the source are generally fine. Do not present eCard content as your own or alter it in a misleading way." },
     ],
     related: ["legal", "legal/disclaimer", "legal/licenses", "integrations", "contact"],
@@ -269,7 +269,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "note",
         title: "Draft Pending Review",
-        body: "This disclaimer is a draft pending review by eCard. It is not yet binding and may change before publication. For questions in the meantime, contact sales@bizzfly.com.",
+        body: "This disclaimer is a draft pending review by eCard. It is not yet binding and may change before publication. For questions in the meantime, contact contact@ecard.gg.",
       },
       {
         type: "prose",
@@ -349,7 +349,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "note",
         title: "Draft Pending Review",
-        body: "This licenses page is a draft pending review by eCard. It is not yet the final notice and may change before publication. For questions in the meantime, contact sales@bizzfly.com.",
+        body: "This licenses page is a draft pending review by eCard. It is not yet the final notice and may change before publication. For questions in the meantime, contact contact@ecard.gg.",
       },
       {
         type: "table",
@@ -384,7 +384,7 @@ export const pages: PageDef[] = [
         type: "prose",
         heading: "4. Thanks",
         paragraphs: [
-          "eCard is grateful to the maintainers and contributors of these projects. If you believe a notice is missing or incorrect, please write to sales@bizzfly.com so it can be corrected in the final version.",
+          "eCard is grateful to the maintainers and contributors of these projects. If you believe a notice is missing or incorrect, please write to contact@ecard.gg so it can be corrected in the final version.",
         ],
       },
       {
@@ -392,7 +392,7 @@ export const pages: PageDef[] = [
         heading: "5. Your Rights Under These Licenses",
         paragraphs: [
           "Open-source licenses grant rights to everyone, not only to eCard. If you want to use Next.js, React, Tailwind CSS or Lucide in your own project, you can obtain them directly from their maintainers and use them under the same license terms. You do not need eCard’s permission to do so, and nothing on this site changes those terms.",
-          "If you are reviewing eCard for a procurement process and need a full software bill of materials, note that one has not been published. You can ask sales@bizzfly.com, and the final version of this page may include a more complete list.",
+          "If you are reviewing eCard for a procurement process and need a full software bill of materials, note that one has not been published. You can ask contact@ecard.gg, and the final version of this page may include a more complete list.",
           "Open-source projects depend on volunteers and companies who maintain them. If you rely on these tools yourself, consider supporting them by contributing fixes, documentation or sponsorship.",
         ],
       },
@@ -402,7 +402,7 @@ export const pages: PageDef[] = [
       { q: "Where can I read the full license texts?", a: "Each project publishes its own license with its source code and package." },
       { q: "Does this list cover the eCard app?", a: "No. This draft covers the website only." },
       { q: "Can I reuse eCard’s design or text?", a: "No. eCard’s own content and branding are not released under an open-source license." },
-      { q: "I maintain one of these projects and a notice is wrong. What should I do?", a: "Please email sales@bizzfly.com with the correct attribution or license details, and it will be considered for the final version of this page." },
+      { q: "I maintain one of these projects and a notice is wrong. What should I do?", a: "Please email contact@ecard.gg with the correct attribution or license details, and it will be considered for the final version of this page." },
     ],
     related: ["legal", "legal/notices", "legal/terms-of-service", "platform/browser-based"],
     source: "educational",

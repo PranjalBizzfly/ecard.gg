@@ -54,7 +54,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "note",
         title: "What The Site Does Not Publish",
-        body: "eCard’s site names the roles and security features but does not publish a detailed permission matrix, certifications or uptime figures. Check in-app settings or contact sales@bizzfly.com for specifics.",
+        body: "eCard’s site names the roles and security features but does not publish a detailed permission matrix, certifications or uptime figures. Check in-app settings or contact contact@ecard.gg for specifics.",
       },
       {
         type: "steps",
@@ -834,7 +834,7 @@ export const pages: PageDef[] = [
     ],
     faqs: [
       { q: "Do guests need to install an app?", a: "No. eCard works in any phone browser." },
-      { q: "Do guests count towards my plan’s user limit?", a: "eCard’s site does not say. Check your workspace or contact sales@bizzfly.com." },
+      { q: "Do guests count towards my plan’s user limit?", a: "eCard’s site does not say. Check your workspace or contact contact@ecard.gg." },
       { q: "Can a guest send follow-up emails?", a: "The role is described as scan-only, so plan for members to handle follow-ups. Confirm exact permissions in-app." },
     ],
     related: ["features/events-expos", `${B}/roles-and-permissions`, "mobile/scan-from-your-phone", "resources/guides/trade-show-playbook"],
@@ -1550,7 +1550,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "note",
         title: "Not Published",
-        body: "eCard’s site does not describe key management, hosting location or certifications. Contact sales@bizzfly.com for security questionnaires.",
+        body: "eCard’s site does not describe key management, hosting location or certifications. Contact contact@ecard.gg for security questionnaires.",
       },
       {
         type: "prose",
@@ -1659,7 +1659,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "note",
         title: "Scope Not Detailed",
-        body: "eCard’s site does not specify exactly which screens or emails the branding applies to. Ask sales@bizzfly.com before committing if this matters for you.",
+        body: "eCard’s site does not specify exactly which screens or emails the branding applies to. Ask contact@ecard.gg before committing if this matters for you.",
       },
       {
         type: "bullets",
@@ -1765,7 +1765,7 @@ export const pages: PageDef[] = [
       { q: "Can I try white-label on the trial?", a: "The 14-day trial is of the Professional plan, which does not include white-label." },
       { q: "Does white-label include a custom domain?", a: "Yes, the pricing page lists them together." },
       { q: "Is white-label available on Professional?", a: "No. eCard’s pricing lists white label and custom domain on Business and Enterprise." },
-      { q: "Can different teams use different logos?", a: "eCard’s site does not say. Check in-app or ask sales@bizzfly.com before planning around it." },
+      { q: "Can different teams use different logos?", a: "eCard’s site does not say. Check in-app or ask contact@ecard.gg before planning around it." },
     ],
     related: [`${B}/custom-domains`, "pricing/business", "pricing/enterprise", "use-cases/agencies"],
     source: "verified",
@@ -1814,7 +1814,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "note",
         title: "Details Are In-app",
-        body: "eCard’s site does not publish DNS record types or certificate handling. Check the setup screen or ask sales@bizzfly.com.",
+        body: "eCard’s site does not publish DNS record types or certificate handling. Check the setup screen or ask contact@ecard.gg.",
       },
       {
         type: "steps",
@@ -2489,7 +2489,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "info",
         title: "Questions For Procurement?",
-        body: "eCard’s site does not list certifications. For security questionnaires, contact sales@bizzfly.com.",
+        body: "eCard’s site does not list certifications. For security questionnaires, contact contact@ecard.gg.",
       },
       {
         type: "table",
@@ -2590,7 +2590,7 @@ export const pages: PageDef[] = [
       { q: "What is the single most important step?", a: "Turning on 2FA, starting with the owner and admins." },
       { q: "How should we handle someone leaving?", a: "Remove their access on their last day, rotate any shared keys they used and check the audit log." },
       { q: "Should we share one login for the booth tablet?", a: "No. Give each helper a scan-only guest account so roles and the audit log work properly." },
-      { q: "Does eCard publish security certifications?", a: "eCard’s site does not list certifications. Ask sales@bizzfly.com if your procurement process needs them." },
+      { q: "Does eCard publish security certifications?", a: "eCard’s site does not list certifications. Ask contact@ecard.gg if your procurement process needs them." },
     ],
     related: [`${B}/two-factor-authentication`, `${B}/audit-logs`, `${B}/secret-encryption`, "product/security-at-a-glance", "resources/guides/enabling-2fa"],
     source: "mixed",

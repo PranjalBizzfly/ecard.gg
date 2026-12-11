@@ -41,7 +41,7 @@ Telegram, WhatsApp, Gmail, Outlook, Google Contacts, Google Maps, Razorpay·UPI,
 | Starter | ₹299 | 20 | 25 GB | 1,000 | Google Contacts sync, Calendar & Meet booking |
 | Professional (Popular) | ₹999 | 100 | 250 GB | 5,000 | + Webhooks |
 | Business | ₹2,999 | Unlimited | Unlimited | Unlimited | + White label & custom domain |
-| Enterprise | Custom | Unlimited | Unlimited | Unlimited | Same as Business. Contact: sales@bizzfly.com |
+| Enterprise | Custom | Unlimited | Unlimited | Unlimited | Same as Business. Contact: contact@ecard.gg |
 
 - **Base set (every plan):** AI scanning; contacts, tags & events; bulk import/export; email outreach from your own mailbox; WhatsApp; digital card; Telegram bot.
 - **Billing:** yearly billing is said to "save ~2 months", but no yearly price is shown. GST applies where applicable, and local currency is shown at checkout.

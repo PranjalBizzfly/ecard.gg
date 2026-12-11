@@ -58,7 +58,7 @@ export const pages: PageDef[] = [
     faqs: [
       faq("Does eCard run a Black Friday sale?", "eCard has not published a Black Friday offer. The Free plan, the 14-day trial and yearly billing are the verified ways to pay less."),
       faq("Can I start a trial now and pay later?", "Yes. The 14-day Professional trial needs no card. You choose a plan only if you want to continue."),
-      faq("Who can I ask about larger team pricing?", "Use the enquiry form on this page or write to sales@bizzfly.com. Enterprise pricing is custom."),
+      faq("Who can I ask about larger team pricing?", "Use the enquiry form on this page or write to contact@ecard.gg. Enterprise pricing is custom."),
       faq("Which plan do most small teams pick?", "It depends on volume, not season. Under 50 cards a month fits Free, up to 1,000 fits Starter at ₹299 a month, and up to 5,000 fits Professional at ₹999 a month."),
     ],
     related: ["pricing", "pricing/free-trial", "pricing/compare-plans", "deals/cyber-monday"],
@@ -96,7 +96,7 @@ export const pages: PageDef[] = [
       faq("Is there a Cyber Monday promo code for eCard?", "No promo code has been published. Avoid sites that claim to sell eCard coupons."),
       faq("Can I switch plans after Cyber Monday?", "You can change plan in the app. Cancelling keeps access until the end of your billing period."),
       faq("How do I pay from India?", "By UPI, net banking, wallets, EMI or cards. International customers pay by card."),
-      faq("Can sales help me compare plans?", "Yes. Send a note through the enquiry form or email sales@bizzfly.com."),
+      faq("Can sales help me compare plans?", "Yes. Send a note through the enquiry form or email contact@ecard.gg."),
       faq("Do contacts need to install anything to receive my messages?", "No. They receive an email or WhatsApp message and can open your digital card in any browser, scan the QR code or save the contact directly."),
     ],
     related: ["pricing/compare-plans", "pricing/billing-and-payments", "deals/black-friday", "pricing/starter"],
@@ -130,7 +130,7 @@ export const pages: PageDef[] = [
     faqs: [
       faq("Does eCard have an 11.11 sale?", "No 11.11 offer has been published. You can start on the Free plan or the 14-day trial."),
       faq("Can international customers pay?", "Yes, by card. Local currency is shown at checkout for supported countries."),
-      faq("Can I ask about a plan for my trade team?", "Yes. Use the enquiry form above or email sales@bizzfly.com with your team size and monthly card volume."),
+      faq("Can I ask about a plan for my trade team?", "Yes. Use the enquiry form above or email contact@ecard.gg with your team size and monthly card volume."),
       faq("Can I group cards by sourcing trip?", "Yes. Create an event for each trip or fair and tag the contacts you scan there, so suppliers and buyers from different trips stay separate and easy to filter later."),
     ],
     related: ["features/events-expos", "pricing/free", "pricing/professional", "deals/black-friday"],
@@ -165,7 +165,7 @@ export const pages: PageDef[] = [
     faqs: [
       faq("Is there a Christmas offer on eCard?", "No. The verified ways to save are the Free plan, the 14-day Professional trial and yearly billing."),
       faq("Will my trial run out over the holidays?", "The trial lasts 14 days from when you start it, so begin it when you plan to use it most."),
-      faq("Can I talk to someone before the new year?", "Yes. Send a message with the enquiry form or write to sales@bizzfly.com."),
+      faq("Can I talk to someone before the new year?", "Yes. Send a message with the enquiry form or write to contact@ecard.gg."),
       faq("Do guests at my event need an app to save my details?", "No. Your digital business card opens in any browser from a QR code or link, and guests can save your contact in one tap without installing anything."),
     ],
     related: ["deals/new-year", "deals/boxing-day", "pricing/free-trial", "pricing/free"],
@@ -199,7 +199,7 @@ export const pages: PageDef[] = [
     faqs: [
       faq("Is there a New Year price on eCard?", "No. Prices are the published monthly prices; yearly billing saves about two months."),
       faq("Can I import contacts I already have?", "Yes. Bulk import and export are included on every plan."),
-      faq("Who can help plan a team rollout?", "Use the enquiry form or email sales@bizzfly.com."),
+      faq("Who can help plan a team rollout?", "Use the enquiry form or email contact@ecard.gg."),
       faq("How long does it take to scan a large backlog?", "Each card is a single photo, read by the AI model you choose. Many people clear a few hundred cards in an afternoon, especially with the Telegram bot or the phone browser."),
     ],
     related: ["deals/christmas", "deals/back-to-business", "pricing/professional", "pricing/free-trial"],
@@ -235,7 +235,7 @@ export const pages: PageDef[] = [
     faqs: [
       faq("Is there a Boxing Day sale on eCard?", "No Boxing Day offer is published."),
       faq("What happens when the trial ends?", "You can choose a paid plan or continue on Free. No card is taken during the trial."),
-      faq("Can I ask a question during the holidays?", "Yes. Send it through the enquiry form or to sales@bizzfly.com and expect a reply on working days."),
+      faq("Can I ask a question during the holidays?", "Yes. Send it through the enquiry form or to contact@ecard.gg and expect a reply on working days."),
       faq("Can I change the AI model used for scanning?", "Yes. Choose Claude, OpenAI, Gemini, DeepSeek or Grok, or add several keys so eCard rotates and fails over when one provider is rate-limited during a busy scanning session."),
     ],
     related: ["deals/christmas", "deals/new-year", "pricing/free-trial", "pricing/compare-plans"],
@@ -266,14 +266,14 @@ export const pages: PageDef[] = [
       ], points: ["GST details on invoices", "Payment methods: UPI, net banking, wallets, EMI or cards", "Cancellation: access continues to the end of the paid period"] },
       { type: "prose", heading: "Explaining The Purchase To Finance", paragraphs: [
         "Approvers usually ask three questions: what does it cost, what does it replace, and how will we know it works. For eCard, the cost is the plan price, the replacement is manual card entry and scattered contact lists, and success can be measured simply by how many cards are scanned and how many follow-ups go out each month. Tracking those two numbers through the first quarter gives finance a clear picture.",
-        "If your financial year ends on 31 March, a practical approach is to run the 14-day trial in February or March, confirm usage, and then choose yearly billing from April so the cost sits cleanly in the new year's budget. Larger organisations that need custom terms should start the Enterprise conversation early, through the enquiry form or sales@bizzfly.com, so approvals are not rushed at the year end.",
+        "If your financial year ends on 31 March, a practical approach is to run the 14-day trial in February or March, confirm usage, and then choose yearly billing from April so the cost sits cleanly in the new year's budget. Larger organisations that need custom terms should start the Enterprise conversation early, through the enquiry form or contact@ecard.gg, so approvals are not rushed at the year end.",
       ] },
       savings("No year-end clearance offer is published"),
     ],
     faqs: [
       faq("Does eCard offer a year-end discount?", "No. Yearly billing, which saves about two months, is the verified saving."),
       faq("Is GST charged?", "GST is applied where applicable and shown at checkout."),
-      faq("Can Enterprise pricing fit our budget cycle?", "Enterprise pricing is custom. Write to sales@bizzfly.com or use the enquiry form."),
+      faq("Can Enterprise pricing fit our budget cycle?", "Enterprise pricing is custom. Write to contact@ecard.gg or use the enquiry form."),
       faq("Can we pay by EMI?", "In India you can pay by UPI, net banking, wallets, EMI or cards. International customers pay by card. Cancel any time and keep access until the end of the paid period."),
     ],
     related: ["pricing/billing-and-payments", "pricing/business", "pricing/enterprise", "deals/new-year"],
@@ -307,7 +307,7 @@ export const pages: PageDef[] = [
     faqs: [
       faq("Is there an Easter discount?", "No. Use the Free plan, the trial or yearly billing to save."),
       faq("Do contacts I meet need to install anything?", "No. They receive an email or WhatsApp message and can open your digital card in any browser."),
-      faq("Can I discuss a trade-show rollout?", "Yes, through the enquiry form or sales@bizzfly.com."),
+      faq("Can I discuss a trade-show rollout?", "Yes, through the enquiry form or contact@ecard.gg."),
       faq("Can temporary stand staff scan cards without seeing everything?", "Yes. The Scan-only guest role lets temporary helpers capture cards for the team while the rest of the workspace stays private to Owners, Admins, Managers and Members."),
     ],
     related: ["features/events-expos", "deals/spring-sale", "pricing/free-trial", "pricing/starter"],
@@ -341,7 +341,7 @@ export const pages: PageDef[] = [
     faqs: [
       faq("Is there a Valentine's Day deal on eCard?", "No. The verified savings are the Free plan, the 14-day trial and yearly billing."),
       faq("Can I send WhatsApp messages from eCard?", "Yes. WhatsApp messages are included on every plan, in English, Hindi or Marathi templates."),
-      faq("How do I ask about a team plan?", "Use the enquiry form or write to sales@bizzfly.com."),
+      faq("How do I ask about a team plan?", "Use the enquiry form or write to contact@ecard.gg."),
       faq("Can I see who opened my digital card?", "Yes. eCard tracks opens of your digital card and shared links, so you can see which contacts looked at your details after a check-in message and follow up at the right moment."),
     ],
     related: ["pricing/free", "pricing/starter", "deals/anniversary", "pricing/faq"],
@@ -376,7 +376,7 @@ export const pages: PageDef[] = [
     faqs: [
       faq("Is there a summer sale on eCard?", "No summer sale has been published."),
       faq("Can I stay on Free until the busy season?", "Yes. Free costs ₹0 and you can upgrade when card volume grows."),
-      faq("Can sales help with a team setup?", "Yes, through the enquiry form or sales@bizzfly.com."),
+      faq("Can sales help with a team setup?", "Yes, through the enquiry form or contact@ecard.gg."),
       faq("Is there a mobile app to install for the team?", "No installation is needed. eCard works in any phone browser, and the Telegram bot lets people forward card photos from the chat app they already use every day."),
     ],
     related: ["pricing/free", "deals/back-to-business", "pricing/compare-plans", "pricing/professional"],
@@ -416,7 +416,7 @@ export const pages: PageDef[] = [
     faqs: [
       faq("Is there a back-to-business discount?", "No. Yearly billing saves about two months; Free and the trial cost nothing."),
       faq("Can I book meetings from eCard?", "Google Calendar and Meet booking is available from Starter upwards."),
-      faq("How can I ask a question?", "Use the enquiry form above or email sales@bizzfly.com."),
+      faq("How can I ask a question?", "Use the enquiry form above or email contact@ecard.gg."),
       faq("Can two colleagues avoid messaging the same contact?", "Workspaces are shared and support shared events, so the team works from one contact list. eCard's site does not document a per-contact log of who sent which follow-up, so agree a simple rule (for example, the person who scanned the card owns the follow-up) and check the app for what it records."),
     ],
     related: ["deals/new-year", "deals/summer-sale", "pricing/starter", "pricing/professional"],
@@ -454,7 +454,7 @@ export const pages: PageDef[] = [
     faqs: [
       faq("Is there a spring discount?", "No spring offer is published."),
       faq("Can I try Professional during an expo?", "Yes. The 14-day trial has no card requirement, so start it just before the event."),
-      faq("Can I get help sizing a plan?", "Use the enquiry form or write to sales@bizzfly.com."),
+      faq("Can I get help sizing a plan?", "Use the enquiry form or write to contact@ecard.gg."),
       faq("Which plan includes white label and a custom domain?", "White label and a custom domain are included on Business at ₹2,999 a month and on Enterprise, which has custom pricing. Ask sales through the enquiry form for details on Enterprise."),
     ],
     related: ["deals/easter", "deals/year-end-clearance", "features/events-expos", "pricing/compare-plans"],
@@ -492,7 +492,7 @@ export const pages: PageDef[] = [
     faqs: [
       faq("Does eCard have an anniversary sale?", "No anniversary offer has been published."),
       faq("Will eCard announce offers in future?", "eCard has not published plans for promotions. Check the pricing page for current prices."),
-      faq("Who can I ask about pricing?", "Use the enquiry form or email sales@bizzfly.com."),
+      faq("Who can I ask about pricing?", "Use the enquiry form or email contact@ecard.gg."),
       faq("How can I find people I met at last year's event?", "Filter your contacts by the event or tag you used when you scanned their cards. Every contact keeps the event, the date and any notes you added, so you can quickly see who you met a year ago, what you talked about and whether you followed up. A short message before this year's edition often turns a chance meeting into a planned one."),
     ],
     related: ["pricing", "deals/founders-day", "pricing/faq", "deals/valentines-day"],
@@ -530,7 +530,7 @@ export const pages: PageDef[] = [
     faqs: [
       faq("Is there a Founders' Day deal?", "No Founders' Day offer is published."),
       faq("Can I separate investor and customer contacts?", "Yes. Use tags and events to group contacts."),
-      faq("Can I talk to sales as a founder?", "Yes. Use the enquiry form or email sales@bizzfly.com."),
+      faq("Can I talk to sales as a founder?", "Yes. Use the enquiry form or email contact@ecard.gg."),
       faq("Can I give an investor or advisor limited access?", "Roles control access. A Member or Scan-only guest sees less than an Owner or Admin. Choose the role that matches what the person needs, and change it later in settings."),
     ],
     related: ["deals/startup-small-business", "pricing/free", "pricing/starter", "deals/anniversary"],
@@ -566,7 +566,7 @@ export const pages: PageDef[] = [
     ],
     faqs: [
       faq("Does eCard run flash sales?", "No flash sale has been published."),
-      faq("Someone sent me an eCard flash-sale link. Is it real?", "eCard has not published one. Check prices on the official site or write to sales@bizzfly.com."),
+      faq("Someone sent me an eCard flash-sale link. Is it real?", "eCard has not published one. Check prices on the official site or write to contact@ecard.gg."),
       faq("Can I cancel if I choose the wrong plan?", "You can cancel any time and keep access until the end of your billing period."),
       faq("Are prices different on different days?", "No. The published monthly prices are the same whenever you sign up. The only verified savings are the Free plan, the 14-day trial and yearly billing, which saves about two months."),
     ],
@@ -605,7 +605,7 @@ export const pages: PageDef[] = [
     faqs: [
       faq("Can I pay once for eCard?", "No. eCard plans are billed monthly or yearly. There is no lifetime plan."),
       faq("Is the Free plan time-limited?", "No time limit has been published for the Free plan."),
-      faq("Can I get a long-term contract?", "Enterprise pricing is custom. Ask through the enquiry form or sales@bizzfly.com."),
+      faq("Can I get a long-term contract?", "Enterprise pricing is custom. Ask through the enquiry form or contact@ecard.gg."),
       faq("What happens to my contacts if I stop paying?", "You can cancel any time and keep access until the end of your billing period. Export is included on every plan, so you can download your contacts before you leave."),
     ],
     related: ["pricing/free", "pricing/billing-and-payments", "deals/flash-sale", "pricing/enterprise"],
@@ -640,7 +640,7 @@ export const pages: PageDef[] = [
     faqs: [
       faq("Is there a startup discount on eCard?", "No startup programme has been published. Free, the 14-day trial and yearly billing are the verified savings."),
       faq("Can I pay by UPI?", "Yes. In India you can pay by UPI, net banking, wallets, EMI or cards."),
-      faq("Can I ask sales about our needs?", "Yes. Use the enquiry form or write to sales@bizzfly.com."),
+      faq("Can I ask sales about our needs?", "Yes. Use the enquiry form or write to contact@ecard.gg."),
       faq("Is the Free plan enough for a shop or clinic?", "Often, yes. Free includes 5 users, 1 GB of storage and 50 scans a month, plus the digital card, outreach and the Telegram bot. Upgrade only if you need more."),
     ],
     related: ["pricing/free", "pricing/starter", "deals/founders-day", "pricing/billing-and-payments"],
@@ -678,7 +678,7 @@ export const pages: PageDef[] = [
     faqs: [
       faq("Is there a World Productivity Day discount?", "No offer has been published for the day."),
       faq("Do I need to install an app?", "No. eCard works in any phone browser."),
-      faq("Can I ask about automating our process?", "Yes. Use the enquiry form or email sales@bizzfly.com."),
+      faq("Can I ask about automating our process?", "Yes. Use the enquiry form or email contact@ecard.gg."),
       faq("Can I import contacts from a spreadsheet?", "Yes. Bulk import and export are included on every plan, so you can bring in an existing spreadsheet of contacts and keep everything in one searchable place alongside new scans."),
     ],
     related: ["pricing/professional", "pricing/free-trial", "deals/summer-sale", "pricing/compare-plans"],
@@ -716,7 +716,7 @@ export const pages: PageDef[] = [
     faqs: [
       faq("Is there a Halloween deal on eCard?", "No Halloween offer has been published."),
       faq("Can I send messages in Hindi?", "WhatsApp templates are available in English, Hindi and Marathi."),
-      faq("Can I get help with a big backlog?", "Use the enquiry form or write to sales@bizzfly.com."),
+      faq("Can I get help with a big backlog?", "Use the enquiry form or write to contact@ecard.gg."),
       faq("How many cards can I scan during the trial?", "The 14-day Professional trial follows Professional limits: 100 users, 250 GB of storage and 5,000 scans a month, which is enough for most post-expo backlogs."),
     ],
     related: ["features/events-expos", "pricing/free-trial", "deals/black-friday", "pricing/professional"],
@@ -739,22 +739,22 @@ export const pages: PageDef[] = [
         "It promises a lifetime plan. eCard has none.",
         "It asks for payment outside the official checkout.",
         "It uses a coupon code. eCard has published no codes.",
-        "It comes from an email address that is not on the official domain or sales@bizzfly.com.",
+        "It comes from an email address that is not on the official domain or contact@ecard.gg.",
       ] },
       { type: "prose", heading: "What To Do If You See One", paragraphs: [
-        "Do not pay or share account details. Send the message to sales@bizzfly.com, or describe it in the enquiry form above, so the team is aware.",
+        "Do not pay or share account details. Send the message to contact@ecard.gg, or describe it in the enquiry form above, so the team is aware.",
       ] },
       plansTable("Every price, published", "Monthly prices in INR."),
       { type: "prose", heading: "Our Commitment To Clear Pricing", paragraphs: [
         "Clear pricing helps everyone plan. Small businesses can see exactly what they will pay, finance teams can budget, and large organisations know that only Enterprise terms are negotiated individually. When eCard changes prices or plans, the official pricing page is where those changes appear, not private messages or unofficial websites.",
-        "If you think you have been offered a special price by someone claiming to represent eCard, confirm it with sales@bizzfly.com before paying. You can also use the enquiry form above, which opens an email to the same address. The team can confirm what is genuine, and you can be confident that the price you pay is the price everyone else pays.",
+        "If you think you have been offered a special price by someone claiming to represent eCard, confirm it with contact@ecard.gg before paying. You can also use the enquiry form above, which opens an email to the same address. The team can confirm what is genuine, and you can be confident that the price you pay is the price everyone else pays.",
       ] },
       savings("No secret deal exists"),
     ],
     faqs: [
       faq("Is there a secret eCard deal?", "No. All prices are published, and no coupon codes exist."),
-      faq("Can sales give me a better price?", "Enterprise pricing is custom. Contact sales@bizzfly.com to discuss your needs."),
-      faq("How can I report a suspicious offer?", "Forward it to sales@bizzfly.com or use the enquiry form."),
+      faq("Can sales give me a better price?", "Enterprise pricing is custom. Contact contact@ecard.gg to discuss your needs."),
+      faq("How can I report a suspicious offer?", "Forward it to contact@ecard.gg or use the enquiry form."),
       faq("What is the cheapest legitimate option?", "The Free plan at ₹0, followed by the 14-day Professional trial with no card."),
       faq("Is GST included in the published prices?", "Prices are shown in INR per month, and GST is applied where applicable at checkout. Local currency is shown at checkout for supported countries."),
     ],

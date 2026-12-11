@@ -31,7 +31,7 @@
 | Pages beyond what the reference site covers | 300 routes were requested, but ecard.gg only has a homepage, pricing and auth pages. Topics without source material (industries, guides, explainers) are general educational guidance mapped onto verified features. They don't claim customers or capabilities. |
 | Legal pages | Structured drafts, each opening with a "draft pending review" notice. Not binding policy. |
 | Use cases other than real estate | ecard.gg gives labels only for these, so the pages describe industry workflows rather than case studies. |
-| Contact forms | No backend exists, so the forms validate input and then open a `mailto:` to the verified sales@bizzfly.com. |
+| Contact forms | No backend exists, so the forms validate input and then open a `mailto:` to the verified contact@ecard.gg. |
 | Visuals | The site publishes no screenshots, so product views are coded mocks, each captioned "sample data". |
 | App routes | Sign-in, sign-up and sample cards stay on the live app (https://ecard.gg). The CTAs link there. |
 

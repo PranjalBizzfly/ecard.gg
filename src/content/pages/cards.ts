@@ -1021,7 +1021,7 @@ const base: PageDef[] = [
         type: "callout",
         tone: "info",
         title: "Larger Rollouts",
-        body: "For Enterprise pricing, contact sales@bizzfly.com.",
+        body: "For Enterprise pricing, contact contact@ecard.gg.",
       },
     ],
     faqs: [
@@ -1639,7 +1639,7 @@ const extras: Record<string, Extra> = {
       },
     ],
     faqs: [
-      { q: "Can I try white label before buying Business?", a: "The 14-day trial is of Professional, which does not include white label. Contact sales@bizzfly.com about evaluating Business or Enterprise." },
+      { q: "Can I try white label before buying Business?", a: "The 14-day trial is of Professional, which does not include white label. Contact contact@ecard.gg about evaluating Business or Enterprise." },
     ],
   },
   [X("card-design-tips")]: {

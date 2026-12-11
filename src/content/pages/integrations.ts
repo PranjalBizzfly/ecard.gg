@@ -57,7 +57,7 @@ export const pages: PageDef[] = [
     faqs: [
       { q: "Do I need to pay for every integration separately?", a: "No. Integrations are part of eCard plans. Some, like Google Contacts sync and webhooks, start on specific plans. Your own AI or email provider may bill you separately for their service." },
       { q: "Is there a native mobile app integration?", a: "eCard is browser-only. It works in any phone browser with no app to install. Telegram is the chat-based way to scan on the go." },
-      { q: "Can I request a new integration?", a: "eCard’s site does not list a request process. Contact the team at sales@bizzfly.com if an integration matters to your buying decision." },
+      { q: "Can I request a new integration?", a: "eCard’s site does not list a request process. Contact the team at contact@ecard.gg if an integration matters to your buying decision." },
     ],
     related: ["integrations/webhooks", "integrations/smtp", "integrations/telegram", "platform/bring-your-own-ai", "pricing/compare-plans"],
     source: "mixed",
@@ -447,7 +447,7 @@ export const pages: PageDef[] = [
       },
     ],
     faqs: [
-      { q: "Can I get a GST invoice?", a: "GST is applied where applicable. eCard’s site does not describe the invoice format; contact sales@bizzfly.com for billing questions." },
+      { q: "Can I get a GST invoice?", a: "GST is applied where applicable. eCard’s site does not describe the invoice format; contact contact@ecard.gg for billing questions." },
       { q: "Is EMI available?", a: "EMI is listed as a payment option in India, subject to what your bank or card supports." },
     ],
     related: ["pricing/billing-and-payments", "integrations/stripe", "pricing", "help/billing", "integrations"],
@@ -488,7 +488,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "tip",
         title: "Company Cards",
-        body: "If your finance team needs a specific billing address or tax ID on records, check the checkout form before paying, and email sales@bizzfly.com with questions.",
+        body: "If your finance team needs a specific billing address or tax ID on records, check the checkout form before paying, and email contact@ecard.gg with questions.",
       },
       {
         type: "bullets",
@@ -782,7 +782,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "note",
         title: "Not Documented By eCard",
-        body: "eCard’s site does not describe which Azure services or deployment types are supported. Confirm in your workspace or with sales@bizzfly.com.",
+        body: "eCard’s site does not describe which Azure services or deployment types are supported. Confirm in your workspace or with contact@ecard.gg.",
       },
     ],
     faqs: [
@@ -1214,7 +1214,7 @@ export const pages: PageDef[] = [
         heading: "Planning An Integration Today",
         body: [
           "If you need eCard data in another system now, webhooks (Professional and above) are the documented path for new contacts, and CSV export covers bulk transfers.",
-          "For deeper API access, contact sales@bizzfly.com and describe your use case. Enterprise conversations are the right place to confirm scope.",
+          "For deeper API access, contact contact@ecard.gg and describe your use case. Enterprise conversations are the right place to confirm scope.",
         ],
         points: ["Webhooks for real-time new contacts", "CSV export for bulk data", "Ask sales for API details"],
       },
@@ -1226,7 +1226,7 @@ export const pages: PageDef[] = [
       },
     ],
     faqs: [
-      { q: "Where is the API documentation?", a: "eCard has not published an API reference. Contact sales@bizzfly.com." },
+      { q: "Where is the API documentation?", a: "eCard has not published an API reference. Contact contact@ecard.gg." },
       { q: "Which plan includes the API?", a: "eCard’s pricing page does not list the API by plan. Webhooks start on Professional." },
     ],
     related: ["integrations/webhooks", "features/contact-management/csv-export", "pricing/enterprise", "contact-sales", "integrations"],
@@ -1545,7 +1545,7 @@ const extras: Record<string, Extra> = {
       },
     ],
     faqs: [
-      { q: "Can I pay by bank transfer from outside India?", a: "eCard’s site says international customers pay by card. For other arrangements, Enterprise teams can contact sales@bizzfly.com." },
+      { q: "Can I pay by bank transfer from outside India?", a: "eCard’s site says international customers pay by card. For other arrangements, Enterprise teams can contact contact@ecard.gg." },
       { q: "Is yearly billing available?", a: "Yearly billing is said to save about two months, with exact totals shown at checkout. No yearly price is published." },
     ],
   },
@@ -2036,7 +2036,7 @@ const extras: Record<string, Extra> = {
         type: "callout",
         tone: "tip",
         title: "Start With Export",
-        body: "If you just need a one-off data move, bulk export is available on every plan and may be simpler than writing an integration. For larger projects, Enterprise contact is sales@bizzfly.com.",
+        body: "If you just need a one-off data move, bulk export is available on every plan and may be simpler than writing an integration. For larger projects, Enterprise contact is contact@ecard.gg.",
       },
     ],
     faqs: [
@@ -2364,7 +2364,7 @@ const moreFaqs: Record<string, FAQ> = {
   "integrations/grok": { q: "Do I need an xAI account?", a: "Yes, if you want to use Grok with your own key. The key comes from xAI and usage is billed by xAI under your account." },
   "integrations/gemini": { q: "Can Gemini and Claude both sit in my key pool?", a: "eCard supports several providers and a key pool with failover. Check the AI settings in the app for how mixed-provider pools are configured." },
   "integrations/razorpay-upi": { q: "Is GST added to the listed price?", a: "eCard’s pricing notes say GST is applied where applicable. The final amount, including any tax, is shown at checkout." },
-  "integrations/api": { q: "Who should I contact about API access for a large rollout?", a: "eCard lists sales@bizzfly.com as the Enterprise contact, which is a sensible starting point for integration questions at scale." },
+  "integrations/api": { q: "Who should I contact about API access for a large rollout?", a: "eCard lists contact@ecard.gg as the Enterprise contact, which is a sensible starting point for integration questions at scale." },
   "integrations/zoho-mail": { q: "Can I preview the intro before it leaves Zoho?", a: "Yes. eCard shows you the AI draft and sends it after 5 seconds, during which you can edit or cancel." },
   "integrations/stripe": { q: "Can I cancel a card-paid subscription?", a: "Yes. eCard says you can cancel any time and keep access until the end of your billing period." },
   "integrations/csv-import": { q: "Should I import before or after scanning my cards?", a: "Either works. Importing your existing list first makes it easier to spot duplicates as new cards come in, and duplicate merge can tidy overlaps afterwards." },

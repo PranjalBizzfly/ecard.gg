@@ -8,6 +8,7 @@ import { Intro, introInitScript } from "@/components/Intro";
 import { SITE } from "@/content/site";
 import { themeInitScript } from "@/lib/theme";
 import { ScrollButtons } from "@/components/ScrollButtons";
+import { AmaWidget } from "@/components/ama/AmaWidget";
 import { SalesforgeTracking } from "@/components/SalesforgeTracking";
 import { ALL_PAGES } from "@/content/registry";
 import { CATEGORIES, MASTER_DASHBOARD } from "@/content/site";
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <TypingHeadings />
         <ScrollButtons />
+        <AmaWidget />
         <Motion />
         <SalesforgeTracking />
       </body>

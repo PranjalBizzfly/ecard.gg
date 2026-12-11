@@ -45,7 +45,7 @@ export const pages: PageDef[] = [
         steps: [
           { title: "Keep It Short", body: "A few lines on what you do and why eCard's product, an AI visiting-card CRM, interests you." },
           { title: "Link, Don't Attach", body: "Point to a public profile or portfolio rather than sending personal documents unprompted." },
-          { title: "Use The Published Address", body: "sales@bizzfly.com is the only verified contact. It's a sales address, so there's no promise of a reply about jobs." },
+          { title: "Use The Published Address", body: "contact@ecard.gg is the only verified contact. It's a sales address, so there's no promise of a reply about jobs." },
         ],
       },
       {
@@ -64,9 +64,9 @@ export const pages: PageDef[] = [
     faqs: [
       { q: "Is eCard hiring?", a: "eCard has not published any job openings." },
       { q: "Is there a careers.ecard.gg or jobs site?", a: "No careers portal has been published." },
-      { q: "Can I send my CV?", a: "You can write to sales@bizzfly.com, but it's a sales address and no hiring process is published, so a reply isn't guaranteed. Avoid sending sensitive personal documents." },
-      { q: "I received a job offer from 'eCard'. Is it real?", a: "eCard publishes no openings. Don't pay anything or share bank details. Verify by writing to sales@bizzfly.com yourself." },
-      { q: "Does eCard offer internships?", a: "No internships have been published. If you see an internship advertised under the eCard name on a job board, verify it by writing to sales@bizzfly.com before applying or sharing documents, and never pay to take part in a selection process." },
+      { q: "Can I send my CV?", a: "You can write to contact@ecard.gg, but it's a sales address and no hiring process is published, so a reply isn't guaranteed. Avoid sending sensitive personal documents." },
+      { q: "I received a job offer from 'eCard'. Is it real?", a: "eCard publishes no openings. Don't pay anything or share bank details. Verify by writing to contact@ecard.gg yourself." },
+      { q: "Does eCard offer internships?", a: "No internships have been published. If you see an internship advertised under the eCard name on a job board, verify it by writing to contact@ecard.gg before applying or sharing documents, and never pay to take part in a selection process." },
     ],
     related: ["careers", "about/team", "contact-sales", "corporate-sites/trust"],
     source: "educational",
@@ -104,7 +104,7 @@ export const pages: PageDef[] = [
         heading: "What A Trust Site Normally Adds",
         paragraphs: [
           "Beyond the controls, trust centers usually offer downloadable documents under NDA: audit reports, penetration-test summaries, policies, a subprocessor list and a data processing agreement. Some also show live compliance monitoring.",
-          "eCard has published none of those documents. Its legal pages, including data processing, are drafts pending review. If your review depends on them, ask sales@bizzfly.com and keep the written reply.",
+          "eCard has published none of those documents. Its legal pages, including data processing, are drafts pending review. If your review depends on them, ask contact@ecard.gg and keep the written reply.",
         ],
       },
       {
@@ -113,7 +113,7 @@ export const pages: PageDef[] = [
         steps: [
           { title: "Map Controls To Your Policy", body: "Use the table above to tick off what's covered." },
           { title: "List The Gaps", body: "Typically: certifications, hosting location, subprocessors, incident process." },
-          { title: "Ask In One Batch", body: "Send the gap list to sales@bizzfly.com." },
+          { title: "Ask In One Batch", body: "Send the gap list to contact@ecard.gg." },
           { title: "Configure What You Control", body: "Enforce 2FA, keep owner and admin roles few, use scan-only guests at events, review the audit log." },
         ],
       },
@@ -121,7 +121,7 @@ export const pages: PageDef[] = [
         type: "callout",
         tone: "note",
         title: "Responsible Disclosure",
-        body: "eCard has not published a security contact or disclosure policy. If you've found a vulnerability, write to sales@bizzfly.com asking for a security contact, and don't send exploit details until a dedicated channel is confirmed.",
+        body: "eCard has not published a security contact or disclosure policy. If you've found a vulnerability, write to contact@ecard.gg asking for a security contact, and don't send exploit details until a dedicated channel is confirmed.",
       },
       {
         type: "bullets",
@@ -148,7 +148,7 @@ export const pages: PageDef[] = [
       { q: "Is eCard SOC 2 or ISO 27001 certified?", a: "No certifications are published." },
       { q: "Can I download a security whitepaper?", a: "No security documents are published." },
       { q: "How are API keys protected?", a: "eCard encrypts API keys and SMTP passwords with AES-256-GCM." },
-      { q: "Who do I contact about a security issue?", a: "No security contact is published. Write to sales@bizzfly.com asking for one, without exploit details." },
+      { q: "Who do I contact about a security issue?", a: "No security contact is published. Write to contact@ecard.gg asking for one, without exploit details." },
     ],
     related: ["trust", "trust/security", "trust/certifications", "trust/responsible-disclosure", "business-sites/procurement"],
     source: "verified",
@@ -198,7 +198,7 @@ export const pages: PageDef[] = [
         steps: [
           { title: "Say Who You Are", body: "Your publication, beat and deadline." },
           { title: "List Specific Questions", body: "Specific questions get specific answers." },
-          { title: "Write To sales@bizzfly.com", body: "It's the only published contact; note 'media enquiry' in the subject." },
+          { title: "Write To contact@ecard.gg", body: "It's the only published contact; note 'media enquiry' in the subject." },
         ],
       },
       {
@@ -209,7 +209,7 @@ export const pages: PageDef[] = [
           ["Press releases", "Not published"],
           ["Media kit and logos", "Not published"],
           ["Executive bios", "Not published"],
-          ["Press contact", "Not published; use sales@bizzfly.com"],
+          ["Press contact", "Not published; use contact@ecard.gg"],
         ],
       },
       {
@@ -223,7 +223,7 @@ export const pages: PageDef[] = [
     ],
     faqs: [
       { q: "Where are eCard's press releases?", a: "None have been published." },
-      { q: "Can I use the eCard logo in an article?", a: "No media kit is published. Ask first by writing to sales@bizzfly.com." },
+      { q: "Can I use the eCard logo in an article?", a: "No media kit is published. Ask first by writing to contact@ecard.gg." },
       { q: "Who founded eCard?", a: "eCard has not published founder or leadership information." },
       { q: "How many users does eCard have?", a: "No user numbers are published. Please don't estimate them from app-store data either: eCard has no app to install, so such figures would not apply." },
       { q: "Can I try the product for a review?", a: "Yes. Anyone can sign up at ecard.gg, use the Free plan or start the 14-day Professional trial without a card. Use fictional sample cards for screenshots so no real person's details appear in print." },
@@ -277,7 +277,7 @@ export const pages: PageDef[] = [
           "Offers of eCard shares, tokens or 'pre-IPO' stakes.",
           "Guaranteed returns or pressure to invest quickly.",
           "Payment requests to personal accounts or crypto wallets.",
-          "Messages that can't be verified through sales@bizzfly.com.",
+          "Messages that can't be verified through contact@ecard.gg.",
         ],
       },
       {
@@ -292,7 +292,7 @@ export const pages: PageDef[] = [
         heading: "What You Can Assess About eCard As A Business User",
         paragraphs: [
           "If your interest is really about whether eCard is a dependable supplier, investor information isn't the only lens. You can review what the product publishes: its plans and monthly prices, its security controls such as 2FA, AES-256-GCM encryption of API keys and SMTP passwords, and the audit log, and its data controls through the compliance checklist for consent, export and deletion.",
-          "Supplier risk is also something you can manage directly. Keep regular CSV exports of your contacts, so your data isn't tied to any single tool. Use your own SMTP mailbox and your own AI keys, which eCard supports, so key relationships stay in your name. And for larger commitments, put your continuity questions to sales@bizzfly.com and keep the written answers in your supplier file. These steps answer most of the practical questions an investor page would otherwise be read for.",
+          "Supplier risk is also something you can manage directly. Keep regular CSV exports of your contacts, so your data isn't tied to any single tool. Use your own SMTP mailbox and your own AI keys, which eCard supports, so key relationships stay in your name. And for larger commitments, put your continuity questions to contact@ecard.gg and keep the written answers in your supplier file. These steps answer most of the practical questions an investor page would otherwise be read for.",
         ],
       },
     ],
@@ -300,8 +300,8 @@ export const pages: PageDef[] = [
       { q: "Can I invest in eCard?", a: "eCard has not published any investment opportunity." },
       { q: "Who are eCard's investors?", a: "No investors or funding have been published." },
       { q: "Is eCard publicly listed?", a: "eCard has not published any listing or share information." },
-      { q: "Who do I contact with an investment enquiry?", a: "No investor contact is published. The only published contact is sales@bizzfly.com, which is a sales address, so there is no promise of a reply on investment matters." },
-      { q: "Someone offered me eCard shares. What should I do?", a: "Don't pay. eCard has published no investment opportunity. Verify independently through sales@bizzfly.com and, if the offer looks fraudulent, report it to your local financial regulator or police." },
+      { q: "Who do I contact with an investment enquiry?", a: "No investor contact is published. The only published contact is contact@ecard.gg, which is a sales address, so there is no promise of a reply on investment matters." },
+      { q: "Someone offered me eCard shares. What should I do?", a: "Don't pay. eCard has published no investment opportunity. Verify independently through contact@ecard.gg and, if the offer looks fraudulent, report it to your local financial regulator or police." },
     ],
     related: ["investors", "governance", "about", "corporate-sites/media"],
     source: "educational",
@@ -360,7 +360,7 @@ export const pages: PageDef[] = [
         heading: "If Your Procurement Requires ESG Information",
         steps: [
           { title: "List Your Requirements", body: "Which questions or frameworks your organisation uses." },
-          { title: "Send Them To sales@bizzfly.com", body: "Note that eCard publishes no ESG data today." },
+          { title: "Send Them To contact@ecard.gg", body: "Note that eCard publishes no ESG data today." },
           { title: "Record The Reply", body: "Keep written answers in your supplier file." },
         ],
       },
@@ -378,7 +378,7 @@ export const pages: PageDef[] = [
       { q: "Is eCard carbon neutral?", a: "eCard has made no such claim, and has published no emissions figures or offsetting arrangements." },
       { q: "Do digital cards help the environment?", a: "eCard has published no measurement, so it makes no claim." },
       { q: "Does eCard run CSR programmes?", a: "None have been published. The CSR and ESG pages on this site explain the topics in general terms and state the same publication status." },
-      { q: "Can eCard complete our supplier sustainability questionnaire?", a: "Send it to sales@bizzfly.com. eCard has published no ESG data, so expect that some questions may not be answerable, and record whatever written reply you receive." },
+      { q: "Can eCard complete our supplier sustainability questionnaire?", a: "Send it to contact@ecard.gg. eCard has published no ESG data, so expect that some questions may not be answerable, and record whatever written reply you receive." },
     ],
     related: ["sustainability", "esg", "csr", "features/digital-business-card/paper-vs-digital"],
     source: "educational",
