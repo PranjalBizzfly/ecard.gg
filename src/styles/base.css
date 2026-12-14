@@ -116,40 +116,36 @@ html.dark {
     content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; border-radius: 2px;
     background: var(--brand); transform: scaleX(0); transition: transform .25s;
   }
-  .nav-link:hover, .mega-host:hover > .nav-link, .mega-host[data-open] > .nav-link { color: var(--brand); }
+  .nav-link:hover, .mega-host[data-open] > .nav-link { color: var(--brand); }
   .nav-link:hover::after, .nav-link.current::after { transform: scaleX(1); }
   .nav-link.current { color: var(--brand); background: var(--brand-soft); border-radius: 10px; }
   .nav-link svg { width: 11px; height: 11px; transition: transform .25s; }
-  .mega-host:hover > .nav-link svg, .mega-host:focus-within > .nav-link svg, .mega-host[data-open] > .nav-link svg { transform: rotate(180deg); }
+  .mega-host[data-open] > .nav-link svg { transform: rotate(180deg); }
 
   .mega {
     position: absolute; top: calc(100% - 4px); left: 50%; transform: translate(-50%, 8px);
-    width: min(1240px, 100vw - 32px); max-height: calc(100vh - var(--nav-h) - 24px); overflow-y: auto;
+    width: min(920px, 100vw - 32px); max-height: calc(100vh - var(--nav-h) - 24px); overflow-y: auto;
     background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow-lg);
     opacity: 0; visibility: hidden; transition: opacity .25s, transform .25s, visibility .25s; z-index: 120;
   }
-  .mega-host:hover > .mega, .mega-host:focus-within > .mega, .mega-host[data-open] > .mega { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
-  .mega-host[data-closed] > .mega { opacity: 0; visibility: hidden; transform: translate(-50%, 8px); }
-  .mega-cols { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 8px 28px; padding: 26px 28px 18px; }
-  .mg h3 {
-    display: flex; align-items: center; gap: 10px; margin: 0 0 10px; padding-bottom: 12px; border-bottom: 1px solid var(--line);
-    font: 700 .86rem/1.2 var(--font-inter), ui-sans-serif, sans-serif; color: var(--ink);
-  }
-  .mg h3 > span, .mg-ic {
+  .mega-host[data-open] > .mega { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  .mega-head { display: flex; align-items: center; gap: 10px; padding: 16px 20px 0; color: var(--ink); font-size: .86rem; }
+  .mega-head span { min-width: 22px; padding: 2px 7px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-strong); font-size: .72rem; font-weight: 800; text-align: center; }
+  .mega-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 12px 20px 16px; margin: 0; list-style: none; }
+  .mega-cols li { display: flex; }
+  .mega-tile { display: flex; flex: 1; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); font-size: .84rem; font-weight: 600; line-height: 1.35; transition: border-color .2s, background-color .2s; }
+  .mega-tile:hover, .mega-tile:focus-visible { border-color: var(--brand); background: var(--brand-soft); }
+  .mega-arrow { width: 16px; height: 16px; flex: none; color: var(--brand); opacity: 0; transform: translateX(-4px); transition: opacity .2s, transform .2s; }
+  .mega-tile:hover .mega-arrow, .mega-tile:focus-visible .mega-arrow { opacity: 1; transform: none; }
+  .mg-ic {
     width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; flex-shrink: 0;
     background: var(--brand-soft); color: var(--brand);
   }
-  .mg h3 > span svg, .mg-ic svg { width: 16px; height: 16px; }
-  .mg ul { list-style: none; margin: 0; padding: 0; }
-  .mg a { display: block; padding: 7px 0; font-size: .84rem; font-weight: 500; line-height: 1.35; color: var(--ink-soft); transition: color .2s, padding .2s; }
-  .mg a:hover { color: var(--brand); padding-left: 5px; }
-  .mg a.mg-all { color: var(--brand-strong); font-weight: 700; margin-top: 4px; }
+  .mg-ic svg { width: 16px; height: 16px; }
   .mg-desc { display: block; margin-top: 2px; font-size: .76rem; font-weight: 400; color: var(--ink-mute); }
-  .mega-foot {
-    display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 28px; font-size: .85rem;
-    border-top: 1px solid var(--line); background: var(--bg-alt); color: var(--ink-mute); border-radius: 0 0 20px 20px;
-  }
-  .mega-foot a { color: var(--brand-strong); font-weight: 600; display: inline-flex; gap: 4px; align-items: center; }
+  .mega-foot { display: flex; justify-content: center; padding: 12px 20px; border-top: 1px solid var(--line); background: var(--bg-alt); border-radius: 0 0 20px 20px; }
+  .mega-foot a { display: inline-flex; gap: 6px; align-items: center; padding: 9px 20px; border-radius: 999px; border: 1px solid var(--brand); color: var(--brand-strong); font-size: .85rem; font-weight: 700; }
+  .mega-foot a:hover { background: var(--brand-soft); }
 
   .nav-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
   .icon-btn {
@@ -246,22 +242,11 @@ html.dark {
   .srch-foot:hover { background: var(--bg-alt); }
   .srch-count { display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; font-weight: 500; color: var(--ink-mute); }
 
-  /* Floating stack (every page): Offers pill above round ↑ / ↓ buttons. --fab-lift is set by ScrollButtons.tsx. */
+  /* Floating stack (every page): round ↑ / ↓ buttons. --fab-lift is set by ScrollButtons.tsx. */
   .fab-stack { position: fixed; right: clamp(12px, 2.5vw, 32px); bottom: max(clamp(12px, 3vh, 32px), env(safe-area-inset-bottom)); z-index: 60;
     display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none;
     transform: translateY(calc(-1 * var(--fab-lift, 0px))); transition: transform .3s cubic-bezier(.22,1,.36,1); }
   .fab-stack > * { pointer-events: auto; }
-  .fab-offers { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px 0 14px; border-radius: 999px;
-    border: 1px solid color-mix(in srgb, var(--color-brand-600) 60%, transparent); background: var(--color-brand-600); color: #fff;
-    font-size: .9rem; font-weight: 800; letter-spacing: .01em; white-space: nowrap;
-    box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--color-brand-600) 85%, transparent), var(--shadow);
-    transition: transform .2s, box-shadow .2s, filter .2s; animation: m-fade .2s ease; }
-  .fab-offers:hover { transform: translateY(-2px); filter: brightness(1.08);
-    box-shadow: 0 14px 30px -10px color-mix(in srgb, var(--color-brand-600) 90%, transparent), 0 0 0 4px color-mix(in srgb, var(--color-brand-600) 18%, transparent); }
-  .fab-offers svg { width: 18px; height: 18px; flex: none; }
-  /* Over the footer: round icon only, same width as the arrows, so it fits the footer's right gutter. */
-  .fab-stack[data-compact] .fab-offers { width: 44px; padding: 0; justify-content: center; }
-  .fab-stack[data-compact] .fab-offers-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .fab-arrows { display: flex; flex-direction: column; overflow: hidden; border-radius: 999px; border: 1px solid var(--line);
     background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(12px) saturate(140%); -webkit-backdrop-filter: blur(12px) saturate(140%);
     box-shadow: var(--shadow); animation: m-fade .2s ease; }
@@ -270,15 +255,13 @@ html.dark {
   .fab-round + .fab-round { border-top: 1px solid var(--line); }
   .fab-round:hover { color: var(--brand); background: var(--brand-soft); }
   .fab-round svg { width: 20px; height: 20px; }
-  .fab-offers:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
   .fab-round:focus-visible { outline: 2px solid var(--brand); outline-offset: -4px; border-radius: 999px; }
   @media (max-width: 480px) {
     .fab-stack { gap: 8px; }
-    .fab-offers { height: 40px; padding: 0 14px 0 12px; font-size: .85rem; }
-    .fab-round, .fab-stack[data-compact] .fab-offers { width: 40px; height: 40px; }
+    .fab-round { width: 40px; height: 40px; }
     .fab-round svg { width: 18px; height: 18px; }
   }
-  @media (prefers-reduced-motion: reduce) { .fab-stack { transition: none; } .fab-offers:hover { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .fab-stack { transition: none; } }
 
   /* ---------- Explore All Pages directory ---------- */
   .dir-wrap { padding-top: 48px; padding-bottom: 32px; }

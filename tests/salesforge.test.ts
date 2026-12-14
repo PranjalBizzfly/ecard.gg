@@ -31,19 +31,17 @@ function post(handler: ReturnType<typeof makeContactHandler>, body: Record<strin
   return handler(new Request("http://x/api/contact", { method: "POST", body: JSON.stringify(body) }));
 }
 function handlerWith(fetchFn: typeof fetch, env: Record<string, string>, logger: Logger) {
-  const tasks: Promise<unknown>[] = [];
-  const h = makeContactHandler({ ...fast, fetch: fetchFn, env, logger }, (t) => { tasks.push(t()); });
-  return { h, tasks };
+  return { h: makeContactHandler({ ...fast, fetch: fetchFn, env, logger }) };
 }
 
 test("1. every sent form builds the standard body and calls its listener once", async () => {
-  for (const id of Object.keys(SALESFORGE_FORMS)) {
+  // book-demo is posted by /api/demo, covered in features.test.ts.
+  for (const id of Object.keys(SALESFORGE_FORMS).filter((k) => k !== "book-demo")) {
     const { fn, calls } = mockFetch();
     const { logger } = mockLogger();
-    const { h, tasks } = handlerWith(fn, { SALESFORGE_INBOUND_URL: "https://sf.test/hook" }, logger);
+    const { h } = handlerWith(fn, { SALESFORGE_INBOUND_URL: "https://sf.test/hook" }, logger);
     const res = await post(h, { ...VALID, formId: id, unlisted: "x", tracking: { page: { url: "https://s/p", title: "P" }, utm: { source: "google" } } });
     assert.equal(res.status, 200);
-    await Promise.all(tasks);
     assert.equal(calls.length, 1, id);
     const b = calls[0].body;
     assert.equal(b.name, "Asha Rao");
@@ -107,12 +105,11 @@ test("5. an extra named like a lead key is sent as form_<name>", async () => {
   assert.equal(calls[0].body.email, undefined);
 });
 
-test("6. a skipped form (e.g. speak-up) and a form without formId send nothing", async () => {
+test("6. a skipped form (e.g. speak-up) and a form without formId send nothing and are not reported as sent", async () => {
   const { fn, calls } = mockFetch();
-  const { h, tasks } = handlerWith(fn, { SALESFORGE_INBOUND_URL: "https://sf.test" }, mockLogger().logger);
-  assert.equal((await post(h, { ...VALID, formId: "speak-up" })).status, 200);
-  assert.equal((await post(h, { ...VALID })).status, 200);
-  await Promise.all(tasks);
+  const { h } = handlerWith(fn, { SALESFORGE_INBOUND_URL: "https://sf.test" }, mockLogger().logger);
+  assert.equal((await post(h, { ...VALID, formId: "speak-up" })).status, 502);
+  assert.equal((await post(h, { ...VALID })).status, 502);
   assert.equal(calls.length, 0);
 });
 
@@ -156,14 +153,13 @@ test("8. 5xx retries with the same webhook-id; 401 is not retried and is logged 
   assert.equal(logged.body.name, "Asha Rao");
 });
 
-test("9. Salesforge failing does not break the form submit, and the send was attempted", async () => {
+test("9. a failed delivery is reported as a failure after one retry", async () => {
   const { fn, calls } = mockFetch(["throw"]);
-  const { h, tasks } = handlerWith(fn, { SALESFORGE_INBOUND_URL: "https://sf.test" }, mockLogger().logger);
+  const { h } = handlerWith(fn, { SALESFORGE_INBOUND_URL: "https://sf.test" }, mockLogger().logger);
   const res = await post(h, { ...VALID, formId: "contact" });
-  assert.equal(res.status, 200);
-  assert.equal((await res.json()).ok, true);
-  await Promise.all(tasks);
-  assert.equal(calls.length, 4);
+  assert.equal(res.status, 502);
+  assert.equal((await res.json()).ok, false);
+  assert.equal(calls.length, 2);
 });
 
 test("10. phone rules", () => {

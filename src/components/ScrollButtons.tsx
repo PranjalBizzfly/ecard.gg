@@ -1,26 +1,20 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, ChevronUp, Gift } from "lucide-react";
+import { ChevronDown, ChevronUp } from "lucide-react";
 
-/** Where "Offers" goes. There is no /offers or /deals page; the seasonal deal pages are listed together here. */
-const OFFERS_HREF = "/explore-all-pages#deals";
 const GAP = 12;
 
 const behavior = (): ScrollBehavior =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 
 /**
- * Fixed bottom-right stack on every page: "Offers" pill, then ↑ (top) and ↓ (bottom).
- * - Moves up out of the way of any visible fixed bar marked `data-sticky-bottom` that it would overlap.
- * - Once the footer is on screen the pill shrinks to a round icon so the stack fits the
- *   footer's right gutter (globals.css `--fab-gutter`) and never sits over footer links.
+ * Fixed bottom-right stack on every page: ↑ (top) and ↓ (bottom).
+ * Moves up out of the way of any visible fixed bar marked `data-sticky-bottom` that it would overlap.
  */
 export function ScrollButtons() {
   const ref = useRef<HTMLDivElement>(null);
   const [scrollable, setScrollable] = useState(false);
-  const [compact, setCompact] = useState(false);
 
   useEffect(() => {
     let raf = 0;
@@ -31,8 +25,6 @@ export function ScrollButtons() {
       const vh = window.innerHeight;
       setScrollable(document.documentElement.scrollHeight - vh > 400);
 
-      const foot = document.querySelector("footer");
-      setCompact(!!foot && foot.getBoundingClientRect().top < vh);
 
       // Untransformed position: horizontal box is unaffected by the lift; the bottom offset comes from CSS.
       const box = el.getBoundingClientRect();
@@ -65,11 +57,7 @@ export function ScrollButtons() {
   const toBottom = () => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: behavior() });
 
   return (
-    <div ref={ref} className="fab-stack" data-compact={compact || undefined}>
-      <Link href={OFFERS_HREF} className="fab-offers" aria-label="View offers" title="View offers">
-        <Gift aria-hidden />
-        <span className="fab-offers-txt">Offers</span>
-      </Link>
+    <div ref={ref} className="fab-stack">
       {scrollable && (
         <div className="fab-arrows">
           <button type="button" className="fab-round" onClick={toTop} aria-label="Scroll to top" title="Scroll to top">

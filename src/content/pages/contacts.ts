@@ -9,7 +9,7 @@ export const pages: PageDef[] = [
     description: "Planning eCard for a team or organisation? Email contact@ecard.gg with your team size, scan volume and needs, and get the facts on plans first.",
     h1: "Talk To eCard About Rolling Out To Your Team",
     eyebrow: "Sales Enquiries",
-    intro: "Use the form on this page to write to eCard's sales team at contact@ecard.gg. It opens your email app, so the message comes from you. This page helps you prepare a useful enquiry, so the first reply can be specific.",
+    intro: "Use the form on this page to write to eCard's sales team. If it cannot be delivered, you can email contact@ecard.gg. This page helps you prepare a useful enquiry, so the first reply can be specific.",
     variant: "support",
     visual: "none",
     icon: "briefcase",
@@ -74,7 +74,7 @@ export const pages: PageDef[] = [
     faqs: [
       { q: "Is there a sales phone number?", a: "No. eCard has not published one. Use contact@ecard.gg." },
       { q: "Can I get a demo?", a: "eCard has not published a demo booking service. The 14-day Professional trial lets you test it yourself, and you can ask for a conversation by email." },
-      { q: "Is the form anonymous?", a: "No. It opens your email app and sends from your address, which sales needs in order to reply." },
+      { q: "Is the form anonymous?", a: "No. It asks for your name, email and phone number, which sales needs in order to reply." },
       { q: "Do you offer discounts?", a: "No discounts are published. Yearly billing saves about two months, and the Free plan is ₹0." },
     ],
     related: ["contact-sales", "pricing/enterprise", "pricing/compare-plans", "pricing/free-trial", "trust/security"],

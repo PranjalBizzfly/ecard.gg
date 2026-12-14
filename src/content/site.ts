@@ -14,17 +14,16 @@ export const SITE = {
 };
 
 /**
- * Social profiles shown in the footer. eCard has not published official accounts yet,
- * so these point to the platform homepages (as on the reference footer).
- * TODO: replace each href with eCard's real profile URL.
+ * Social profiles shown in the footer. Official eCard profile URLs are not known, so the
+ * icons are not linked. OWNER: put each real profile URL in `href`.
  */
 export const SOCIAL = [
-  { name: "Facebook", href: "https://www.facebook.com/" },
-  { name: "Instagram", href: "https://www.instagram.com/" },
-  { name: "LinkedIn", href: "https://www.linkedin.com/" },
-  { name: "X", href: "https://x.com/" },
-  { name: "YouTube", href: "https://www.youtube.com/" },
-] as const;
+  { name: "Facebook", href: "" },
+  { name: "Instagram", href: "" },
+  { name: "LinkedIn", href: "" },
+  { name: "X", href: "" },
+  { name: "YouTube", href: "" },
+];
 
 /** Footer credit, as on the reference footer. */
 export const CREDIT = { label: "mengo.si", href: "https://mengo.si" };

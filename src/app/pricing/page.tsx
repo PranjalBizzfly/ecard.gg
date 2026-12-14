@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getPage, trail, pathFor, titleFor } from "@/content/registry";
+import { getPage, pagesIn, trail, pathFor, titleFor } from "@/content/registry";
 import { pageMetadata } from "@/lib/seo";
 import { BASE_FEATURES, PLANS } from "@/content/site";
 import { PricingTable } from "@/components/interactive/PricingTable";
 import { Breadcrumbs, CtaBand, FaqList } from "@/components/blocks";
+import { OffersButton } from "@/components/offers/OffersButton";
+import { SeasonalDeals } from "@/components/offers/SeasonalDeals";
 import { JsonLd } from "@/components/JsonLd";
 import { Check, Minus } from "lucide-react";
 
@@ -12,6 +14,12 @@ export function generateMetadata() {
   const p = getPage("pricing");
   return p ? pageMetadata(p) : {};
 }
+
+const FAIR = [
+  ["Based On Your Primary Country", "Pricing follows where your business is registered and primarily operates."],
+  ["Linked To GDP Per Capita", "Each country sits in a pricing tier using World Bank GDP per capita."],
+  ["Verified Before It Applies", "Once approved, the country rate is applied to your subscription at checkout."],
+];
 
 const ROWS: [string, (id: string) => string | boolean][] = [
   ["Users", (id) => PLANS.find((p) => p.id === id)!.users],
@@ -43,6 +51,7 @@ export default function PricingPage() {
         </div>
       </header>
       <div className="ip container-x ip-body">
+        <div className="mb-6 flex justify-center"><OffersButton /></div>
         <PricingTable />
 
         <section className="ip-sec mt-16" aria-labelledby="compare-h">
@@ -63,18 +72,21 @@ export default function PricingPage() {
           <p className="mt-4 text-sm text-ink-500">Plan details verified from ecard.gg/pricing. See <Link href="/pricing/billing-and-payments" className="font-bold text-brand-600 hover:underline">Billing & Payments</Link> and the <Link href="/pricing/14-day-free-trial" className="font-bold text-brand-600 hover:underline">14-Day Free Trial</Link>.</p>
         </section>
 
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {PLANS.map((p) => <li key={p.id}><Link href={pathFor(`pricing/${p.id}`)} className="ip-card flex h-full flex-col"><span className="ip-kicker">Plan</span><span className="mt-2 text-lg font-extrabold text-ink-950">{titleFor(`pricing/${p.id}`)}</span><span className="mt-3 text-sm font-bold text-brand-600">Full Details →</span></Link></li>)}
-        </ul>
+        <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <span className="font-bold text-ink-950">Plan details:</span>
+          {PLANS.map((p) => <Link key={p.id} href={pathFor(`pricing/${p.id}`)} className="font-bold text-brand-600 hover:underline">{titleFor(`pricing/${p.id}`)}</Link>)}
+        </p>
 
-        <Link href={pathFor("pricing/fair-price-guarantee")} className="ip-card mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <span className="min-w-0">
-            <span className="ip-kicker">Pricing Policy</span>
-            <span className="mt-2 block text-lg font-extrabold text-ink-950">Fair Price Guarantee</span>
-            <span className="mt-1 block text-sm leading-relaxed text-ink-700">How country-based pricing works, eligibility rules and the tier for every country.</span>
-          </span>
-          <span className="shrink-0 text-sm font-bold text-brand-600">Find Your Country →</span>
-        </Link>
+        <section className="ip-sec mt-16" aria-labelledby="fair-h">
+          <h2 id="fair-h" className="ip-h2">Fair Pricing</h2>
+          <p className="mt-3 max-w-2xl text-ink-700">eCard&apos;s Fair Price Guarantee adjusts paid plan pricing by country, using GDP per capita. A country rate applies only after your business details are verified.</p>
+          <ul className="my-6 grid gap-4 md:grid-cols-3">
+            {FAIR.map(([t, b]) => <li key={t} className="ip-card"><h3 className="font-extrabold text-ink-950">{t}</h3><p className="mt-2 text-sm leading-relaxed text-ink-700">{b}</p></li>)}
+          </ul>
+          <Link href={pathFor("pricing/fair-price-guarantee")} className="btn-ghost">Find Your Country</Link>
+        </section>
+
+        <SeasonalDeals pages={pagesIn("deals").map((d) => ({ href: `/${d.slug}`, title: d.title, blurb: d.h1 }))} />
 
         {page.faqs && <div className="mt-12"><FaqList id="faqs" faqs={page.faqs} heading="Pricing questions" /></div>}
       </div>

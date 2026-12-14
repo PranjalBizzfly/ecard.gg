@@ -9,6 +9,10 @@ import { SITE } from "@/content/site";
 import { themeInitScript } from "@/lib/theme";
 import { ScrollButtons } from "@/components/ScrollButtons";
 import { AmaWidget } from "@/components/ama/AmaWidget";
+import { AwardsButton } from "@/components/AwardsButton";
+import { DemoPopup } from "@/components/demo/DemoPopup";
+import { OffersWidget } from "@/components/offers/OffersWidget";
+import { pathFor } from "@/content/registry";
 import { SalesforgeTracking } from "@/components/SalesforgeTracking";
 import { ALL_PAGES } from "@/content/registry";
 import { CATEGORIES, MASTER_DASHBOARD } from "@/content/site";
@@ -17,6 +21,7 @@ import type { SearchEntry } from "@/components/SearchPalette";
 /** Compact index of every page for the header search (title, href, section). */
 const SEARCH_INDEX: SearchEntry[] = ALL_PAGES.map((p) => ({ t: p.title, h: p.slug ? `/${p.slug}` : "/", c: CATEGORIES[p.category].label }));
 import "./globals.css";
+import "@/styles/features.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
@@ -72,6 +77,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <TypingHeadings />
         <ScrollButtons />
         <AmaWidget />
+        <AwardsButton href={pathFor("about/awards")} />
+        <OffersWidget />
+        <DemoPopup />
         <Motion />
         <SalesforgeTracking />
       </body>

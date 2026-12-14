@@ -12,18 +12,13 @@ import { isPlaceholder, useSiteContent, useSitePages, useSocials, type MdLink } 
  */
 const pick = (md: string | undefined, builtIn: string) => (md && !isPlaceholder(md) ? md : builtIn);
 
-export function FootAbout({ text }: { text: string }) {
-  const c = useSiteContent();
-  return <p className="foot-about">{pick(c.brand?.description, text)}</p>;
-}
-
 export function FootSocials({ items }: { items: { name: string; href: string }[] }) {
   const merged = useSocials(items.map((s) => ({ network: s.name.toLowerCase(), label: s.name, url: s.href })));
   return (
     <ul className="foot-social" aria-label="Follow eCard">
       {merged.map((s) => {
         const icon = s.icon ? <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={s.icon} /></svg> : <SocialIcon name={s.label} />;
-        return <li key={s.network}>{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`eCard on ${s.label}`}>{icon}</a> : <span aria-label={s.label}>{icon}</span>}</li>;
+        return <li key={s.network} data-net={s.network}>{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`eCard on ${s.label}`}>{icon}</a> : <span role="img" aria-label={`${s.label} (profile not published yet)`}>{icon}</span>}</li>;
       })}
     </ul>
   );

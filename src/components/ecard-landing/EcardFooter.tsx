@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import type { MouseEvent } from "react";
 import { SITE } from "@/content/site";
@@ -47,17 +46,11 @@ const toSection = (e: MouseEvent<HTMLAnchorElement>, hash: string) => {
 
 export function EcardFooter({ links }: { links: FooterLinks }) {
   return (
-    <footer className="l7f" aria-labelledby="l7f-title">
+    <footer className="l7f" aria-label="eCard page links">
       <div className="l7f-glow" aria-hidden="true" />
       <div className="lpx-container l7f-in">
         <div className="l7f-top">
           <div className="l7f-brand">
-            <a href="#top" className="l7f-logo" onClick={(e) => toSection(e, "#top")} aria-label="eCard, back to top">
-              <Image src="/brand/ecard-icon.svg" alt="" width={42} height={42} />
-              <span>eCard</span>
-            </a>
-            <p id="l7f-title" className="l7f-tagline">AI visiting-card CRM.</p>
-            <p className="l7f-desc">{SITE.tagline}</p>
             <div className="l7f-actions">
               <a className="l7-btn l7-btn-primary" href={SITE.signUp}>Start Free</a>
               <a className="l7-btn l7-btn-ghost" href={SITE.signIn}>Sign In</a>

@@ -33,6 +33,7 @@ export const SALESFORGE_FORMS: Record<string, SalesforgeForm> = {
   contact: { name: "Contact", fields: CONTACT_FIELDS, extras: ["company"] },
   "contact-sales": { name: "Contact sales", fields: CONTACT_FIELDS, extras: ["company"], product: { fixed: "Enterprise" } },
   "sales-enquiry": { name: "Sales enquiry", fields: CONTACT_FIELDS, extras: ["company"] },
+  "book-demo": { name: "Book a demo", fields: CONTACT_FIELDS, extras: ["company", "business_slot", "business_timezone", "visitor_slot", "visitor_timezone"] },
   "deal-enquiry": { name: "Deal enquiry", fields: CONTACT_FIELDS, extras: ["company"] },
 };
 

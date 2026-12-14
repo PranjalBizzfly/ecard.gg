@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { ArrowRight, Award, CheckCircle2, ScanLine, ShieldCheck, LifeBuoy, IndianRupee, MessageSquare, Smartphone } from "lucide-react";
-import { Logo } from "./Logo";
 import { CREDIT, SITE, SOCIAL } from "@/content/site";
 import { PAYMENT_MARKS } from "./FooterIcons";
 import { FooterColumns } from "./FooterColumns";
-import { FootAbout, FootCopyright, FootEmail, FootGroups, FootLegal, FootPoints, FootSocials } from "./md/FooterSite";
+import { FootCopyright, FootEmail, FootGroups, FootLegal, FootPoints, FootSocials } from "./md/FooterSite";
 import { PLAN } from "@/content/plan";
 import { pathFor, resolveItem } from "@/content/registry";
 import type { CategoryKey } from "@/content/types";
@@ -103,8 +102,6 @@ const TOTAL = Object.values(PLAN).reduce((n, l) => n + l.length, 0);
 export function Footer() {
   const brandTop = (
     <>
-          <Logo invert />
-          <FootAbout text={SITE.tagline} />
           <Link href={pathFor("about/awards")} className="fx-recog">
             <span className="fx-recog-ico" aria-hidden><Award size={20} strokeWidth={2.2} /></span>
             <span className="fx-recog-txt"><small>Recognition</small><b>View Our Recognition</b></span>
@@ -117,8 +114,8 @@ export function Footer() {
                 <Link href={f.href} className="fcard">
                   <span className="fi"><f.icon aria-hidden /></span>
                   <span className="min-w-0 flex-1">
-                    <b className="block text-[.88rem] font-semibold leading-snug text-white">{f.label}</b>
-                    <small className="block text-[.76rem] leading-snug text-[#9ba3b4]">{f.body}</small>
+                    <b className="block text-[.88rem] font-semibold leading-snug text-[var(--ft-strong)]">{f.label}</b>
+                    <small className="block text-[.76rem] leading-snug text-[var(--ft-mute)]">{f.body}</small>
                   </span>
                   <span className="ftag">{f.tag}</span>
                 </Link>
@@ -138,6 +135,7 @@ export function Footer() {
       <h2>Why eCard</h2>
       <FootPoints points={WHY} icon={<CheckCircle2 aria-hidden />} />
       <Link href="/contact-sales" className="foot-pill2">Talk To Sales <ArrowRight className="size-4" aria-hidden /></Link>
+      <Link href="/book-a-demo" className="foot-pill">Book A Demo</Link>
       <a href={SITE.signIn} className="foot-pill"><span className="foot-dot" aria-hidden />Sign In</a>
     </div>
   );

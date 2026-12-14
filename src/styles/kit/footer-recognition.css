@@ -1,5 +1,5 @@
 /* Footer recognition badge (single addition to the site footer; links to the Awards & Recognition page).
-   The site footer is dark in both themes, so the badge keeps its dark-glass look in light and dark mode. */
+   The badge carries its own dark background, so it reads the same on the light and the dark footer. */
 .fx-recog {
   --gold-1: #f8dc9a; --gold-2: #e0b35a; --gold-3: #a87a2a;
   position: relative; isolation: isolate; overflow: hidden;

@@ -7,6 +7,7 @@ import { Breadcrumbs, CtaBand, FaqList, RelatedPages } from "./blocks";
 import { SectionBlock, sectionId } from "./Sections";
 import { HeroMock, isPhoneMock, mockKindOf } from "./HeroMock";
 import { JsonLd } from "./JsonLd";
+import { DEMO } from "@/content/demo";
 import { getExtra, isFormExtra } from "./extras";
 import { toTitleCase } from "@/lib/text";
 import { MdLegal } from "./md/MdLegal";
@@ -35,6 +36,9 @@ function readMinutes(page: PageDef) {
 }
 
 function HeroButtons({ page, isDeal }: { page: PageDef; isDeal: boolean }) {
+  if (page.id === "contact") {
+    return <div className="ip-actions"><Link href={DEMO.path} className="btn-primary">Book A Demo <ArrowRight className="size-4" aria-hidden /></Link><a href="#form" className="btn-ghost">Send A Message</a></div>;
+  }
   if (isDeal) {
     return <div className="ip-actions"><a href="#form" className="btn-primary">Ask About This Offer <ArrowRight className="size-4" aria-hidden /></a></div>;
   }
