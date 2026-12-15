@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { CalendarCheck, ChevronLeft, ChevronRight } from "lucide-react";
 import { DEMO } from "@/content/demo";
 import { DEFAULT_COUNTRY, countryByIso } from "@/content/countries";
 import { SITE } from "@/content/site";
@@ -34,7 +34,6 @@ function Form() {
   const [server, setServer] = useState<DemoErrors>({});
   const [status, setStatus] = useState<Status>({ state: "idle" });
   const [month, setMonth] = useState(range.min.slice(0, 7));
-  const [mine, setMine] = useState(true);
 
   // Offsets and abbreviations follow the selected date, so daylight saving is right for that day.
   const onDate = useMemo(() => zonedToUtc(v.date || range.min, "12:00", DEMO.timeZone), [v.date, range.min]);
@@ -42,6 +41,13 @@ function Form() {
   const zone = zoneOption(v.timeZone, onDate);
   const myAbbr = zone.abbr || zone.offset;
   const bizAbbr = DEMO.zoneAbbr;
+  // A visitor whose clock matches the business zone needs no second time or toggle.
+  const sameTime = formatIn(onDate, v.timeZone, true) === formatIn(onDate, DEMO.timeZone, true);
+  const dayLabel = (d: string) => new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`));
+  const periods = [
+    { label: "Morning", slots: DEMO.slots.filter((t) => t < "12:00") },
+    { label: "Afternoon", slots: DEMO.slots.filter((t) => t >= "12:00") },
+  ].filter((p) => p.slots.length);
 
   const set = (f: DemoField, value: string) => { setV((s) => ({ ...s, [f]: value })); setServer((s) => ({ ...s, [f]: undefined })); };
   const blur = (f: DemoField) => () => setTouched((t) => ({ ...t, [f]: true }));
@@ -103,22 +109,22 @@ function Form() {
   return (
     <form noValidate onSubmit={submit} className="demo">
       <fieldset className="demo-col">
-        <legend>Your Details</legend>
+        <legend><span className="demo-step" aria-hidden>1</span>Your Details</legend>
         <div>
           <label className="ip-label" htmlFor={id("name")}>Name<Req /></label>
-          <input id={id("name")} required autoComplete="name" maxLength={70} className="ip-control" value={v.name} onChange={(e) => set("name", e.target.value)} onBlur={blur("name")} {...aria("name")} />
+          <input id={id("name")} required autoComplete="name" maxLength={70} placeholder="Your full name" className="ip-control" value={v.name} onChange={(e) => set("name", e.target.value.replace(/\p{Nd}/gu, ""))} onBlur={blur("name")} {...aria("name")} />
           {msg("name")}
         </div>
         <div>
           <label className="ip-label" htmlFor={id("email")}>Work email<Req /></label>
-          <input id={id("email")} required type="email" autoComplete="email" className="ip-control" value={v.email} onChange={(e) => set("email", e.target.value)} onBlur={blur("email")} {...aria("email")} />
+          <input id={id("email")} required type="email" autoComplete="email" placeholder="Your work email address" className="ip-control" value={v.email} onChange={(e) => set("email", e.target.value)} onBlur={blur("email")} {...aria("email")} />
           {msg("email")}
         </div>
         <div>
           <label className="ip-label" htmlFor={id("phone")}>Phone<Req /></label>
           <div className="cc-row">
             <CountrySelect id={id("country")} value={v.country} onChange={(iso) => set("country", iso)} />
-            <input id={id("phone")} required type="tel" inputMode="numeric" autoComplete="tel-national" className="ip-control min-w-0 flex-1" maxLength={c?.max ?? 15}
+            <input id={id("phone")} required type="tel" inputMode="numeric" autoComplete="tel-national" placeholder="Phone number" className="ip-control min-w-0 flex-1" maxLength={c?.max ?? 15}
               value={v.phone} onChange={(e) => set("phone", e.target.value.replace(/\D/g, ""))} onBlur={blur("phone")} {...aria("phone")} />
           </div>
           {msg("phone")}
@@ -130,22 +136,18 @@ function Form() {
         </div>
         <div>
           <label className="ip-label" htmlFor={id("notes")}>Notes <span className="text-ink-500">(optional)</span></label>
-          <textarea id={id("notes")} rows={3} className="ip-control" value={v.notes} onChange={(e) => set("notes", e.target.value)} onBlur={blur("notes")} {...aria("notes")} />
+          <textarea id={id("notes")} rows={3} placeholder="What would you like to see?" className="ip-control" value={v.notes} onChange={(e) => set("notes", e.target.value)} onBlur={blur("notes")} {...aria("notes")} />
           {msg("notes")}
         </div>
       </fieldset>
 
       <fieldset className="demo-col">
-        <legend>Appointment</legend>
-        <p className="demo-help">Pick in your own time or in {DEMO.zoneName} time; we show the matching {bizAbbr} time as you choose.</p>
+        <legend><span className="demo-step" aria-hidden>2</span>Appointment</legend>
+        <p className="demo-help">{sameTime ? `Times are ${DEMO.zoneName} time (${bizAbbr}).` : `Each slot shows your time (${myAbbr}) and ${DEMO.zoneName} time (${bizAbbr}).`}</p>
         <div>
           <span className="ip-label">Country / Time Zone</span>
           <TimeZonePicker id={id("timeZone")} zones={zones} value={zone} onChange={(z) => set("timeZone", z)} />
           {msg("timeZone")}
-        </div>
-        <div className="demo-toggle" role="group" aria-label="Show times in">
-          <button type="button" aria-pressed={mine} onClick={() => setMine(true)}>My time ({myAbbr})</button>
-          <button type="button" aria-pressed={!mine} onClick={() => setMine(false)}>{DEMO.zoneName} time ({bizAbbr})</button>
         </div>
         <div className="demo-pick">
           <div className="cal" id={id("date")} tabIndex={-1} role="group" aria-label="Date">
@@ -157,25 +159,43 @@ function Form() {
             <div className="cal-grid">
               {WEEK.map((d) => <span key={d} aria-hidden>{d}</span>)}
               {days.map((d) => d.startsWith(month)
-                ? <button key={d} type="button" disabled={!isBookable(d, now)} aria-pressed={v.date === d} aria-label={d} onClick={() => set("date", d)}>{Number(d.slice(8))}</button>
+                ? <button key={d} type="button" disabled={!isBookable(d, now)} aria-pressed={v.date === d} aria-label={d} data-today={d === range.min ? "" : undefined} onClick={() => set("date", d)}>{Number(d.slice(8))}</button>
                 : <span key={d} />)}
             </div>
           </div>
           <div className="slots" id={id("time")} tabIndex={-1} role="group" aria-label="Time">
-            {DEMO.slots.map((t) => {
-              const at = slotAt(t);
-              const biz = `${formatIn(at, DEMO.timeZone)} ${bizAbbr}`;
-              const [big, small] = mine ? [myTime(at), biz] : [biz, `${myTime(at)} ${myAbbr}`];
-              return <button key={t} type="button" aria-pressed={v.time === t} onClick={() => set("time", t)}><b>{big}</b><small>{small}</small></button>;
-            })}
+            <p className="slots-day">{v.date ? dayLabel(v.date) : "Available times"}</p>
+            {periods.map((p) => (
+              <div key={p.label} className="slots-set">
+                <p>{p.label}</p>
+                {p.slots.map((t) => {
+                  const at = slotAt(t);
+                  const biz = `${formatIn(at, DEMO.timeZone)} ${bizAbbr}`;
+                  return (
+                    <button key={t} type="button" aria-pressed={v.time === t} onClick={() => set("time", t)}>
+                      <b>{sameTime ? formatIn(at, DEMO.timeZone) : myTime(at)}</b>
+                      {!sameTime && <small>{biz}</small>}
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
           </div>
         </div>
         {msg("date")}
         {msg("time")}
-        <div className="demo-sum" aria-live="polite">
-          {chosen
-            ? <><span><b>{DEMO.zoneName}:</b> {formatIn(chosen, DEMO.timeZone, true)} {bizAbbr}</span><span><b>Your time:</b> {formatIn(chosen, v.timeZone, true)} {myAbbr}</span></>
-            : <span>Choose a date and a time.</span>}
+        <div className="demo-sum" aria-live="polite" data-ready={chosen ? "" : undefined}>
+          <CalendarCheck aria-hidden />
+          <div>
+            {v.time
+              ? <>
+                  {/* Both zones as soon as a time is picked; the day is added once a date is chosen. */}
+                  {!sameTime && <span><b>Your time:</b> {chosen ? formatIn(chosen, v.timeZone, true) : myTime(slotAt(v.time))} {myAbbr}</span>}
+                  <span><b>{DEMO.zoneName} time:</b> {formatIn(chosen ?? slotAt(v.time), DEMO.timeZone, !!chosen)} {bizAbbr}</span>
+                  {!v.date && <span>Now choose a date.</span>}
+                </>
+              : <span>{v.date ? "Now choose a time." : "Choose a date and a time."}</span>}
+          </div>
         </div>
         <button type="submit" className="btn-primary w-full" disabled={status.state === "sending"}>{status.state === "sending" ? "Sending…" : "Book A Demo"}</button>
         {status.state === "failed" && (

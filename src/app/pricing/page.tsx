@@ -9,6 +9,9 @@ import { OffersButton } from "@/components/offers/OffersButton";
 import { SeasonalDeals } from "@/components/offers/SeasonalDeals";
 import { JsonLd } from "@/components/JsonLd";
 import { Check, Minus } from "lucide-react";
+import { DiscountTable } from "@/components/fair-price/FairPrice";
+import "@/styles/kit/tokens.css";
+import "@/styles/kit/fair-price.css";
 
 export function generateMetadata() {
   const p = getPage("pricing");
@@ -83,7 +86,8 @@ export default function PricingPage() {
           <ul className="my-6 grid gap-4 md:grid-cols-3">
             {FAIR.map(([t, b]) => <li key={t} className="ip-card"><h3 className="font-extrabold text-ink-950">{t}</h3><p className="mt-2 text-sm leading-relaxed text-ink-700">{b}</p></li>)}
           </ul>
-          <Link href={pathFor("pricing/fair-price-guarantee")} className="btn-ghost">Find Your Country</Link>
+          <div className="ek mb-6"><DiscountTable /></div>
+          <Link href={pathFor("pricing/fair-price-guarantee")} className="btn-ghost">Read The Fair Price Guarantee</Link>
         </section>
 
         <SeasonalDeals pages={pagesIn("deals").map((d) => ({ href: `/${d.slug}`, title: d.title, blurb: d.h1 }))} />

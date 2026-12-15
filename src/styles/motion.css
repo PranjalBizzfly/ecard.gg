@@ -17,9 +17,6 @@
   /* Steps: slide in from alternating sides. */
   .mo-on [data-mo="slide"][data-side="l"]:not(.mo-in) { translate: -48px 0; }
   .mo-on [data-mo="slide"][data-side="r"]:not(.mo-in) { translate: 48px 0; }
-  /* Tables: unfold top to bottom. */
-  .mo-on [data-mo="unfold"]:not(.mo-in) { clip-path: inset(0 0 100% 0); }
-  .mo-on [data-mo="unfold"].mo-in { clip-path: inset(0 0 0 0); }
   /* Callouts: springy pop. */
   .mo-on [data-mo="pop"]:not(.mo-in) { scale: .85; }
   /* Split columns: drift up with blur. */

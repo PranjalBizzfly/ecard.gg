@@ -11,7 +11,7 @@ export function SocialIcon({ name }: { name: string }) {
     case "X":
       return <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3.5h3l-6.6 7.5 7.8 9.5h-6.1l-4.8-5.9-5.5 5.9H2.6l7.1-8L2.2 3.5h6.2l4.3 5.4zm-1 15.2h1.7L7.4 5.2H5.6z" /></svg>;
     case "YouTube":
-      return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="currentColor" /><path fill="#fff" d="M10 9.2v5.6l4.9-2.8z" /></svg>;
+      return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="currentColor" /><path fill="#f00" d="M10 9.2v5.6l4.9-2.8z" /></svg>;
     default:
       return null;
   }

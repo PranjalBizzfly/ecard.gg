@@ -1,0 +1,82 @@
+/* Shared header and footer layout standard (v1.0.9): positions, order and sizes only.
+   Unlayered, so these sit over the base header and footer rules. */
+
+/* ---------- header ---------- */
+.site-header .nav { gap: 0; }
+.site-header .nav-link { padding-inline: 12px; }
+.site-header .nav-link::after { left: 12px; right: 12px; }
+.site-header .nav-actions { gap: 12px; }
+.site-header .hdr-contact-item { display: none; }
+.hdr-search { height: 42px; }
+@media (min-width: 1280px) {
+  .site-header .hdr-contact-item { display: flex; }
+  .site-header .hdr-search { width: 200px; }
+  .hdr-search kbd { margin-left: auto; }
+  /* Sign In reads like a tab; Get Started is the filled pill, same height as the rest. */
+  .site-header .hdr-login { padding: 0 4px; border: 0; background: none; font-weight: 500; }
+}
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .site-header .nav-link { padding-inline: 10px; }
+  .site-header .hdr-search { width: 180px; }
+  .site-header .nav-wrap { gap: 12px; }
+}
+.site-header .hdr-cta { min-height: 42px; padding-block: 4px; }
+
+/* ---------- footer section 1: same sizes as section 2 ---------- */
+.site-footer .foot-col h2 { font-size: 11px; letter-spacing: .08em; margin: 0 0 8px; padding-bottom: 8px; }
+.site-footer .foot-col h2::after { width: 24px; }
+.site-footer .foot-col ul a { padding: 0; font-size: 13px; font-weight: 400; line-height: 21px; }
+.site-footer .foot-col ul a:hover { padding-left: 4px; color: var(--foot-accent); }
+.site-footer .foot-col a.foot-more { max-width: 200px; height: 28px; margin-top: 12px; padding: 0 12px; line-height: 26px; font-size: 11px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; vertical-align: top; }
+.site-footer .foot-feats { grid-auto-rows: 1fr; }
+.site-footer .foot-label:not(.fb-cards *) { font-size: 11px; letter-spacing: .08em; margin-bottom: 14px; }
+.site-footer .foot-main { padding-bottom: 40px; }
+
+/* One 36px gap between groups, in every column. */
+.site-footer .foot-main .foot-col { margin: 0; }
+.site-footer .foot-main :is(.foot-brand, .foot-cta, .foot-flow-col) > * + nav:not(.foot-cont),
+.site-footer .foot-main :is(.foot-brand, .foot-cta) > * + .foot-col { margin-top: 36px; }
+.site-footer .foot-main .foot-flow:not(.balanced) > .foot-col { margin-bottom: 36px; }
+.site-footer .foot-main .foot-flow-col > nav:first-child { margin-top: 0; }
+.site-footer .foot-flow.balanced { align-items: start; }
+
+/* 640–1279px: fixed items first, then two balanced columns. */
+.site-footer .foot-main.is-mid .foot-flow { columns: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; align-items: start; grid-column: 1 / -1; }
+.site-footer .foot-main.is-mid .foot-brand { grid-column: 1; }
+.site-footer .foot-main.is-mid .foot-cta { grid-column: 1; }
+
+/* ---------- footer section 2: five fixed columns ---------- */
+.site-footer .foot-lower { columns: 1; column-gap: 28px; padding: 40px 0 8px; }
+.site-footer .foot-lower-col { display: contents; }
+.site-footer .foot-lower .foot-col { break-inside: avoid; margin: 0 0 32px; }
+@media (min-width: 640px) { .site-footer .foot-lower { columns: 3; } }
+@media (min-width: 1280px) {
+  .site-footer .foot-lower:not(.is-flow) { columns: auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 40px; align-items: start; }
+  .site-footer .foot-lower:not(.is-flow) > .foot-lower-col { display: block; }
+  .site-footer .foot-lower:not(.is-flow) .foot-col:last-child { margin-bottom: 0; }
+  .site-footer .foot-lower.is-flow { columns: 5; }
+}
+
+/* ---------- bottom bar ---------- */
+.site-footer .foot-bottom { border-top: 0; }
+.site-footer .foot-bottom .inner { padding: 14px max(3.5vw, var(--fab-gutter)); }
+.site-footer .fb-cards { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px; }
+.site-footer .fb-cards .foot-label { margin: 0; font-size: 11px; letter-spacing: .08em; }
+.site-footer .foot-bottom .fb-legal { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px 28px; border-top: 1px solid var(--ft-line); font-size: 13px; text-align: left; }
+.site-footer .fb-legal .fb-links { justify-content: flex-end; gap: 0; }
+.site-footer .fb-legal .fb-links > * + *::before { content: "·"; display: inline-block; padding-inline: 8px; color: var(--ft-mute); }
+@media (max-width: 1100px) {
+  .site-footer .foot-bottom .fb-legal { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .site-footer .fb-legal .fb-links { order: -1; justify-content: center; }
+}
+@media (max-width: 480px) { .site-footer .foot-bottom .inner { padding-inline: 16px; } .site-footer .foot-bottom { padding-bottom: 64px; } }
+
+/* About, Contact Us and Book A Demo appear only where the row has room for them. */
+.site-header .hdr-about-item, .site-header .hdr-demo { display: none; }
+@media (min-width: 1280px) and (max-width: 1439px) { .site-header .hdr-contact-item { display: none; } }
+@media (min-width: 1280px) { .site-header .nav-wrap { max-width: max(var(--maxw), 1720px); } }
+@media (min-width: 1440px) { .site-header .hdr-about-item { display: flex; } }
+@media (min-width: 1680px) {
+  .site-header .hdr-demo { display: inline-flex; align-items: center; min-height: 42px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--brand); color: var(--brand); font-size: .9rem; font-weight: 700; white-space: nowrap; }
+  .site-header .hdr-demo:hover { background: var(--brand-soft); }
+}

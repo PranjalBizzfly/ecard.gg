@@ -40,35 +40,37 @@ const FootLink = ({ l }: { l: MdLink }) =>
   l.url ? (l.url.startsWith("/") ? <Link href={l.url}>{l.label}</Link> : <a href={l.url} {...(l.new_tab && { target: "_blank", rel: "noopener noreferrer" })}>{l.label}</a>)
     : <span className="opacity-70">{l.label}</span>;
 
-/** Link columns: Master Dashboard's list when it has one, else the built-in columns. */
-export function FootGroups({ groups, drawnAbove = [] }: { groups: { title: string; links: MdLink[] }[]; drawnAbove?: string[] }) {
+type Group = { title: string; links: MdLink[] };
+
+const LinkGroup = ({ g }: { g: Group }) => (
+  <nav className="foot-col" aria-label={g.title}>
+    <h2>{g.title}</h2>
+    <ul>{g.links.map((l) => <li key={l.label}><FootLink l={l} /></li>)}</ul>
+  </nav>
+);
+
+/** Section 2: fixed columns of groups. Master Dashboard's list replaces them when it has one. */
+export function FootGroups({ columns, drawnAbove = [] }: { columns: Group[][]; drawnAbove?: string[] }) {
   const c = useSiteContent();
   // Groups the product section above already draws are not repeated here.
   const fromMd = c.groups?.filter((g) => !drawnAbove.includes(g.title));
-  const list = fromMd?.length ? fromMd : groups;
+  const list = fromMd?.length ? fromMd.map((g) => [g]) : columns;
   return (
-    <div className="foot-lower">
-      {list.map((g) => (
-        <nav key={g.title} className="foot-col" aria-label={g.title}>
-          <h2>{g.title}</h2>
-          <ul>{g.links.map((l) => <li key={l.label}><FootLink l={l} /></li>)}</ul>
-        </nav>
-      ))}
+    <div className={fromMd?.length ? "foot-lower is-flow" : "foot-lower"}>
+      {list.map((col, i) => <div key={i} className="foot-lower-col">{col.map((g) => <LinkGroup key={g.title} g={g} />)}</div>)}
     </div>
   );
 }
 
-/** Our legal links, each updated by the Master Dashboard page with the same slug, then any extra pages. */
+/** The four bottom-bar links, each updated by the Master Dashboard page with the same slug. */
 export function FootLegal({ links }: { links: { slug: string; label: string; url: string }[] }) {
   const pages = useSitePages();
   const bySlug = new Map(pages.map((p) => [p.slug, p]));
   const ours = links.map((l) => {
     const p = bySlug.get(l.slug);
-    return { label: p?.title || l.label, url: p?.mode === "link" && p.url ? p.url : l.url, slug: l.slug };
+    return { label: l.label, url: p?.mode === "link" && p.url ? p.url : l.url, slug: l.slug };
   });
-  const extra = pages.filter((p) => !links.some((l) => l.slug === p.slug) && p.mode !== "action")
-    .map((p) => ({ label: p.title || p.slug, url: p.mode === "link" && p.url ? p.url : `/legal-centre/${p.slug}`, slug: p.slug }));
-  return <>{[...ours, ...extra].map((l) => <FootLink key={l.slug} l={l} />)}</>;
+  return <>{ours.map((l) => <FootLink key={l.slug} l={l} />)}</>;
 }
 
 const noop = () => () => {};

@@ -79,9 +79,6 @@ export function PricingTable() {
           </li>
         ))}
       </ul>
-      <ul className="mt-8 space-y-1 text-center text-sm text-ink-500">
-        <li>{PRICING_NOTES.trial}</li><li>{PRICING_NOTES.payment}</li><li>{PRICING_NOTES.currency}</li>
-      </ul>
     </div>
   );
 }

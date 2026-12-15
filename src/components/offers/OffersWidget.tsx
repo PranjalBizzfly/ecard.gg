@@ -3,15 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Gift, Snowflake, Sparkles, Tag, X } from "lucide-react";
+import { ArrowRight, CalendarDays, Gift, Snowflake, Sparkles, Tag, X } from "lucide-react";
 import { DEMO } from "@/content/demo";
 import { OPEN_OFFERS, activeCampaigns, validity } from "@/lib/offers";
 import { useIsClient } from "@/lib/use-client";
 
-const SEEN = "ecard-offers-seen";
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Bottom-left Offers button and its popup (auto-opens once per session when a live campaign asks for it). */
+/** Bottom-left Offers button and its popup (auto-opens on every visit to the site when a live campaign asks for it). */
 export function OffersWidget() {
   const client = useIsClient();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -26,7 +25,6 @@ export function OffersWidget() {
     if (!d || d.open) return;
     d.showModal();
     setOpen(true);
-    try { sessionStorage.setItem(SEEN, "1"); } catch {}
   }, []);
   const finish = useCallback(() => {
     closing.current = false;
@@ -63,13 +61,16 @@ export function OffersWidget() {
   useEffect(() => {
     const toggle = () => (dialog.current?.open ? dismiss() : show());
     window.addEventListener(OPEN_OFFERS, toggle);
+    // Opens on each page load (not on in-site navigation, this widget stays mounted).
     let timer: ReturnType<typeof setTimeout> | undefined;
-    let seen = true;
-    try { seen = sessionStorage.getItem(SEEN) === "1"; } catch {}
-    // Never stacks on another popup (e.g. the /ecard intro).
-    if (!seen && activeCampaigns().some((c) => c.autoOpen)) {
-      timer = setTimeout(() => { if (!document.querySelector('dialog[open], [aria-modal="true"]')) show(); }, 1500);
-    }
+    const auto = () => {
+      // Wait for the home intro to leave first.
+      const intro = document.documentElement.dataset.intro;
+      if (intro === "play" || intro === "exit") { timer = setTimeout(auto, 300); return; }
+      // Never stacks on another popup (e.g. the /ecard intro).
+      if (!document.querySelector('dialog[open], [aria-modal="true"]')) show();
+    };
+    if (activeCampaigns().some((c) => c.autoOpen)) timer = setTimeout(auto, 800);
     return () => { window.removeEventListener(OPEN_OFFERS, toggle); clearTimeout(timer); };
   }, [show, dismiss]);
 
@@ -95,19 +96,20 @@ export function OffersWidget() {
           <ul>
             {offers.map((o) => (
               <li key={o.id} className="offer" data-theme={o.theme}>
-                <span className="offer-art" aria-hidden>{o.theme === "christmas" ? <><Snowflake /><Gift /><Snowflake /></> : <Sparkles />}</span>
-                {o.badge && <span className="offer-badge">{o.badge}</span>}
+                <span className="offer-art" aria-hidden>{o.theme === "christmas" ? <><Snowflake /><Snowflake /><Snowflake /></> : <><Sparkles /><Sparkles /><Sparkles /></>}</span>
+                <span className="offer-gift" aria-hidden><Gift /></span>
+                {o.badge && <span className="offer-badge"><Sparkles aria-hidden />{o.badge}</span>}
                 <h3>{o.title}</h3>
                 <p>{o.description}</p>
                 {o.discount && <p className="offer-off">{o.discount}</p>}
-                <p className="offer-valid">Valid {validity(o)}</p>
-                <Link href={o.cta.href} className="offer-cta">{o.cta.label}</Link>
+                <p className="offer-valid"><CalendarDays aria-hidden />Valid {validity(o)}</p>
+                <Link href={o.cta.href} className="offer-cta">{o.cta.label}<ArrowRight aria-hidden /></Link>
               </li>
             ))}
           </ul>
           <div className="offers-foot">
-            <Link href="/pricing#deals" className="btn-ghost">All Deals</Link>
-            <Link href={DEMO.path} className="btn-primary">Book A Demo</Link>
+            <Link href="/pricing#deals" className="btn-ghost">All Deals<ArrowRight className="size-4" aria-hidden /></Link>
+            <Link href={DEMO.path} className="btn-ghost">Book A Demo</Link>
           </div>
         </div>
       </dialog>

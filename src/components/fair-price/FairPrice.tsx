@@ -82,7 +82,7 @@ function Th({ k, sort, onSort, children }: { k: SortKey; sort: SortState; onSort
   );
 }
 
-function DiscountTable() {
+export function DiscountTable() {
   const [q, setQ] = useState("");
   const [region, setRegion] = useState("all");
   const [tier, setTier] = useState<"all" | TierId>("all");

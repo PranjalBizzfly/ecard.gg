@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 /**
  * Site-wide motion layer. Finds elements by class and gives each kind its own effect:
  *  - scroll reveals (headings are left to TypingHeadings): cards flip up in 3D, steps slide from alternating sides,
- *    tables unfold, callouts pop, stats count up, related cards fan out
+ *    callouts pop, stats count up, related cards fan out
  *  - pointer: 3D tilt with a moving light on cards, magnetic buttons, click ripples,
  *    parallax depth on hero mockups
  *  - a scroll progress bar
@@ -15,7 +15,6 @@ import { usePathname } from "next/navigation";
 const REVEAL: [selector: string, effect: string][] = [
   [".ip-cards > li, .hm-uc-item", "flip"],
   [".ip-steps > li", "slide"],
-  [".ip-table", "unfold"],
   [".ip-callout", "pop"],
   [".ip-split > *", "drift"],
   [".ip-related li", "fan"],
@@ -63,7 +62,7 @@ export function Motion() {
         el.querySelectorAll<HTMLElement>(".hm-stat-num").forEach(countUp);
         io.unobserve(el);
       }
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    }, { threshold: 0 });
     const seen = new WeakSet<Element>();
     const scan = () => {
       for (const [sel, fx] of REVEAL) {

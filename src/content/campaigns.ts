@@ -2,8 +2,8 @@
  * Offers and deals campaigns: the one file to edit.
  *
  * Nothing shows until a campaign has `published: true` AND today (business time zone) is inside
- * its dates. The entries below are DRAFTS: the owner confirms the dates and wording, then
- * publishes. Add `discount` only once it is approved.
+ * its dates. Unpublished entries are drafts: the owner confirms the dates and wording first.
+ * Add `discount` only once it is approved.
  */
 export interface Campaign {
   id: string;
@@ -23,6 +23,6 @@ export interface Campaign {
 }
 
 export const CAMPAIGNS: Campaign[] = [
-  { id: "christmas-2026", title: "Christmas", description: "Christmas parties and client lunches leave a pile of cards. Scan them on the Free plan or the 14-day Professional trial.", start: "2026-12-14", end: "2026-12-26", cta: { label: "See Christmas Page", href: "/deals/christmas" }, theme: "christmas", badge: "Seasonal", autoOpen: true, published: false },
+  { id: "christmas-2026", title: "Christmas", description: "Christmas parties and client lunches leave a pile of cards. Scan them on the Free plan or the 14-day Professional trial.", start: "2026-12-14", end: "2026-12-26", cta: { label: "View Christmas Page", href: "/deals/christmas" }, theme: "christmas", badge: "Holiday Season", autoOpen: true, published: true },
   { id: "new-year-2027", title: "New Year", description: "Start the year with one clean list of everyone you met.", start: "2026-12-27", end: "2027-01-10", cta: { label: "See New Year Page", href: "/deals/new-year" }, theme: "new-year", badge: "Seasonal", autoOpen: true, published: false },
 ];

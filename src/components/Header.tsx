@@ -120,6 +120,9 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
             <li>
               <Link href="/" className={`nav-link${pathname === "/" ? " current" : ""}`}>Home</Link>
             </li>
+            <li className="hdr-about-item">
+              <Link href="/about" className={`nav-link${isCurrent(pathname, "/about") ? " current" : ""}`}>About</Link>
+            </li>
             {NAV.map((g) => {
               const active = g.items.some((it) => isCurrent(pathname, it.href)) || (g.footer ? isCurrent(pathname, g.footer.href) : false);
               return (
@@ -155,10 +158,14 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
             <li>
               <Link href="/pricing" className={`nav-link${isCurrent(pathname, "/pricing") ? " current" : ""}`}>Pricing</Link>
             </li>
+            <li className="hdr-contact-item">
+              <Link href="/contact" className={`nav-link${isCurrent(pathname, "/contact") ? " current" : ""}`}>Contact Us</Link>
+            </li>
           </ul>
           )}
         </nav>
         <div className="nav-actions">
+          <Link href="/book-a-demo" className="hdr-demo">Book A Demo</Link>
           <button type="button" className="hdr-search hidden md:inline-flex" onClick={() => { setOpen(null); setSearch(true); }} aria-label="Search the site" aria-keyshortcuts="/">
             <Search aria-hidden /> <span>{h.search_placeholder && !isPlaceholder(h.search_placeholder) ? h.search_placeholder : "Search"}</span> <kbd>/</kbd>
           </button>
@@ -166,7 +173,6 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
             <Search aria-hidden />
           </button>
           <ThemeToggle />
-          <Link href="/contact" className="hdr-contact hidden 2xl:inline-flex">Contact</Link>
           {buttons.map((b) => b.primary
             ? <MdA key={b.label} l={b} className="hdr-cta hidden sm:inline-flex">{b.label} <span className="hdr-cta-ic"><ArrowRight aria-hidden /></span></MdA>
             : <MdA key={b.label} l={b} className="hdr-login hidden xl:inline-flex" />)}
@@ -214,7 +220,8 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
               ))}
               <Link href="/pricing" className="m-group block px-3.5 py-2.75 font-bold text-ink-950">Pricing</Link>
               </>}
-              <Link href="/contact" className="m-group block px-3.5 py-2.75 font-bold text-ink-950">Contact</Link>
+              <Link href="/contact" className="m-group block px-3.5 py-2.75 font-bold text-ink-950">Contact Us</Link>
+              <Link href="/about" className="m-group block px-3.5 py-2.75 font-bold text-ink-950">About</Link>
               <Link href="/book-a-demo" onClick={() => setMobile(false)} className="m-group block px-3.5 py-2.75 font-bold text-ink-950">Book A Demo</Link>
               <div className="grid grid-cols-2 gap-2 pt-2">
                 {buttons.map((b) => <MdA key={b.label} l={b} className={b.primary ? "btn-primary" : "btn-ghost"} />)}

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Award, CheckCircle2, ScanLine, ShieldCheck, LifeBuoy, IndianRupee, MessageSquare, Smartphone } from "lucide-react";
+import { Award,CheckCircle2, ScanLine, ShieldCheck, LifeBuoy, IndianRupee } from "lucide-react";
 import { CREDIT, SITE, SOCIAL } from "@/content/site";
 import { PAYMENT_MARKS } from "./FooterIcons";
 import { FooterColumns } from "./FooterColumns";
@@ -74,13 +74,25 @@ const FLOW: Group[] = [
   G.company,
 ];
 const CTA_COL: Group[] = [G.meetings, G.help, G.mobile];
-const LOWER: Group[] = [
-  G.about, G.offerings, G.customers, G.library, G.partners,
-  G.vendors, G.affiliates, G.corporate, G.trust,
-  G.engagement, G.support, G.contact, G.legal,
-  G.customerSites, G.businessSites, G.developerSites, G.reportingSites,
-  G.corporateSites, G.deals,
+// Section 2: fixed columns from the shared header/footer standard. "Business" is eCard's
+// Partners, Vendors and Affiliates groups; Reporting Sites is an extra and goes last.
+const LOWER_COLUMNS: Group[][] = [
+  [G.about, G.offerings, G.customers, G.library],
+  [G.partners, G.vendors, G.affiliates, G.corporate, G.trust],
+  [G.engagement, G.support, G.contact, G.legal],
+  [G.customerSites, G.businessSites, G.developerSites],
+  [G.corporateSites, G.deals, G.reportingSites],
 ];
+const LOWER: Group[] = LOWER_COLUMNS.flat();
+
+/** Puts a group's links in the standard order; links the standard doesn't list stay at the end. */
+function inOrder(g: Group, slugs: string[]) {
+  const rank = (s: string) => { const i = slugs.map((x) => resolveItem([x, ""])[0]).indexOf(s); return i < 0 ? slugs.length : i; };
+  g.items = [...g.items].sort((a, b) => rank(a[0]) - rank(b[0]));
+}
+inOrder(G.contact, ["contact", "contact/sales", "contact/media", "contact/partners", "contact/locations"]);
+inOrder(G.legal, ["legal", "legal/terms-of-service", "legal/privacy-policy", "legal/cookie-policy", "legal/accessibility", "legal/notices", "legal/disclaimer", "legal/licenses", "legal/data-processing"]);
+inOrder(G.deals, ["black-friday", "cyber-monday", "11-11-singles-day", "christmas", "new-year", "boxing-day", "year-end-clearance", "easter", "valentines-day", "summer-sale", "spring-sale", "halloween", "world-productivity-day", "back-to-business", "anniversary", "founders-day", "flash-sale", "lifetime-deal", "startup-small-business", "secret-deal"].map((s) => `deals/${s}`));
 
 /** "Why eCard" points — verified product facts only. */
 const WHY = [
@@ -97,7 +109,10 @@ const FEATURED = [
   { icon: IndianRupee, label: "Pricing", body: "Free plan · 14-day trial", href: "/pricing", tag: "Plans" },
 ];
 
-const TOTAL = Object.values(PLAN).reduce((n, l) => n + l.length, 0);
+// Card logos first in the standard order, then the other payment methods.
+const CARD_ORDER = ["Mastercard", "Maestro", "Diners Club", "PayPal", "American Express", "Visa"];
+const rankCard = (label: string) => { const i = CARD_ORDER.indexOf(label); return i < 0 ? CARD_ORDER.length : i; };
+const CARDS = [...PAYMENT_MARKS].sort((a, b) => rankCard(a.label) - rankCard(b.label));
 
 export function Footer() {
   const brandTop = (
@@ -124,8 +139,6 @@ export function Footer() {
           </ul>
           <div className="foot-contact">
             <FootEmail email={SITE.salesEmail} />
-            <Link href="/contact"><MessageSquare aria-hidden />All contact options</Link>
-            <p><Smartphone aria-hidden />Works in any phone browser, no app to install.</p>
           </div>
     </>
   );
@@ -134,9 +147,6 @@ export function Footer() {
     <div className="foot-col">
       <h2>Why eCard</h2>
       <FootPoints points={WHY} icon={<CheckCircle2 aria-hidden />} />
-      <Link href="/contact-sales" className="foot-pill2">Talk To Sales <ArrowRight className="size-4" aria-hidden /></Link>
-      <Link href="/book-a-demo" className="foot-pill">Book A Demo</Link>
-      <a href={SITE.signIn} className="foot-pill"><span className="foot-dot" aria-hidden />Sign In</a>
     </div>
   );
 
@@ -148,30 +158,27 @@ export function Footer() {
       <FooterColumns brandTop={brandTop} ctaTop={ctaTop} brand={BRAND_COL} flow={FLOW} cta={CTA_COL} />
 
       {/* Below the divider: company, corporate and site links */}
-      <FootGroups drawnAbove={[...BRAND_COL, ...FLOW, ...CTA_COL].map((g) => g.title)} groups={LOWER.map((g) => ({ title: g.title, links: g.items.map(([slug, title]) => ({ label: title, url: `/${slug}` })) }))} />
+      <FootGroups drawnAbove={[...BRAND_COL, ...FLOW, ...CTA_COL].map((g) => g.title)} columns={LOWER_COLUMNS.map((col) => col.map((g) => ({ title: g.title, links: g.items.map(([slug, title]) => ({ label: title, url: `/${slug}` })) })))} />
 
-      {/* Bottom bar */}
+      {/* Bottom bar: cards, then copyright | credit | four links */}
       <div className="foot-bottom">
-        <div className="inner">
-          <div className="fb-links">
-            <FootLegal links={[
-              { slug: "privacy", label: "Privacy Policy", url: "/legal-centre/privacy-policy" },
-              { slug: "terms", label: "Terms Of Service", url: "/legal-centre/terms-of-service" },
-              { slug: "cookie", label: "Cookie Policy", url: "/legal-centre/cookie-policy" },
-            ]} />
-            <Link href="/explore-all-pages">Explore all {TOTAL} pages</Link>
-            <a href={SITE.signIn}>Sign in</a>
-          </div>
-          <div className="foot-pay-wrap">
-            <p className="foot-label">We Accept</p>
-            <ul className="foot-pay" aria-label="Payment methods">
-              {PAYMENT_MARKS.map((p) => <li key={p.label}>{p.svg}</li>)}
-            </ul>
-          </div>
+        <div className="inner fb-cards">
+          <p className="foot-label">We Accept</p>
+          <ul className="foot-pay" aria-label="Payment methods">
+            {CARDS.map((p) => <li key={p.label}>{p.svg}</li>)}
+          </ul>
         </div>
         <div className="inner fb-legal">
           <FootCopyright text="© {year} eCard. All rights reserved." />
-          <span className="foot-credit">Made With <a href={CREDIT.href} target="_blank" rel="noopener noreferrer">{CREDIT.label}</a></span>
+          <span className="foot-credit">Made with <a href={CREDIT.href} target="_blank" rel="noopener noreferrer">{CREDIT.label}</a></span>
+          <div className="fb-links">
+            <FootLegal links={[
+              { slug: "privacy", label: "Privacy Policy", url: "/legal-centre/privacy-policy" },
+              { slug: "terms", label: "Terms and Conditions", url: "/legal-centre/terms-of-service" },
+              { slug: "api", label: "API Integration", url: pathFor("integrations/api") },
+              { slug: "sitemap", label: "Sitemap", url: pathFor("site-index") },
+            ]} />
+          </div>
         </div>
       </div>
     </footer>
