@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { afterHydration } from "@/lib/after-hydration";
 
 /**
  * Site-wide motion layer. Finds elements by class and gives each kind its own effect:
@@ -64,10 +65,17 @@ export function Motion() {
       }
     }, { threshold: 0 });
     const seen = new WeakSet<Element>();
+    const t0 = performance.now();
+    let tries = 0;
+    let retryTimer = 0;
+    // React must own an element (hydration done) before we add attributes to it, or dev builds warn about a mismatch.
+    const owned = (el: Element) => Object.keys(el).some((k) => k.startsWith("__reactFiber$")) || performance.now() - t0 > 10000;
     const scan = () => {
+      let waiting = false;
       for (const [sel, fx] of REVEAL) {
         document.querySelectorAll<HTMLElement>(sel).forEach((el) => {
           if (seen.has(el) || el.closest(".m-sheet, .mega, footer")) return;
+          if (!owned(el)) { waiting = true; return; }
           seen.add(el);
           const idx = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
           el.dataset.mo = fx;
@@ -79,10 +87,10 @@ export function Motion() {
           else io.observe(el);
         });
       }
+      if (waiting && tries++ < 40) retryTimer = window.setTimeout(scan, 120);
     };
-    scan();
     const mo = new MutationObserver(() => scan());
-    mo.observe(document.body, { childList: true, subtree: true });
+    const cancelStart = afterHydration(() => { scan(); mo.observe(document.body, { childList: true, subtree: true }); });
 
     // Pointer effects (fine pointers only, so touch scrolling stays smooth).
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -157,7 +165,7 @@ export function Motion() {
     addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
-      io.disconnect(); mo.disconnect();
+      cancelStart(); io.disconnect(); mo.disconnect(); clearTimeout(retryTimer);
       document.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerleave", onLeave);
       document.removeEventListener("pointerdown", onDown);

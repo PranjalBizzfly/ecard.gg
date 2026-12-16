@@ -2,24 +2,41 @@
    Unlayered, so these sit over the base header and footer rules. */
 
 /* ---------- header ---------- */
-.site-header .nav { gap: 0; }
-.site-header .nav-link { padding-inline: 12px; }
-.site-header .nav-link::after { left: 12px; right: 12px; }
+.site-header .nav { gap: 2px; }
+@media (min-width: 1280px) {
+  /* Nav items share the free space between logo and actions equally. */
+  .site-header .nav-wrap > nav, .site-header .nav-wrap > .nav { flex: 1 1 auto; }
+  .site-header .nav { flex: 1 1 auto; justify-content: space-evenly; gap: 0; }
+  .site-header .nav-actions { gap: 16px; margin-left: 12px; }
+}
+.site-header .nav-link { padding: 11px 14px; border-radius: 10px; }
+.site-header .nav-link::after { left: 14px; right: 14px; bottom: 4px; }
+.site-header .nav-wrap { gap: 28px; }
 .site-header .nav-actions { gap: 12px; }
 .site-header .hdr-contact-item { display: none; }
-.hdr-search { height: 42px; }
 @media (min-width: 1280px) {
   .site-header .hdr-contact-item { display: flex; }
-  .site-header .hdr-search { width: 200px; }
-  .hdr-search kbd { margin-left: auto; }
   /* Sign In reads like a tab; Get Started is the filled pill, same height as the rest. */
-  .site-header .hdr-login { padding: 0 4px; border: 0; background: none; font-weight: 500; }
+  .site-header .hdr-login { padding: 0 8px; border: 0; background: none; font-weight: 500; }
 }
 @media (min-width: 1280px) and (max-width: 1439px) {
-  .site-header .nav-link { padding-inline: 10px; }
-  .site-header .hdr-search { width: 180px; }
-  .site-header .nav-wrap { gap: 12px; }
+  .site-header .nav-link { padding-inline: 11px; }
+  .site-header .nav-link::after { left: 11px; right: 11px; }
+  .site-header .nav-wrap { gap: 20px; }
 }
+
+/* Mega menu: heading row (title, count, View All) over an even three-column grid. */
+.site-header .mega { border-radius: 22px; }
+.site-header .mega-head { gap: 10px; padding: 18px 22px 4px; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--color-ink-500); }
+.site-header .mega-head b { font-weight: 800; }
+.site-header .mega-all { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; padding: 5px 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--brand) 45%, transparent); color: var(--brand); font-size: .74rem; font-weight: 700; letter-spacing: .02em; text-transform: none; transition: background-color .2s, color .2s; }
+.site-header .mega-all svg { width: 13px; height: 13px; }
+.site-header .mega-all:hover, .site-header .mega-all:focus-visible { background: var(--brand); color: var(--on-brand, #fff); }
+.site-header .mega-cols { gap: 12px; padding: 14px 22px 22px; align-items: stretch; }
+.site-header .mega-tile { gap: 14px; padding: 14px; border-radius: 14px; font-size: .9rem; align-items: flex-start; }
+.site-header .mega-tile .mg-ic { width: 34px; height: 34px; border-radius: 10px; }
+.site-header .mg-desc { margin-top: 3px; font-size: .78rem; line-height: 1.45; }
+.site-header .mega-arrow { margin-top: 4px; }
 .site-header .hdr-cta { min-height: 42px; padding-block: 4px; }
 
 /* ---------- footer section 1: same sizes as section 2 ---------- */
@@ -73,10 +90,9 @@
 
 /* About, Contact Us and Book A Demo appear only where the row has room for them. */
 .site-header .hdr-about-item, .site-header .hdr-demo { display: none; }
-@media (min-width: 1280px) and (max-width: 1439px) { .site-header .hdr-contact-item { display: none; } }
-@media (min-width: 1280px) { .site-header .nav-wrap { max-width: max(var(--maxw), 1720px); } }
-@media (min-width: 1440px) { .site-header .hdr-about-item { display: flex; } }
-@media (min-width: 1680px) {
+@media (min-width: 1280px) { .site-header .nav-wrap { max-width: max(var(--maxw), 1720px); } .site-header .hdr-about-item { display: flex; } }
+.site-header .hdr-login { white-space: nowrap; }
+@media (min-width: 1520px) {
   .site-header .hdr-demo { display: inline-flex; align-items: center; min-height: 42px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--brand); color: var(--brand); font-size: .9rem; font-weight: 700; white-space: nowrap; }
   .site-header .hdr-demo:hover { background: var(--brand-soft); }
 }

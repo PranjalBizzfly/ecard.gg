@@ -70,7 +70,7 @@ export function OffersWidget() {
       // Never stacks on another popup (e.g. the /ecard intro).
       if (!document.querySelector('dialog[open], [aria-modal="true"]')) show();
     };
-    if (activeCampaigns().some((c) => c.autoOpen)) timer = setTimeout(auto, 800);
+    if (activeCampaigns().some((c) => c.autoOpen)) timer = setTimeout(auto, 600);
     return () => { window.removeEventListener(OPEN_OFFERS, toggle); clearTimeout(timer); };
   }, [show, dismiss]);
 

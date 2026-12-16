@@ -17,16 +17,16 @@ export function SocialIcon({ name }: { name: string }) {
   }
 }
 
-const Card = ({ children, label }: { children: React.ReactNode; label: string }) => (
-  <svg viewBox="0 0 50 32" role="img" aria-label={label}><title>{label}</title><rect width="50" height="32" rx="4" fill="#fff" />{children}</svg>
+const Card = ({ children, label, bg = "#fff" }: { children: React.ReactNode; label: string; bg?: string }) => (
+  <svg viewBox="0 0 50 32" role="img" aria-label={label}><title>{label}</title><rect width="50" height="32" rx="5" fill={bg} />{children}</svg>
 );
 
-/** Payment methods eCard lists on ecard.gg: UPI, cards (Visa/Mastercard), net banking, wallets, EMI. */
+/** Card marks shown in the footer, in this order. */
 export const PAYMENT_MARKS = [
-  { label: "UPI", svg: <Card label="UPI"><text x="25" y="20.5" textAnchor="middle" fontFamily="Arial,sans-serif" fontWeight="900" fontStyle="italic" fontSize="12" fill="#097939">UPI</text><path d="M37 9l4 7-4 7" fill="none" stroke="#ed752e" strokeWidth="2" /></Card> },
-  { label: "Visa", svg: <Card label="Visa"><text x="25" y="21" textAnchor="middle" fontFamily="Arial,sans-serif" fontWeight="900" fontStyle="italic" fontSize="13" fill="#1a1f71">VISA</text></Card> },
-  { label: "Mastercard", svg: <Card label="Mastercard"><circle cx="20.5" cy="16" r="8" fill="#eb001b" /><circle cx="29.5" cy="16" r="8" fill="#f79e1b" /><path d="M25 9.4a8 8 0 0 1 0 13.2 8 8 0 0 1 0-13.2z" fill="#ff5f00" /></Card> },
-  { label: "Net banking", svg: <Card label="Net banking"><path d="M25 7l9 5H16z M18 13.5h2v7h-2z M24 13.5h2v7h-2z M30 13.5h2v7h-2z M16 22h18v2.5H16z" fill="#0a1020" /></Card> },
-  { label: "Wallets", svg: <Card label="Wallets"><rect x="15" y="9" width="20" height="14" rx="3" fill="#7f19f7" /><rect x="27" y="13.5" width="9" height="5" rx="2" fill="#ba6afb" /><circle cx="30" cy="16" r="1.2" fill="#fff" /></Card> },
-  { label: "EMI", svg: <Card label="EMI"><text x="25" y="20.5" textAnchor="middle" fontFamily="Arial,sans-serif" fontWeight="800" fontSize="11" fill="#0f9d77">EMI</text></Card> },
+  { label: "Mastercard", svg: <Card label="Mastercard" bg="#1b1f6b"><circle cx="20.5" cy="16" r="7.5" fill="#eb001b" /><circle cx="29.5" cy="16" r="7.5" fill="#f79e1b" /><path d="M25 9.3a7.5 7.5 0 0 1 0 13.4 7.5 7.5 0 0 1 0-13.4z" fill="#ff5f00" /></Card> },
+  { label: "Maestro", svg: <Card label="Maestro" bg="#0d4aa0"><circle cx="20.5" cy="16" r="7.5" fill="#eb001b" /><circle cx="29.5" cy="16" r="7.5" fill="#0099df" /><path d="M25 9.3a7.5 7.5 0 0 1 0 13.4 7.5 7.5 0 0 1 0-13.4z" fill="#6c6bbd" /></Card> },
+  { label: "Diners Club", svg: <Card label="Diners Club"><circle cx="25" cy="16" r="9.5" fill="none" stroke="#0079be" strokeWidth="2.4" /><path d="M25 10.5v11" stroke="#0079be" strokeWidth="2.4" /></Card> },
+  { label: "PayPal", svg: <Card label="PayPal"><text x="25" y="14" textAnchor="middle" fontFamily="Arial,sans-serif" fontWeight="900" fontStyle="italic" fontSize="10" fill="#003087">Pay</text><text x="27" y="25" textAnchor="middle" fontFamily="Arial,sans-serif" fontWeight="900" fontStyle="italic" fontSize="10" fill="#009cde">Pal</text></Card> },
+  { label: "American Express", svg: <Card label="American Express" bg="#2e77bc"><text x="25" y="14.5" textAnchor="middle" fontFamily="Arial,sans-serif" fontWeight="900" fontSize="7.5" fill="#fff">AMERICAN</text><text x="25" y="23" textAnchor="middle" fontFamily="Arial,sans-serif" fontWeight="900" fontSize="7.5" fill="#fff">EXPRESS</text></Card> },
+  { label: "Visa", svg: <Card label="Visa"><text x="25" y="21.5" textAnchor="middle" fontFamily="Arial,sans-serif" fontWeight="900" fontStyle="italic" fontSize="14" fill="#1a1f71">VISA</text></Card> },
 ];

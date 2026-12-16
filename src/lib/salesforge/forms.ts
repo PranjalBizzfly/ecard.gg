@@ -30,11 +30,11 @@ export interface SalesforgeForm {
 const CONTACT_FIELDS = { name: "name", phone: "phone", email: "email", notes: "message" } as const;
 
 export const SALESFORGE_FORMS: Record<string, SalesforgeForm> = {
-  contact: { name: "Contact", fields: CONTACT_FIELDS, extras: ["company"] },
-  "contact-sales": { name: "Contact sales", fields: CONTACT_FIELDS, extras: ["company"], product: { fixed: "Enterprise" } },
-  "sales-enquiry": { name: "Sales enquiry", fields: CONTACT_FIELDS, extras: ["company"] },
+  contact: { name: "Contact", fields: CONTACT_FIELDS, extras: ["company", "topic", "otherTopic", "companyCount"] },
+  "contact-sales": { name: "Contact sales", fields: CONTACT_FIELDS, extras: ["company", "topic", "otherTopic", "companyCount"], product: { fixed: "Enterprise" } },
+  "sales-enquiry": { name: "Sales enquiry", fields: CONTACT_FIELDS, extras: ["company", "topic", "otherTopic", "companyCount"] },
   "book-demo": { name: "Book a demo", fields: CONTACT_FIELDS, extras: ["company", "business_slot", "business_timezone", "visitor_slot", "visitor_timezone"] },
-  "deal-enquiry": { name: "Deal enquiry", fields: CONTACT_FIELDS, extras: ["company"] },
+  "deal-enquiry": { name: "Deal enquiry", fields: CONTACT_FIELDS, extras: ["company", "topic", "otherTopic", "companyCount"] },
 };
 
 /** Route names used above (each needs SALESFORGE_INBOUND_URL_<ROUTE> etc.). */

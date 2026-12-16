@@ -1,0 +1,33 @@
+/* Header spacing and scroll buttons, measured from the reference screenshots (1919px wide).
+   Spacing is fluid between 1280px and 1680px so the row still fits on one line; at 1680px and up
+   it matches the reference: 40px between tab labels, 24px between the right-hand items. */
+
+/* ---------- header ---------- */
+@media (min-width: 1280px) {
+  .site-header .nav-wrap { max-width: none; gap: 12px; padding-inline: clamp(24px, calc(24px + (100vw - 1280px) * .14), 116px); }
+  /* Tabs sit next to the buttons, so the row reads as one group after the logo. */
+  .site-header .nav { margin: 0 0 0 auto; gap: clamp(0px, calc((100vw - 1280px) * .04), 16px); }
+  .site-header .nav-link { height: 34px; padding: 0 clamp(8px, calc(8px + (100vw - 1280px) * .01), 12px); border-radius: 10px; font-size: 15px; font-weight: 500; }
+  .site-header .nav-link::after { left: clamp(8px, calc(8px + (100vw - 1280px) * .01), 12px); right: clamp(8px, calc(8px + (100vw - 1280px) * .01), 12px); bottom: 3px; }
+  .site-header .hdr-contact-item { margin-left: clamp(0px, calc((100vw - 1280px) * .08), 32px); }
+  .site-header .nav-actions { margin-left: 0; gap: clamp(10px, calc(10px + (100vw - 1280px) * .035), 24px); }
+
+  .site-header .hdr-demo { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border: 1px solid var(--brand); border-radius: 999px; background: transparent; color: var(--brand); font-size: 14px; font-weight: 600; white-space: nowrap; transition: background-color .2s; }
+  .site-header .hdr-demo:hover { background: var(--brand-soft); }
+  .site-header .nav-actions .icon-btn { width: 40px; height: 40px; }
+  .site-header .nav-actions .icon-btn svg { width: 18px; height: 18px; }
+  .site-header .hdr-search-ic { border-color: var(--brand-soft); background: var(--brand-soft); color: var(--brand); }
+  .site-header .hdr-login { padding: 0; font-size: 15px; font-weight: 500; }
+  .site-header .hdr-cta { min-height: 36px; padding: 0 4px 0 16px; gap: 8px; font-size: 14px; font-weight: 700; }
+  .site-header .hdr-cta-ic { width: 26px; height: 26px; }
+  .site-header .hdr-cta-ic svg { width: 14px; height: 14px; }
+}
+
+/* ---------- scroll buttons: two separate round buttons ---------- */
+.fab-arrows { gap: 10px; overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+html.dark .fab-arrows { border: 0; }
+.fab-round { width: 40px; height: 40px; border-radius: 50%; background: var(--surface); color: var(--brand); box-shadow: 0 6px 18px -6px rgb(15 23 42 / .3); transition: transform .2s, box-shadow .2s; }
+.fab-round + .fab-round { border-top: 0; }
+.fab-round:hover { background: var(--surface); color: var(--brand); transform: translateY(-2px); box-shadow: 0 10px 22px -8px rgb(15 23 42 / .38); }
+.fab-round svg { width: 18px; height: 18px; stroke-width: 2.2; }
+.fab-round:focus-visible { outline-offset: 2px; }

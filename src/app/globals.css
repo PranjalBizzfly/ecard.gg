@@ -178,8 +178,8 @@ body { background: var(--color-page); color: var(--color-ink-900); overflow-x: c
   .fb-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
   .foot-pay-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
   .foot-pay-wrap .foot-label { color: var(--ft-mute); margin: 0; }
-  .foot-pay { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .foot-pay svg { display: block; width: 50px; height: 32px; border-radius: 4px; box-shadow: 0 0 0 1px var(--ft-line); }
+  .foot-pay { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .foot-pay svg { display: block; width: 54px; height: 34px; border-radius: 5px; }
   .foot-social { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
   .foot-social svg { width: 19px; height: 19px; }
   .foot-credit a { color: var(--foot-accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }

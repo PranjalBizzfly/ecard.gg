@@ -25,7 +25,7 @@ function mockLogger() {
 }
 const fast = { timeoutMs: 200, delaysMs: [1, 1, 1] };
 const SECRET = `whsec_${Buffer.from("test-secret-key-32-bytes-long!!!").toString("base64")}`;
-const VALID = { name: "Asha Rao", email: "asha@example.com", country: "IN", phone: "9876543210", company: "Acme", message: "Please call me after six." };
+const VALID = { name: "Asha Rao", email: "asha@example.com", country: "IN", phone: "9876543210", company: "Acme", topic: "Sales And Pricing", otherTopic: "", companyCount: "11 To 50 People", message: "Please call me after six." };
 
 function post(handler: ReturnType<typeof makeContactHandler>, body: Record<string, unknown>) {
   return handler(new Request("http://x/api/contact", { method: "POST", body: JSON.stringify(body) }));

@@ -3,9 +3,10 @@ import type { CSSProperties } from "react";
 import type { PageDef } from "@/content/types";
 import { trail } from "@/content/registry";
 import { verifiedAwards, platforms, recognitionThemes } from "@/content/recognition";
-import { AwardBadge, Medallion } from "./AwardBadge";
+import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
+import { AwardBadge } from "./AwardBadge";
+import { RecognitionCarousel } from "./RecognitionCarousel";
 import { RecognitionSection } from "./RecognitionSection";
-import { Breadcrumbs } from "@/components/blocks";
 import { JsonLd } from "@/components/JsonLd";
 import "@/styles/kit/recognition.css";
 
@@ -35,29 +36,16 @@ export function RecognitionPage({ page }: { page: PageDef }) {
       <JsonLd page={page} crumbs={crumbs} />
       <section className="rc-hero" aria-labelledby="rc-hero-h">
         <div className="rc-hero-light" aria-hidden="true" />
-        <div className="rc-hero-grid" aria-hidden="true" />
-        <div className="rc-wrap rc-hero-in">
-          <div className="rc-crumbs"><Breadcrumbs items={crumbs} centred /></div>
-          <div className="rc-hero-medal">
-            <div className="rc-float">
-              <Medallion tone="gold" size={176}>
-                <svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z" /></svg>
-              </Medallion>
-              <span className="rc-sweep" aria-hidden="true" />
-            </div>
-            <span className="rc-hero-plinth" aria-hidden="true" />
+        <div className="rc-wrap-wide rc-hero-grid">
+          <div className="rc-hero-copy">
+            <p className="rc-eyebrow">Awards &amp; Recognition</p>
+            <h1 id="rc-hero-h">Recognised For <em>Excellence</em></h1>
+            <p className="rc-lede">{page.intro}</p>
+            <p className="rc-verify"><ShieldCheck aria-hidden="true" />Only verified recognition is shown as awarded</p>
+            <p className="rc-stat"><CheckCircle2 aria-hidden="true" />{verifiedAwards.length} verified · {platforms.length} platforms tracked</p>
+            <a className="rc-btn rc-btn-dark" href="#featured">Explore All Recognition <ArrowRight aria-hidden="true" /></a>
           </div>
-          <p className="rc-eyebrow rc-eyebrow-center"><span aria-hidden="true" />Awards &amp; Recognition<span aria-hidden="true" /></p>
-          <h1 id="rc-hero-h">Recognised For <em>Excellence</em></h1>
-          <p className="rc-lede">{page.intro}</p>
-          <div className="rc-hero-actions">
-            <a className="rc-btn rc-btn-primary" href="#featured">View Verified Awards</a>
-            <a className="rc-btn rc-btn-ghost" href="#platforms">Explore Review Platforms</a>
-          </div>
-          <ul className="rc-principles" aria-label="Our recognition principles">
-            <li>Verified Sources Only</li>
-            <li>No Invented Ratings</li>
-          </ul>
+          <RecognitionCarousel items={platforms} />
         </div>
       </section>
 

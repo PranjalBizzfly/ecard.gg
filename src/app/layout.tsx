@@ -21,6 +21,7 @@ const SEARCH_INDEX: SearchEntry[] = ALL_PAGES.map((p) => ({ t: p.title, h: p.slu
 import "./globals.css";
 import "@/styles/features.css";
 import "@/styles/header-footer.css";
+import "@/styles/reference-ui.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });

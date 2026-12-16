@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { ArrowDown, ArrowUp } from "lucide-react";
 
 const GAP = 12;
 
@@ -61,10 +61,10 @@ export function ScrollButtons() {
       {scrollable && (
         <div className="fab-arrows">
           <button type="button" className="fab-round" onClick={toTop} aria-label="Scroll to top" title="Scroll to top">
-            <ChevronUp aria-hidden />
+            <ArrowUp aria-hidden />
           </button>
           <button type="button" className="fab-round" onClick={toBottom} aria-label="Scroll to bottom" title="Scroll to bottom">
-            <ChevronDown aria-hidden />
+            <ArrowDown aria-hidden />
           </button>
         </div>
       )}

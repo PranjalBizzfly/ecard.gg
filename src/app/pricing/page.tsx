@@ -54,7 +54,6 @@ export default function PricingPage() {
         </div>
       </header>
       <div className="ip container-x ip-body">
-        <div className="mb-6 flex justify-center"><OffersButton /></div>
         <PricingTable />
 
         <section className="ip-sec mt-16" aria-labelledby="compare-h">
@@ -90,6 +89,7 @@ export default function PricingPage() {
           <Link href={pathFor("pricing/fair-price-guarantee")} className="btn-ghost">Read The Fair Price Guarantee</Link>
         </section>
 
+        <div className="mt-16 flex justify-center"><OffersButton /></div>
         <SeasonalDeals pages={pagesIn("deals").map((d) => ({ href: `/${d.slug}`, title: d.title, blurb: d.h1 }))} />
 
         {page.faqs && <div className="mt-12"><FaqList id="faqs" faqs={page.faqs} heading="Pricing questions" /></div>}

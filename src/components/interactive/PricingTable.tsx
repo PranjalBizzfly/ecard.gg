@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Check } from "lucide-react";
+import { MotionConfig, motion } from "motion/react";
 import { BASE_FEATURES, PLANS, PRICING_NOTES } from "@/content/site";
 import { currencyFor, detectCountry, money, type Source } from "@/lib/currency";
 
@@ -29,6 +30,7 @@ export function PricingTable() {
   const priced = currency === "INR";
 
   return (
+    <MotionConfig reducedMotion="user">
     <div>
       <p className="geo-bar" aria-live="polite">
         {geo ? <><b>{country}</b> <span>from {geo.source === "default" ? "the default setting" : geo.source}</span> <b>{currency}</b></> : "Checking your country…"}
@@ -48,8 +50,10 @@ export function PricingTable() {
       </div>
 
       <div className="mt-10 grid gap-4 lg:grid-cols-3">
-        {CARDS.map((p) => (
-          <div key={p.id} className={`relative flex flex-col rounded-3xl border p-6 transition duration-300 hover:-translate-y-1 ${p.popular ? "border-brand-600 bg-surface shadow-xl shadow-brand-600/10 ring-1 ring-brand-600" : "border-ink-100 bg-surface"}`}>
+        {CARDS.map((p, i) => (
+          <motion.div key={p.id} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }} whileHover={{ y: -6 }}
+            className={`pc-card relative flex h-full flex-col rounded-3xl border p-7 ${p.popular ? "pc-popular border-brand-600 bg-surface shadow-xl shadow-brand-600/10 ring-1 ring-brand-600" : "border-ink-100 bg-surface"}`}>
             {p.popular && <span className="absolute -top-3 left-6 rounded-full bg-brand-600 px-3 py-1 text-xs font-semibold text-white">Popular</span>}
             <h3 className="text-lg font-semibold">{p.name}</h3>
             <p className="text-sm text-ink-500">{p.audience}</p>
@@ -68,7 +72,7 @@ export function PricingTable() {
               {[...p.extras, ...BASE_FEATURES].map((f) => <li key={f} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-mint-600" aria-hidden />{f}</li>)}
             </ul>
             <a href={p.id === "business" ? p.cta.href.replace("monthly", cycle) : p.cta.href} className={`mt-6 ${p.popular ? "btn-primary" : "btn-ghost"}`}>{p.cta.label}</a>
-          </div>
+          </motion.div>
         ))}
       </div>
       <ul className="mt-4 grid gap-3 md:grid-cols-2">
@@ -80,5 +84,6 @@ export function PricingTable() {
         ))}
       </ul>
     </div>
+    </MotionConfig>
   );
 }

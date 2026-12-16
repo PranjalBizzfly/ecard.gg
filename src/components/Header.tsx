@@ -131,7 +131,10 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
                     {g.label} <ChevronDown aria-hidden />
                   </button>
                   <div className="mega" id={panelId(g.label)}>
-                    <div className="mega-head"><b>{g.label}</b><span>{g.items.length}</span></div>
+                    <div className="mega-head">
+                      <b>{g.label}</b><span>{g.items.length}</span>
+                      {g.footer && <Link href={g.footer.href} onClick={closeMega} className="mega-all">View All <ArrowRight aria-hidden /></Link>}
+                    </div>
                     <ul className="mega-cols">
                       {g.items.map((it) => (
                         <li key={it.href}>
@@ -146,11 +149,6 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
                         </li>
                       ))}
                     </ul>
-                    {g.footer && (
-                      <div className="mega-foot">
-                        <Link href={g.footer.href} onClick={closeMega}>View All {g.label} <ArrowRight className="size-4" aria-hidden /></Link>
-                      </div>
-                    )}
                   </div>
                 </li>
               );
@@ -166,10 +164,7 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
         </nav>
         <div className="nav-actions">
           <Link href="/book-a-demo" className="hdr-demo">Book A Demo</Link>
-          <button type="button" className="hdr-search hidden md:inline-flex" onClick={() => { setOpen(null); setSearch(true); }} aria-label="Search the site" aria-keyshortcuts="/">
-            <Search aria-hidden /> <span>{h.search_placeholder && !isPlaceholder(h.search_placeholder) ? h.search_placeholder : "Search"}</span> <kbd>/</kbd>
-          </button>
-          <button type="button" className="icon-btn md:hidden" onClick={() => setSearch(true)} aria-label="Search the site">
+          <button type="button" className="icon-btn hdr-search-ic" onClick={() => { setOpen(null); setSearch(true); }} aria-label={h.search_placeholder && !isPlaceholder(h.search_placeholder) ? h.search_placeholder : "Search the site"} aria-keyshortcuts="/" title="Search (press /)">
             <Search aria-hidden />
           </button>
           <ThemeToggle />
