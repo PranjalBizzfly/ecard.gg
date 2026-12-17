@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { MouseEvent } from "react";
-import { SITE } from "@/content/site";
+import type { MouseEvent, ReactNode } from "react";
 
 /* Footer used only on /ecard. Every link points at a section on this page or an existing route.
    Social icons are intentionally absent: the site's social links are platform homepages, not eCard profiles. */
@@ -44,19 +43,13 @@ const toSection = (e: MouseEvent<HTMLAnchorElement>, hash: string) => {
   history.replaceState(null, "", hash);
 };
 
-export function EcardFooter({ links }: { links: FooterLinks }) {
+/** `bottom` is the site footer's cards and copyright bar (FooterBottom), so it matches the Home page footer. */
+export function EcardFooter({ links, bottom }: { links: FooterLinks; bottom: ReactNode }) {
   return (
     <footer className="l7f" aria-label="eCard page links">
       <div className="l7f-glow" aria-hidden="true" />
       <div className="lpx-container l7f-in">
         <div className="l7f-top">
-          <div className="l7f-brand">
-            <div className="l7f-actions">
-              <a className="l7-btn l7-btn-primary" href={SITE.signUp}>Start Free</a>
-              <a className="l7-btn l7-btn-ghost" href={SITE.signIn}>Sign In</a>
-            </div>
-          </div>
-
           <nav className="l7f-cols" aria-label="eCard footer">
             {cols(links).map((c) => (
               <div key={c.title} className="l7f-col">
@@ -72,17 +65,10 @@ export function EcardFooter({ links }: { links: FooterLinks }) {
             ))}
           </nav>
         </div>
-
-        <div className="l7f-bar">
-          <p>© {new Date(SITE.verifiedOn).getFullYear()} eCard. All rights reserved. Prices in INR.</p>
-          <div className="l7f-bar-links">
-            <Link href="/">Main Website</Link>
-            <Link href="/explore-all-pages">All Pages</Link>
-            <Link href={links.integrations}>App Integrations</Link>
-            <a href="#top" onClick={(e) => toSection(e, "#top")}>Back To Top ↑</a>
-          </div>
-        </div>
       </div>
+
+      {/* Same cards and copyright bar as the Home page footer; .site-footer supplies its scoped styles and colours. */}
+      <div className="site-footer ek-foot-bottom">{bottom}</div>
     </footer>
   );
 }

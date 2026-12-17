@@ -1,16 +1,20 @@
-/* Header spacing and scroll buttons, measured from the reference screenshots (1919px wide).
-   Spacing is fluid between 1280px and 1680px so the row still fits on one line; at 1680px and up
-   it matches the reference: 40px between tab labels, 24px between the right-hand items. */
+/* Header spacing and scroll buttons. Spacing is fluid from 1440px so the row still fits on one line.
+   One rhythm for the whole row: the visible space between any two neighbours (tab label to tab label, last tab
+   to Book A Demo, and between the right-hand items) is the same --hdr-space. Tab links keep --hdr-pad of padding
+   for their hover and current-page pill, so the gaps around them are reduced by that padding. */
 
 /* ---------- header ---------- */
-@media (min-width: 1280px) {
-  .site-header .nav-wrap { max-width: none; gap: 12px; padding-inline: clamp(24px, calc(24px + (100vw - 1280px) * .14), 116px); }
+@media (min-width: 1440px) {
+  .site-header { --hdr-pad: clamp(6px, calc(6px + (100vw - 1280px) * .015), 12px); --hdr-space: clamp(12px, calc(12px + (100vw - 1280px) * .07), 40px); }
+  .site-header .nav-wrap { max-width: none; gap: calc(var(--hdr-space) - var(--hdr-pad)); padding-inline: clamp(24px, calc(24px + (100vw - 1280px) * .14), 116px); }
   /* Tabs sit next to the buttons, so the row reads as one group after the logo. */
-  .site-header .nav { margin: 0 0 0 auto; gap: clamp(0px, calc((100vw - 1280px) * .04), 16px); }
-  .site-header .nav-link { height: 34px; padding: 0 clamp(8px, calc(8px + (100vw - 1280px) * .01), 12px); border-radius: 10px; font-size: 15px; font-weight: 500; }
-  .site-header .nav-link::after { left: clamp(8px, calc(8px + (100vw - 1280px) * .01), 12px); right: clamp(8px, calc(8px + (100vw - 1280px) * .01), 12px); bottom: 3px; }
-  .site-header .hdr-contact-item { margin-left: clamp(0px, calc((100vw - 1280px) * .08), 32px); }
-  .site-header .nav-actions { margin-left: 0; gap: clamp(10px, calc(10px + (100vw - 1280px) * .035), 24px); }
+  .site-header .nav { flex: 0 1 auto; justify-content: flex-start; margin: 0 0 0 auto; gap: calc(var(--hdr-space) - 2 * var(--hdr-pad)); }
+  .site-header .nav-link { height: 34px; padding: 0 var(--hdr-pad); border-radius: 10px; font-size: 15px; font-weight: 500; }
+  .site-header .nav-link::after { left: var(--hdr-pad); right: var(--hdr-pad); bottom: 3px; }
+  .site-header .hdr-contact-item { margin-left: 0; }
+  .site-header .nav-actions { margin-left: 0; gap: var(--hdr-space); }
+  /* Sign In is a text link: no side padding, so its gap matches the others. */
+  .site-header .hdr-login { padding-inline: 0; }
 
   .site-header .hdr-demo { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border: 1px solid var(--brand); border-radius: 999px; background: transparent; color: var(--brand); font-size: 14px; font-weight: 600; white-space: nowrap; transition: background-color .2s; }
   .site-header .hdr-demo:hover { background: var(--brand-soft); }
@@ -31,3 +35,49 @@ html.dark .fab-arrows { border: 0; }
 .fab-round:hover { background: var(--surface); color: var(--brand); transform: translateY(-2px); box-shadow: 0 10px 22px -8px rgb(15 23 42 / .38); }
 .fab-round svg { width: 18px; height: 18px; stroke-width: 2.2; }
 .fab-round:focus-visible { outline-offset: 2px; }
+
+/* ---------- one side space for the whole site (--edge, globals.css) ----------
+   Header, page content and footer all start on the same left edge and end on the same right edge at every
+   width. The footer's right edge also clears the floating Offers / scroll buttons (--fab-gutter). */
+.site-header .nav-wrap { max-width: none; padding-inline: var(--edge); }
+@media (min-width: 1440px) {
+  /* Desktop nav: 14 items, about 1,076px of text, 13 gaps. The header uses the page edge whenever the row fits
+     inside it (from about 1,370px); narrower, it keeps as much side space as the row allows. Gaps are sized
+     from the space that is left (12px to 40px), not from the screen width, so the row never overflows. */
+  .site-header {
+    --hdr-edge: max(20px, min(var(--edge), calc((100vw - 1256px) / 2)));
+    --hdr-space: clamp(12px, calc((100vw - 2 * max(20px, min(max(var(--side), calc((100vw - 98rem) / 2 + var(--side))), calc((100vw - 1256px) / 2))) - 1100px) / 13), 40px);
+  }
+  .site-header .nav-wrap { padding-inline: var(--hdr-edge); }
+}
+.site-footer .foot-main { padding-left: var(--edge); padding-right: max(var(--edge), var(--fab-gutter)); }
+.site-footer .foot-lower { margin-left: var(--edge); margin-right: max(var(--edge), var(--fab-gutter)); }
+.site-footer .foot-bottom .inner { padding-left: var(--edge); padding-right: max(var(--edge), var(--fab-gutter)); }
+@media (max-width: 1100px) {
+  /* the copyright line is centred here, so it gets the same room on both sides */
+  .site-footer .foot-bottom .fb-legal { padding-left: max(var(--edge), var(--fab-gutter)); }
+}
+
+/* ---------- header spacing (PRL structure), desktop row from 1440px ----------
+   Three groups: logo | tabs | actions, on one row with the page's own side space (--edge), so the logo and the
+   last button line up with the page content. Tabs sit close together (small even gap; padding kept for the
+   hover pill); actions have their own even gap; free space is split equally between logo→tabs and tabs→actions.
+   Below 1440px the full row would need less side space than the page uses, so the header shows the compact
+   layout (logo, search, theme, Get started, menu) instead. */
+@media (min-width: 1440px) {
+  .site-header {
+    --hdr-pad: clamp(8px, calc(8px + (100vw - 1440px) * .01), 12px);
+    --hdr-tab-gap: clamp(12px, calc(12px + (100vw - 1440px) * .05), 36px);
+    --hdr-act-gap: clamp(12px, calc(12px + (100vw - 1440px) * .01), 16px);
+  }
+  .site-header .nav-wrap { justify-content: space-between; gap: 16px; }
+  .site-header .nav { flex: 0 1 auto; justify-content: flex-start; margin: 0; gap: var(--hdr-tab-gap); }
+  .site-header .nav-link { padding-inline: var(--hdr-pad); }
+  .site-header .nav-link::after { left: var(--hdr-pad); right: var(--hdr-pad); }
+  .site-header .nav-actions { flex: 0 0 auto; margin-left: 0; gap: var(--hdr-act-gap); }
+}
+
+/* ---------- header side space ----------
+   Narrower than the page edge so the header row has room: 16px on phones, up to 32px on desktop; on very wide
+   screens the row is held to 1752px so it does not stretch edge to edge. */
+.site-header .nav-wrap { padding-inline: max(clamp(16px, 3vw, 32px), calc((100% - 1752px) / 2)); }

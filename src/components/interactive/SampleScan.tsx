@@ -3,7 +3,6 @@
 import { toTitleCase } from "@/lib/text";
 import { useState } from "react";
 import { Loader2, ScanLine } from "lucide-react";
-import { SITE } from "@/content/site";
 
 const PERSONAS = {
   Realtor: { name: "Priya Shah", title: "Sales Manager", company: "Sample Realty", phone: "+91 98xxx xxx10", email: "priya@example.com", address: "Andheri East, Mumbai" },
@@ -38,11 +37,11 @@ export function SampleScan() {
         <div className="relative overflow-hidden rounded-xl border border-ink-100 bg-gradient-to-br from-surface to-ink-50 p-6 shadow">
           <p className="text-lg font-semibold">{p.name}</p><p className="text-sm text-ink-500">{p.title} · {p.company}</p>
           <div className="mt-4 space-y-1 text-sm text-ink-700"><p>{p.phone}</p><p>{p.email}</p><p>{p.address}</p></div>
-          {state === "scanning" && <span className="absolute inset-x-0 top-1/2 h-0.5 animate-pulse bg-brand-600" aria-hidden />}
+          {state === "scanning" && <span className="absolute inset-x-0 top-1/2 h-0.5 bg-brand-600" aria-hidden />}
         </div>
         <div aria-live="polite">
           {state === "idle" && <button type="button" onClick={run} className="btn-primary w-full"><ScanLine className="size-4" aria-hidden />Scan With AI</button>}
-          {state === "scanning" && <p className="flex items-center gap-2 text-sm text-ink-500"><Loader2 className="size-4 animate-spin" aria-hidden />Reading the card…</p>}
+          {state === "scanning" && <p className="flex items-center gap-2 text-sm text-ink-500"><Loader2 className="size-4" aria-hidden />Reading the card…</p>}
           {state === "done" && (
             <div>
               <p className="mb-3 text-sm font-semibold">Review before saving</p>
@@ -51,7 +50,6 @@ export function SampleScan() {
                   <li key={f} className="flex justify-between gap-2 rounded-lg border border-ink-100 px-3 py-2"><span className="capitalize text-ink-500">{f}</span><span className="text-right font-medium">{p[f]}</span></li>
                 ))}
               </ul>
-              <a href={SITE.signUp} className="btn-primary mt-4 w-full">Scan Your Own Cards Free</a>
             </div>
           )}
         </div>

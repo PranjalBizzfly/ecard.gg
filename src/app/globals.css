@@ -78,8 +78,14 @@ body { background: var(--color-page); color: var(--color-ink-900); overflow-x: c
 /* Dark sections keep light text readable regardless of theme. */
 .bg-night { color-scheme: dark; }
 
-/* Page width and side gutters match the reference site: max 1568px; 20px gutters, 32px from 640px. */
-@utility container-x { margin-inline: auto; width: 100%; max-width: 98rem; padding-inline: 1.25rem; @media (min-width: 640px) { padding-inline: 2rem; } }
+/* Side space for the whole site: 20px on phones, growing with the screen to 80px. Every content container uses it. */
+:root {
+  --side: clamp(20px, 5vw, 80px);
+  /* Where content starts and ends on every page: the side space, inside the 98rem (1568px) content width.
+     Full-width bars (header, footer, landing sections) pad by this so they line up with centred containers. */
+  --edge: max(var(--side), calc((100% - 98rem) / 2 + var(--side)));
+}
+@utility container-x { margin-inline: auto; width: 100%; max-width: 98rem; padding-inline: var(--side); }
 /* Buttons / eyebrow / card — reference spec §3 (eCard tokens). */
 @utility btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .75rem 1.2rem; border-radius: .875rem;
@@ -116,7 +122,6 @@ body { background: var(--color-page); color: var(--color-ink-900); overflow-x: c
   border: 1px solid var(--color-ink-100); background: var(--color-surface);
   font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; line-height: 1.4; color: var(--brand-strong, var(--color-brand-700));
   &::before { content: ""; width: .4rem; height: .4rem; border-radius: 999px; background: var(--color-brand-600); flex-shrink: 0; }
-  @media (prefers-reduced-motion: no-preference) { &::before { animation: pulse-dot 2.4s infinite; } }
 }
 @utility card-surface {
   border-radius: 1.5rem; border: 1px solid var(--color-ink-100); background: var(--color-surface);
@@ -131,7 +136,7 @@ body { background: var(--color-page); color: var(--color-ink-900); overflow-x: c
   .site-footer { --night: var(--color-night); --foot-accent: var(--color-brand-700); background: var(--ft-bg); color: var(--ft-mute); border-top: 1px solid var(--ft-line); margin-top: 6rem; position: relative; }
   .foot-tab { display: flex; justify-content: center; margin-top: -1px; }
   .foot-tab span { color: #fff; font: italic 700 .95rem/1.3 var(--font-brand); text-align: center; background: linear-gradient(90deg, var(--color-brand-600), var(--color-brand-800), var(--color-brand-600)); border-radius: 0 0 22px 22px; display: inline-flex; align-items: center; gap: 10px; padding: 11px 36px; box-shadow: 0 10px 30px #3202b866; }
-  .foot-main { width: 100%; padding: 56px max(clamp(16px, 4vw, 32px), 3.5vw) 52px; display: grid; gap: 40px; }
+  .foot-main { width: 100%; padding: 56px max(var(--side), 3.5vw) 52px; display: grid; gap: 40px; }
   .foot-label { color: var(--ft-strong); letter-spacing: .12em; text-transform: uppercase; margin: 24px 0 10px; font-size: .72rem; font-weight: 700; }
   .foot-feats { display: grid; gap: 10px; margin: 28px 0 0; padding: 0; list-style: none; }
   .fcard { display: flex; align-items: center; gap: 12px; padding: 11px 13px; background: var(--ft-card); border: 1px solid var(--ft-line); border-radius: 14px; transition: border-color .2s, background .2s, transform .2s; }
@@ -152,15 +157,15 @@ body { background: var(--color-page); color: var(--color-ink-900); overflow-x: c
   .foot-col a.foot-more:hover { border-color: var(--foot-accent); color: #fff; background: var(--color-brand-600); padding-left: 13px; }
   .foot-brand > .foot-col, .foot-cta > .foot-col { margin-top: 36px; }
   .foot-flow { columns: 2; column-gap: 28px; }
-  .foot-lower { margin: 0 max(clamp(16px, 4vw, 32px), 3.5vw); padding: 48px 0 20px; border-top: 1px solid var(--ft-line); columns: 2; column-gap: 28px; }
+  .foot-lower { margin: 0 max(var(--side), 3.5vw); padding: 48px 0 20px; border-top: 1px solid var(--ft-line); columns: 2; column-gap: 28px; }
   .foot-lower > .foot-col { break-inside: avoid; margin-bottom: 36px; }
   @media (min-width: 768px) { .foot-lower { columns: 3; } }
   @media (min-width: 1280px) { .foot-lower { columns: 5; column-gap: 40px; } }
   /* Right gutter so the fixed Offers / scroll stack (ScrollButtons.tsx) never sits over footer links. */
   .site-footer { --fab-gutter: calc(clamp(12px, 2.5vw, 32px) + 58px); }
   @media (max-width: 480px) { .site-footer { --fab-gutter: 64px; } }
-  .foot-main { padding-right: max(clamp(16px, 4vw, 32px), 3.5vw, var(--fab-gutter)); }
-  .foot-lower { margin-right: max(clamp(16px, 4vw, 32px), 3.5vw, var(--fab-gutter)); }
+  .foot-main { padding-right: max(var(--side), 3.5vw, var(--fab-gutter)); }
+  .foot-lower { margin-right: max(var(--side), 3.5vw, var(--fab-gutter)); }
   .foot-flow > .foot-col { break-inside: avoid; margin-bottom: 36px; }
   .foot-points { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
   .foot-points li { display: flex; align-items: center; gap: 10px; color: var(--ft-text); background: var(--ft-card); border: 1px solid var(--ft-line); border-radius: 12px; padding: 11px 13px; font-size: .84rem; font-weight: 600; line-height: 1.35; }
@@ -171,8 +176,8 @@ body { background: var(--color-page); color: var(--color-ink-900); overflow-x: c
   .foot-col a.foot-pill:hover { border-color: var(--foot-accent); padding-left: 16px; }
   .foot-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-mint-600); box-shadow: 0 0 0 4px #0f9d7733; }
   .foot-bottom { background: var(--ft-bar); border-top: 1px solid var(--ft-line); }
-  .foot-bottom .inner { width: 100%; padding: 18px max(clamp(16px, 4vw, 32px), 3.5vw); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 28px; font-size: .84rem; }
-  .foot-bottom .inner { padding-right: max(clamp(16px, 4vw, 32px), 3.5vw, var(--fab-gutter)); }
+  .foot-bottom .inner { width: 100%; padding: 18px max(var(--side), 3.5vw); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 28px; font-size: .84rem; }
+  .foot-bottom .inner { padding-right: max(var(--side), 3.5vw, var(--fab-gutter)); }
   .foot-bottom a { color: var(--ft-mute); }
   .foot-bottom a:hover { color: var(--ft-strong); }
   .fb-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
@@ -185,7 +190,7 @@ body { background: var(--color-page); color: var(--color-ink-900); overflow-x: c
   .foot-credit a { color: var(--foot-accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   .foot-credit a:hover { color: var(--ft-strong); }
   .foot-bottom .fb-legal { justify-content: center; text-align: center; gap: 6px 14px; color: var(--ft-mute); border-top: 1px solid var(--ft-line); font-size: .8rem; }
-  .foot-bottom .fb-legal { padding-left: max(clamp(16px, 4vw, 32px), 3.5vw, var(--fab-gutter)); } /* keep the centred line centred */
+  .foot-bottom .fb-legal { padding-left: max(var(--side), 3.5vw, var(--fab-gutter)); } /* keep the centred line centred */
   .foot-credit { color: var(--ft-text); font-weight: 600; }
 
   @media (min-width: 640px) { .foot-feats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -194,9 +199,6 @@ body { background: var(--color-page); color: var(--color-ink-900); overflow-x: c
   .site-footer { overflow-x: clip; }
   .foot-main > * { min-width: 0; }
   .foot-col a { overflow-wrap: anywhere; }
-  /* Balanced mode (≥1280px, set by FooterColumns): four explicit middle columns. */
-  .foot-flow.balanced { columns: auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 28px; align-items: start; }
-  .foot-flow.balanced .foot-col { margin-bottom: 36px; }
   /* Wide screens: the middle is a grid of equal rows; a lone group in the last row
      spreads across all four columns so no column is left empty. */
   @media (min-width: 1280px) {
@@ -226,6 +228,6 @@ body { background: var(--color-page); color: var(--color-ink-900); overflow-x: c
 /* Heading typing animation (components/TypingHeadings.tsx) */
 .tw-ch { opacity: 0; animation: tw-in 1ms linear forwards; }
 @keyframes tw-in { to { opacity: 1; } }
-.tw-typing::after { content: ""; display: inline-block; width: 0.08em; height: 0.9em; margin-left: 0.06em; vertical-align: -0.08em; background: var(--color-brand-600); animation: tw-caret 0.7s steps(1) infinite; }
+.tw-typing::after { content: ""; display: inline-block; width: 0.08em; height: 0.9em; margin-left: 0.06em; vertical-align: -0.08em; background: var(--color-brand-600); }
 @keyframes tw-caret { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tw-ch { opacity: 1; animation: none; } }

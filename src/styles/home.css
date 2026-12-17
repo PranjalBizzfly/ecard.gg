@@ -170,9 +170,7 @@
   @media (max-width: 360px) { .hm-hr-title { font-size: 2.15rem; } .hm-title { font-size: 1.75rem; } }
 
   @media (prefers-reduced-motion: no-preference) {
-    .hm-accent { animation: hm-sheen 7s linear infinite; }
     @keyframes hm-sheen { to { background-position: -250% 0; } }
-    .hm-cta-shape { animation: hm-float 7s ease-in-out infinite; }
     .hm-cta-shape.b { animation-delay: -3.5s; }
     @keyframes hm-float { 50% { transform: translateY(-14px) rotate(6deg); } }
   }
@@ -187,6 +185,7 @@
 
   /* One 9s loop drives every piece; each element's keyframes cover its slice of the story.
      0–10% card lands · 10–32% beam reads · 32–52% fields fly + fill · 56% saved · 64–92% follow-ups · 92–100% reset */
+  /* The scan story plays once (iteration .9) and rests on its finished frame: contact filled and saved. */
   .hs { --hs-t: 9s; --hs-ease: cubic-bezier(.2, .8, .2, 1); --hs-line: color-mix(in srgb, var(--color-brand-600) 26%, transparent);
     position: relative; width: 100%; max-width: 620px; margin-inline: auto; }
   .hs-stage { position: relative; aspect-ratio: 6 / 5; }
@@ -197,7 +196,7 @@
   /* 1 · Scan frame + paper card (paper sits straight inside the frame so the corners line up) */
   .hs-scan { position: absolute; left: 0; top: 16%; width: 50%; aspect-ratio: 1.7; }
   .hs-corner { position: absolute; width: 16%; aspect-ratio: 1; border: 3px solid var(--color-brand-600); z-index: 2;
-    animation: hs-lock var(--hs-t) var(--hs-ease) infinite; }
+    animation: hs-lock var(--hs-t) var(--hs-ease) .9 both; }
   .hs-corner.tl { left: -6%; top: -9%; border-right: 0; border-bottom: 0; border-top-left-radius: .8rem; --dx: -8px; --dy: -8px; }
   .hs-corner.tr { right: -6%; top: -9%; border-left: 0; border-bottom: 0; border-top-right-radius: .8rem; --dx: 8px; --dy: -8px; }
   .hs-corner.bl { left: -6%; bottom: -9%; border-right: 0; border-top: 0; border-bottom-left-radius: .8rem; --dx: -8px; --dy: 8px; }
@@ -212,7 +211,7 @@
     background: linear-gradient(155deg, #ffffff 0%, #f7f3ff 60%, #ece4ff 100%);
     box-shadow: 0 1px 0 #fff inset, 0 30px 60px -24px rgb(20 0 60 / .6), 0 0 0 1px rgb(255 255 255 / .6);
     backface-visibility: hidden; transform-origin: 30% 120%;
-    display: flex; flex-direction: column; animation: hs-paper var(--hs-t) var(--hs-ease) infinite; }
+    display: flex; flex-direction: column; animation: hs-paper var(--hs-t) var(--hs-ease) .9 both; }
   @keyframes hs-paper {
     0% { opacity: 0; transform: translate(-6%, -55%) rotate(-16deg); }
     9%, 34% { opacity: 1; transform: none; }
@@ -232,18 +231,19 @@
   .hs-beam { position: absolute; left: 0; right: 0; top: 0; height: 30%; pointer-events: none; opacity: 0;
     background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--color-brand-400) 35%, transparent));
     border-bottom: 2px solid var(--color-brand-600); box-shadow: 0 6px 16px -2px var(--color-brand-600);
-    animation: hs-beam var(--hs-t) ease-in-out infinite; }
-  @keyframes hs-beam { 0%, 11% { top: -30%; opacity: 0; } 13% { opacity: 1; } 22% { top: 100%; } 31% { top: -30%; opacity: 1; } 33%, 100% { top: -30%; opacity: 0; } }
+    animation: hs-beam var(--hs-t) ease-in-out .9 both; }
+  /* Moves with translate (own height = 30% of the card), so the sweep never triggers layout. */
+  @keyframes hs-beam { 0%, 11% { translate: 0 -100%; opacity: 0; } 13% { opacity: 1; } 22% { translate: 0 333%; } 31% { translate: 0 -100%; opacity: 1; } 33%, 100% { translate: 0 -100%; opacity: 0; } }
 
   .hs-scan-label { position: absolute; left: 50%; top: calc(100% + 1rem); translate: -50% 0; display: inline-flex; align-items: center; gap: .35rem; white-space: nowrap;
-    font-size: .7rem; font-weight: 700; color: var(--color-brand-400); animation: hs-label var(--hs-t) linear infinite; }
+    font-size: .7rem; font-weight: 700; color: var(--color-brand-400); animation: hs-label var(--hs-t) linear .9 both; }
   .hs-scan-label i { font-style: normal; }
   @keyframes hs-label { 0%, 9% { opacity: 0; } 12%, 32% { opacity: 1; } 36%, 100% { opacity: 0; } }
 
   /* 2 · Fields in flight: chips travel from the card to their row in the panel */
   .hs-fly { position: absolute; z-index: 3; padding: .3rem .6rem; border-radius: 99px; font-size: .68rem; font-weight: 700; white-space: nowrap; color: #fff;
     background: linear-gradient(135deg, var(--color-brand-600), var(--color-brand-800)); box-shadow: 0 10px 24px -8px var(--color-brand-600);
-    opacity: 0; animation: hs-fly var(--hs-t) cubic-bezier(.6, 0, .3, 1) infinite; animation-delay: calc(var(--i) * .22s); }
+    opacity: 0; animation: hs-fly var(--hs-t) cubic-bezier(.6, 0, .3, 1) .9 both; animation-delay: calc(var(--i) * .22s); }
   @keyframes hs-fly {
     0%, 33% { opacity: 0; left: 12%; top: calc(36% + var(--i) * 7%); scale: .8; }
     36% { opacity: 1; scale: 1; }
@@ -254,28 +254,28 @@
   /* 3 · Contact panel: on screen the whole time, starts as a skeleton */
   .hs-contact { position: absolute; right: 0; top: 6%; width: 47%; border-radius: 1.1rem; padding: .95rem; font-size: .75rem;
     background: color-mix(in srgb, var(--color-page) 86%, transparent); backdrop-filter: blur(16px);
-    border: 1px solid var(--hs-line); box-shadow: var(--hm-shadow); animation: hs-panel var(--hs-t) linear infinite; }
+    border: 1px solid var(--hs-line); box-shadow: var(--hm-shadow); animation: hs-panel var(--hs-t) linear .9 both; }
   @keyframes hs-panel { 0%, 44% { border-color: var(--hs-line); } 50%, 60% { border-color: var(--color-brand-600); box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-brand-600) 18%, transparent), var(--hm-shadow); } 70%, 100% { border-color: var(--hs-line); } }
   .hs-contact-head { display: flex; align-items: center; gap: .6rem; margin-bottom: .55rem; }
   .hs-contact-head > span:last-child { position: relative; min-width: 0; }
   .hs-contact-head b, .hs-contact-head small { display: block; }
-  .hs-contact-head small { opacity: .65; animation: hs-swap-out var(--hs-t) linear infinite; }
-  .hs-contact-head .hs-ready { position: absolute; left: 0; bottom: 0; color: var(--color-mint-600); opacity: 0; animation: hs-swap-in var(--hs-t) linear infinite; }
+  .hs-contact-head small { opacity: .65; animation: hs-swap-out var(--hs-t) linear .9 both; }
+  .hs-contact-head .hs-ready { position: absolute; left: 0; bottom: 0; color: var(--color-mint-600); opacity: 0; animation: hs-swap-in var(--hs-t) linear .9 both; }
   @keyframes hs-swap-out { 0%, 52% { opacity: .65; } 54%, 94% { opacity: 0; } 100% { opacity: .65; } }
   @keyframes hs-swap-in { 0%, 52% { opacity: 0; } 54%, 94% { opacity: 1; } 100% { opacity: 0; } }
   .hs-avatar { width: 2.3rem; height: 2.3rem; border-radius: 999px; display: grid; place-items: center; font-weight: 800; color: #fff; flex-shrink: 0;
-    background: linear-gradient(135deg, var(--color-brand-400), var(--color-brand-800)); animation: hs-avatar var(--hs-t) linear infinite; }
-  .hs-avatar i { font-style: normal; animation: hs-swap-in var(--hs-t) linear infinite; }
+    background: linear-gradient(135deg, var(--color-brand-400), var(--color-brand-800)); animation: hs-avatar var(--hs-t) linear .9 both; }
+  .hs-avatar i { font-style: normal; animation: hs-swap-in var(--hs-t) linear .9 both; }
   @keyframes hs-avatar { 0%, 44% { filter: grayscale(1) opacity(.45); } 48%, 94% { filter: none; } 100% { filter: grayscale(1) opacity(.45); } }
 
   .hs-contact li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .5rem; padding: .42rem .55rem; margin-top: .32rem; border-radius: .6rem;
     background: color-mix(in srgb, var(--color-brand-600) 7%, transparent); border: 1px solid color-mix(in srgb, var(--color-brand-600) 14%, transparent); }
   .hs-contact li small { grid-column: 1; opacity: .6; font-size: .63rem; }
   .hs-contact li b { grid-column: 1; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: .3rem;
-    animation: hs-fill var(--hs-t) linear infinite; animation-delay: calc(var(--i) * .22s); }
+    animation: hs-fill var(--hs-t) linear .9 both; animation-delay: calc(var(--i) * .22s); }
   .hs-contact li em { grid-column: 2; grid-row: 1 / 3; align-self: center; font-style: normal; font-weight: 800; font-size: .63rem;
     color: var(--color-mint-600); background: color-mix(in srgb, var(--color-mint-600) 14%, transparent); padding: .15rem .4rem; border-radius: 99px;
-    animation: hs-score var(--hs-t) var(--hs-ease) infinite; animation-delay: calc(var(--i) * .22s); }
+    animation: hs-score var(--hs-t) var(--hs-ease) .9 both; animation-delay: calc(var(--i) * .22s); }
   /* Skeleton shimmer until the field lands, then the real value. */
   @keyframes hs-fill {
     0%, 43% { color: transparent; background: linear-gradient(90deg, var(--hs-line), color-mix(in srgb, var(--color-brand-400) 40%, transparent), var(--hs-line)) 0 0 / 200% 100%; background-position-x: 100%; }
@@ -286,13 +286,13 @@
   @keyframes hs-score { 0%, 45% { opacity: 0; scale: .5; } 49%, 94% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: .5; } }
 
   .hs-saved { display: inline-flex; align-items: center; gap: .3rem; margin-top: .7rem; padding: .38rem .75rem; border-radius: 99px; font-weight: 800; color: #fff;
-    background: linear-gradient(135deg, var(--color-brand-600), var(--color-brand-800)); animation: hs-pop var(--hs-t) var(--hs-ease) infinite; }
+    background: linear-gradient(135deg, var(--color-brand-600), var(--color-brand-800)); animation: hs-pop var(--hs-t) var(--hs-ease) .9 both; }
   @keyframes hs-pop { 0%, 54% { opacity: 0; scale: .6; } 58%, 94% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: .9; } }
 
   /* 4 · Follow-ups */
   .hs-toast { position: absolute; display: inline-flex; align-items: center; gap: .45rem; padding: .55rem .85rem; border-radius: 99px; font-size: .75rem; font-weight: 700;
     background: var(--color-page); border: 1px solid var(--hs-line); box-shadow: 0 14px 30px -14px var(--color-brand-600);
-    color: var(--color-brand-600); opacity: 0; animation: hs-toast var(--hs-t) var(--hs-ease) infinite; }
+    color: var(--color-brand-600); opacity: 0; animation: hs-toast var(--hs-t) var(--hs-ease) .9 both; }
   .hs-toast svg { padding: .2rem; width: 1.3rem; height: 1.3rem; border-radius: 99px; color: #fff; background: var(--color-brand-600); }
   .hs-toast.t1 { left: 4%; bottom: 14%; }
   .hs-toast.t2 { left: 22%; bottom: 2%; animation-delay: .45s; }
@@ -301,11 +301,11 @@
   /* Progress: a bar fills under the four step labels in time with the loop */
   .hs-progress { position: relative; margin: 1.6rem auto 0; width: fit-content; padding: .35rem; border-radius: 99px; overflow: hidden;
     border: 1px solid var(--hs-line); background: color-mix(in srgb, var(--color-page) 70%, transparent); }
-  .hs-bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: linear-gradient(90deg, var(--color-brand-400), var(--color-brand-600));
-    animation: hs-bar var(--hs-t) linear infinite; }
-  @keyframes hs-bar { 0% { width: 0; } 92% { width: 100%; opacity: 1; } 100% { width: 100%; opacity: 0; } }
+  .hs-bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; transform-origin: left; scale: 0 1; background: linear-gradient(90deg, var(--color-brand-400), var(--color-brand-600));
+    animation: hs-bar var(--hs-t) linear .9 both; }
+  @keyframes hs-bar { 0% { scale: 0 1; } 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
   .hs-progress ol { display: flex; gap: .25rem; font-size: .68rem; font-weight: 700; }
-  .hs-progress li { padding: .3rem .75rem; border-radius: 99px; opacity: .55; animation: hs-step var(--hs-t) linear infinite; }
+  .hs-progress li { padding: .3rem .75rem; border-radius: 99px; opacity: .55; animation: hs-step var(--hs-t) linear .9 both; }
   .hs-progress li:nth-child(2) { animation-delay: calc(var(--hs-t) * .11); }
   .hs-progress li:nth-child(3) { animation-delay: calc(var(--hs-t) * .33); }
   .hs-progress li:nth-child(4) { animation-delay: calc(var(--hs-t) * .62); }

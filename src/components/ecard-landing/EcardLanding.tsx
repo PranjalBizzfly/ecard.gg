@@ -2,12 +2,11 @@
 
 import Link from "next/link";
 import { AnimatePresence, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { AI_MODELS, SITE, WA_LANGUAGES } from "@/content/site";
+import { AI_MODELS, WA_LANGUAGES } from "@/content/site";
 import { PromoPopup } from "./PromoPopup";
 import { EcardFooter, type FooterLinks } from "./EcardFooter";
-import { Scene } from "./three/SceneHost";
 import { HeroScanner } from "./HeroScanner";
 
 /* /ecard: one premium page that explains the whole product. Every capability, plan note and price comes from
@@ -15,14 +14,24 @@ import { HeroScanner } from "./HeroScanner";
    site's own sample illustrations (HeroMock, rendered on the server and passed in as `mocks`); nothing here is real customer data. */
 
 export type MockKey = "scan" | "crm" | "card" | "email" | "whatsapp" | "telegram" | "meeting" | "event" | "analytics" | "admin";
-export type Slots = { mocks: Record<MockKey, ReactNode>; pricing: ReactNode; faq: ReactNode; links: FooterLinks };
+export type Slots = { mocks: Record<MockKey, ReactNode>; pricing: ReactNode; faq: ReactNode; links: FooterLinks; footerBottom: ReactNode };
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-function Reveal({ children, delay = 0, className, style }: { children: ReactNode; delay?: number; className?: string; style?: CSSProperties }) {
+/** Entrance styles, chosen per content: rise (body copy and cards), slide (section headings), scale (data such as
+    pricing and the scan stage), fade (dense text such as the FAQ). Transform and opacity only; once per element. */
+type RevealFrom = "rise" | "left" | "scale" | "fade";
+const FROM: Record<RevealFrom, { opacity: number; x?: number; y?: number; scale?: number }> = {
+  rise: { opacity: 0, y: 24 },
+  left: { opacity: 0, x: -24 },
+  scale: { opacity: 0, scale: 0.97 },
+  fade: { opacity: 0 },
+};
+
+function Reveal({ children, delay = 0, className, style, from = "rise" }: { children: ReactNode; delay?: number; className?: string; style?: CSSProperties; from?: RevealFrom }) {
   const reduced = useReducedMotion();
   return (
-    <motion.div className={className} style={style} initial={{ opacity: 0, y: reduced ? 0 : 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0.01 : 0.7, delay: reduced ? 0 : delay, ease: EASE }}>
+    <motion.div className={className} style={style} initial={reduced ? { opacity: 0 } : FROM[from]} whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0.01 : 0.65, delay: reduced ? 0 : delay, ease: EASE }}>
       {children}
     </motion.div>
   );
@@ -113,7 +122,7 @@ const Words = ({ text, accent }: { text: string; accent?: string }) => <>{text}{
 
 function Head({ kicker, title, accent, lead, center = false }: { kicker: string; title: string; accent?: string; lead?: string; center?: boolean }) {
   return (
-    <Reveal className={`l3-head${center ? " l3-head-c" : ""}`}>
+    <Reveal from={center ? "rise" : "left"} className={`l3-head${center ? " l3-head-c" : ""}`}>
       <span className="l3-kicker"><i />{kicker}</span>
       <h2 className="l3-h2"><Words text={title} accent={accent} /></h2>
       {lead && <p className="l3-lead">{lead}</p>}
@@ -124,15 +133,8 @@ function Head({ kicker, title, accent, lead, center = false }: { kicker: string;
 /* ================================================================ 1. HERO */
 
 function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const onMove = (e: PointerEvent<HTMLElement>) => {
-    if (e.pointerType !== "mouse" || !ref.current) return;
-    const r = ref.current.getBoundingClientRect();
-    ref.current.style.setProperty("--mx", String(((e.clientX - r.left) / r.width - 0.5) * 2));
-    ref.current.style.setProperty("--my", String(((e.clientY - r.top) / r.height - 0.5) * 2));
-  };
   return (
-    <section className="l3-hero" data-section="home" id="top" ref={ref} onPointerMove={onMove}>
+    <section className="l3-hero" data-section="home" id="top">
       {/* AI visiting-card scanner (replaces the 3D globe here; the globe still appears further down the page) */}
       <HeroScanner />
       <div className="l3-hero-shade" aria-hidden="true" />
@@ -147,7 +149,6 @@ function Hero() {
             </p>
           </Reveal>
           <Reveal delay={0.18} className="l3-actions">
-            <Btn lg href={SITE.signUp}>Start Free</Btn>
             <Btn lg kind="ghost" onClick={() => scrollToId("showcase")}>Explore The Platform</Btn>
           </Reveal>
           <Reveal delay={0.24}>
@@ -233,7 +234,7 @@ function ScanDemo() {
       <div className="lpx-container">
         <Head kicker="Interactive scan demo" title="Pick a model and scan a card." accent="Watch the contact build itself." lead="This is how an eCard scan works: snap the front and back, the AI model you choose reads every field, and nothing is saved until you review it." />
         <div className="l3-disc-grid">
-          <Reveal className="l3-disc-globe">
+          <Reveal from="scale" className="l3-disc-globe">
             <div className="l3-scene l3-disc-scene ek-scanstage" data-phase={phase} aria-hidden="true">
               <div className="ek-vcard">
                 <div className="ek-vcard-top"><span className="ek-vcard-logo">ET</span><span><b>Example Traders</b><small>Sample company</small></span></div>
@@ -281,7 +282,6 @@ function ScanDemo() {
               </ul>
               <p className="l3-note">Illustrative. Sample data, not a real person. Real fields come from your own cards when you scan them with {model}.</p>
             </div>
-            <div className="l3-cta-row"><Btn href={SITE.signUp}>Scan Your First Card</Btn></div>
           </div>
         </div>
       </div>
@@ -317,16 +317,13 @@ function StageViewBox({ v, mocks }: { v: StageView; mocks: Slots["mocks"] }) {
 }
 
 function Engine({ openFeature, mocks }: { openFeature: (k: string) => void; mocks: Slots["mocks"] }) {
-  const stage = useRef(0);
   const [cur, setCur] = useState(0);
   const arts = useRef<(HTMLElement | null)[]>([]);
   useEffect(() => {
     const io = new IntersectionObserver(
       (es) => es.forEach((e) => {
         if (e.isIntersecting) {
-          const i = Number((e.target as HTMLElement).dataset.i);
-          stage.current = i;
-          setCur(i);
+          setCur(Number((e.target as HTMLElement).dataset.i));
         }
       }),
       { rootMargin: "-42% 0px -42% 0px" },
@@ -340,7 +337,17 @@ function Engine({ openFeature, mocks }: { openFeature: (k: string) => void; mock
         <Head kicker="How the engine works" title="From a paper card to" accent="a clean, checked contact." lead="Every scan flows through four stages. Scroll to watch the engine change as the card moves through it." />
         <div className="l3-engine-grid">
           <div className="l3-engine-sticky">
-            <Scene kind="core" stage={stage} className="l3-engine-scene" />
+            {/* Current stage: cross-fades as the card moves through the engine, with a step progress bar. */}
+            <div className="l3-engine-scene l3-stagecard" aria-hidden="true">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div key={cur} className="l3-stagecard-in" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.35, ease: EASE }}>
+                  <span className="l3-stagecard-n">Stage 0{cur + 1} of 0{STAGES.length}</span>
+                  <span className="l3-stagecard-ico"><Icon d={STAGES[cur].icon} size={34} /></span>
+                  <b>{STAGES[cur].name}</b>
+                </motion.div>
+              </AnimatePresence>
+              <div className="l3-stagecard-bar"><motion.i animate={{ width: `${((cur + 1) / STAGES.length) * 100}%` }} transition={{ duration: 0.6, ease: EASE }} /></div>
+            </div>
             <ol className="l3-rail" aria-label="Engine stages">
               {STAGES.map((s, i) => <li key={s.key} data-on={i === cur}><i />{s.name}</li>)}
             </ol>
@@ -400,13 +407,6 @@ function TabView({ t, mocks }: { t: (typeof TABS)[number]; mocks: Slots["mocks"]
 
 function Showcase({ tab, setTab, mocks }: { tab: string; setTab: (k: string) => void; mocks: Slots["mocks"] }) {
   const t = TABS.find((x) => x.key === tab) ?? TABS[0];
-  const tilt = useRef<HTMLDivElement>(null);
-  const onMove = (e: PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== "mouse" || !tilt.current) return;
-    const r = tilt.current.getBoundingClientRect();
-    tilt.current.style.setProperty("--ry", `${((e.clientX - r.left) / r.width - 0.5) * 7}deg`);
-    tilt.current.style.setProperty("--rx", `${-((e.clientY - r.top) / r.height - 0.5) * 5}deg`);
-  };
   const onKey = (e: KeyboardEvent) => {
     const i = TABS.findIndex((x) => x.key === tab);
     const n = e.key === "ArrowDown" || e.key === "ArrowRight" ? i + 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? i - 1 : null;
@@ -429,7 +429,7 @@ function Showcase({ tab, setTab, mocks }: { tab: string; setTab: (k: string) => 
               </button>
             ))}
           </div>
-          <div className="l3-show-stage" id="l3-tabpanel" role="tabpanel" aria-labelledby={`l3-tab-${t.key}`} ref={tilt} onPointerMove={onMove} onPointerLeave={() => { tilt.current?.style.setProperty("--ry", "0deg"); tilt.current?.style.setProperty("--rx", "0deg"); }}>
+          <div className="l3-show-stage" id="l3-tabpanel" role="tabpanel" aria-labelledby={`l3-tab-${t.key}`}>
             <div className="l3-show-glow" aria-hidden="true" />
             <AnimatePresence mode="wait">
               <motion.div key={t.key} className="l3-show-card" initial={{ opacity: 0, y: 18, scale: 0.985 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.35, ease: EASE }}>
@@ -445,7 +445,6 @@ function Showcase({ tab, setTab, mocks }: { tab: string; setTab: (k: string) => 
           </div>
         </div>
         <div className="l3-cta-row l3-cta-c">
-          <Btn href={SITE.signUp}>Try eCard Free</Btn>
           <Btn kind="ghost" href="/product/platform-overview">See The Platform Overview</Btn>
         </div>
       </div>
@@ -465,23 +464,24 @@ const HUB = [
 ];
 
 function Integrations() {
-  const labels = useRef<(HTMLElement | null)[]>([]);
+  const reduced = useReducedMotion();
   return (
     <section className="l3-sec l3-integ" data-section="integrations" id="integrations">
       <div className="lpx-container">
         <Head kicker="Integrations" title="One hub for every" accent="capture, sync and follow-up." lead="eCard captures cards from where you are, reads them with the AI you choose and sends the follow-up through the tools you already use." />
       </div>
-      <Scene kind="hub" labels={labels} className="l3-hub-scene">
-        <div className="l3-hub-labels" aria-hidden="true">
-          {HUB.map((h, i) => (
-            <span key={h.name} className="l3-hub-label" ref={(el) => { labels.current[i] = el; }}>
-              <Icon d={h.icon} size={15} />
-              {h.name}
-            </span>
-          ))}
-        </div>
-        <div className="l3-hub-core" aria-hidden="true">ECARD</div>
-      </Scene>
+      {/* Static hub: eCard in the middle, its tools around it. Each tool fades in once, in order. */}
+      <div className="l3-hub-scene l3-hub-board" aria-hidden="true">
+        {HUB.map((h, i) => (
+          <motion.span key={h.name} className="l3-hub-label" data-slot={i}
+            initial={{ opacity: 0, x: reduced ? 0 : i % 2 ? 18 : -18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: reduced ? 0.01 : 0.55, delay: reduced ? 0 : 0.1 + Math.floor(i / 2) * 0.09, ease: EASE }}>
+            <Icon d={h.icon} size={15} />
+            {h.name}
+          </motion.span>
+        ))}
+        <div className="l3-hub-core">ECARD</div>
+      </div>
       <div className="lpx-container">
         <ul className="l3-hub-list">
           {HUB.map((h) => (
@@ -499,11 +499,58 @@ function Integrations() {
 
 /* ============================================== 6. STEP-BY-STEP WORKFLOW (pinned) */
 
-const FLOW: { n: string; icon: string; body: string; mock: MockKey }[] = [
-  { n: "Scan", icon: P.scan, body: "Snap a card in any phone browser or Telegram. The AI reads it and you review each field before saving.", mock: "scan" },
-  { n: "Remember", icon: P.mic, body: "Note where you met and who introduced you, add voice notes and get a searchable AI summary.", mock: "meeting" },
-  { n: "Follow Up", icon: P.send, body: "Send an intro from your own mailbox or a WhatsApp message in English, Hindi or Marathi, with your digital card.", mock: "email" },
-  { n: "Track", icon: P.chart, body: "See who opened your card, PDFs and WhatsApp links, so you know who to call next.", mock: "analytics" },
+/** How each step's screen enters (transform/opacity only); the screen's own parts animate in CSS by data-step. */
+const STEP_IN = {
+  scan: { initial: { opacity: 0, rotateY: -16, rotateX: 6, scale: 0.96 }, exit: { opacity: 0, rotateY: 10, scale: 0.97 } },
+  remember: { initial: { opacity: 0, y: 46, scale: 0.97 }, exit: { opacity: 0, y: -24, scale: 0.98 } },
+  follow: { initial: { opacity: 0, x: 90, rotateY: 22 }, exit: { opacity: 0, x: -48, rotateY: -10 } },
+  track: { initial: { opacity: 0, y: 44, rotateX: 26, scale: 0.94 }, exit: { opacity: 0, y: -18, rotateX: -8, scale: 0.98 } },
+} as const;
+const STILL = { initial: { opacity: 0 }, exit: { opacity: 0 } };
+
+/** The step's app screen: enters with its own 3D move and tilts toward the mouse while hovered. */
+function HowStage({ step, children }: { step: keyof typeof STEP_IN; children: ReactNode }) {
+  const reduced = useReducedMotion();
+  const el = useRef<HTMLDivElement>(null);
+  const move = (e: PointerEvent<HTMLDivElement>) => {
+    if (reduced || e.pointerType !== "mouse" || !el.current) return;
+    const r = el.current.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    const k = step === "track" ? 1.5 : 1; // the analytics dashboard floats a little more freely
+    el.current.style.setProperty("--ry", `${(x * 7 * k).toFixed(2)}deg`);
+    el.current.style.setProperty("--rx", `${(-y * 6 * k).toFixed(2)}deg`);
+  };
+  const leave = () => { el.current?.style.setProperty("--rx", "0deg"); el.current?.style.setProperty("--ry", "0deg"); };
+  /* Follow Up: "Sending in 5s" sends now, "Cancel" cancels; a second click puts the draft back. Stops the
+     click here so it does not also open the enlarge view. */
+  const sendbar = (e: MouseEvent<HTMLDivElement>) => {
+    const t = e.target as HTMLElement;
+    const screen = t.closest<HTMLElement>(".l3-how-screen[data-step=follow]");
+    const act = t.closest(".hx-sendbar em") ? "cancel" : t.closest(".hx-sendbar") ? "sent" : null;
+    if (!screen || !act) return;
+    e.stopPropagation();
+    screen.dataset.send = screen.dataset.send ? "" : act;
+  };
+  const v = reduced ? STILL : STEP_IN[step];
+  return (
+    <div className="l3-how-stage" data-step={step} ref={el} onPointerMove={move} onPointerLeave={leave} onClickCapture={sendbar}>
+      <div className="l3-how-tilt">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div key={step} className="l3-how-screen" data-step={step} initial={v.initial} animate={{ opacity: 1, x: 0, y: 0, rotateX: 0, rotateY: 0, scale: 1 }} exit={v.exit}
+            transition={{ duration: reduced ? 0.15 : 0.6, ease: EASE }}>
+            {children}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
+
+const FLOW: { n: string; icon: string; body: string; mock: MockKey; step: keyof typeof STEP_IN }[] = [
+  { n: "Scan", icon: P.scan, body: "Snap a card in any phone browser or Telegram. The AI reads it and you review each field before saving.", mock: "scan", step: "scan" },
+  { n: "Remember", icon: P.mic, body: "Note where you met and who introduced you, add voice notes and get a searchable AI summary.", mock: "meeting", step: "remember" },
+  { n: "Follow Up", icon: P.send, body: "Send an intro from your own mailbox or a WhatsApp message in English, Hindi or Marathi, with your digital card.", mock: "email", step: "follow" },
+  { n: "Track", icon: P.chart, body: "See who opened your card, PDFs and WhatsApp links, so you know who to call next.", mock: "analytics", step: "track" },
 ];
 
 function HowItWorks({ mocks }: { mocks: Slots["mocks"] }) {
@@ -511,7 +558,6 @@ function HowItWorks({ mocks }: { mocks: Slots["mocks"] }) {
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const [s, setS] = useState(0);
   useMotionValueEvent(p, "change", (v) => setS(v < 0.26 ? 0 : v < 0.51 ? 1 : v < 0.76 ? 2 : 3));
-  const x = useTransform(p, [0, 0.2, 0.3, 0.46, 0.55, 0.71, 0.8, 1], [-225, -225, -75, -75, 75, 75, 225, 225]);
   const bar = useTransform(p, [0, 1], ["0%", "100%"]);
   const hue = useTransform(p, [0, 0.33, 0.66, 1], ["rgb(128 24 247 / .18)", "rgb(240 171 252 / .14)", "rgb(50 2 184 / .2)", "rgb(49 196 113 / .14)"]);
   const f = FLOW[s];
@@ -519,7 +565,6 @@ function HowItWorks({ mocks }: { mocks: Slots["mocks"] }) {
     <section className="l3-how" data-section="workflow" id="how-it-works" ref={ref}>
       <div className="l3-how-pin">
         <motion.div className="l3-how-bg" style={{ background: hue }} aria-hidden="true" />
-        <span className="l3-how-ghost" aria-hidden="true">{f.n}</span>
         <div className="lpx-container l3-how-in">
           <div className="l3-how-copy">
             <span className="l3-kicker"><i />How eCard works</span>
@@ -532,25 +577,12 @@ function HowItWorks({ mocks }: { mocks: Slots["mocks"] }) {
             <AnimatePresence mode="wait">
               <motion.p key={s} className="l3-how-body" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.3 }}>{f.body}</motion.p>
             </AnimatePresence>
-            <div className="l3-cta-row"><Btn href={SITE.signUp}>Create Your Free Workspace</Btn></div>
           </div>
           <div className="l3-how-visual">
-            <div className="l3-track-wrap" aria-hidden="true">
-              <div className="l3-track">
-                {FLOW.map((_, i) => <span key={i} className="l3-plat" data-on={i <= s} style={{ transform: `translate3d(${i * 150 - 225}px,0,0)` }}><i /></span>)}
-                <span className="l3-beam" />
-                <motion.div className="l3-leadcard" style={{ x }}>
-                  <span className="l3-av"><Icon d={P.card} size={15} /></span>
-                  <span><b>Card</b><small>{f.n}</small></span>
-                </motion.div>
-              </div>
-            </div>
             <div className="l3-how-shot ek-how-shot">
-              <AnimatePresence mode="wait">
-                <motion.div key={f.mock + s} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
-                  <Shot m={mocks[f.mock]} alt={`eCard ${f.n} step (sample illustration)`} />
-                </motion.div>
-              </AnimatePresence>
+              <HowStage step={f.step}>
+                <Shot m={mocks[f.mock]} alt={`eCard ${f.n} step (sample illustration)`} />
+              </HowStage>
             </div>
             <div className="l3-prog"><motion.i style={{ width: bar }} /></div>
           </div>
@@ -612,7 +644,6 @@ function Compare() {
             </div>
           </div>
         </Reveal>
-        <div className="l3-cta-row l3-cta-c"><Btn href={SITE.signUp}>Stop Typing Cards In</Btn></div>
       </div>
     </section>
   );
@@ -628,19 +659,19 @@ const AUDIENCE = [
   { icon: P.rocket, name: "Startup founders", body: "Start on the Free plan with 5 users and 50 scans a month, then follow up with every investor and customer you meet.", href: "/solutions/startup-founders" },
 ];
 
-function Tilt({ children, className }: { children: ReactNode; className?: string }) {
+/** Card with subtle depth: tilts up to 4deg toward the pointer, lifts on hover (CSS) and a soft light follows the pointer. */
+function GlowCard({ children, className }: { children: ReactNode; className?: string }) {
   const el = useRef<HTMLDivElement>(null);
   const move = (e: PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== "mouse" || !el.current || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (e.pointerType !== "mouse" || !el.current) return;
     const r = el.current.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    el.current.style.setProperty("--ry", `${x * 14}deg`);
-    el.current.style.setProperty("--rx", `${-y * 14}deg`);
-    el.current.style.setProperty("--gx", `${(x + 0.5) * 100}%`);
-    el.current.style.setProperty("--gy", `${(y + 0.5) * 100}%`);
+    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    el.current.style.setProperty("--gx", `${x * 100}%`);
+    el.current.style.setProperty("--gy", `${y * 100}%`);
+    el.current.style.setProperty("--ry", `${(x - 0.5) * 8}deg`);
+    el.current.style.setProperty("--rx", `${(0.5 - y) * 8}deg`);
   };
-  const leave = () => ["--rx", "--ry"].forEach((k) => el.current?.style.setProperty(k, "0deg"));
+  const leave = () => { el.current?.style.setProperty("--rx", "0deg"); el.current?.style.setProperty("--ry", "0deg"); };
   return <div ref={el} className={className} onPointerMove={move} onPointerLeave={leave}>{children}</div>;
 }
 
@@ -652,14 +683,14 @@ function Audience() {
         <div className="l3-aud-grid">
           {AUDIENCE.map((a, i) => (
             <Reveal key={a.name} delay={i * 0.06} className="l3-aud-cell">
-              <Tilt className="l3-aud-card">
+              <GlowCard className="l3-aud-card">
                 <span className="l3-aud-no">0{i + 1}</span>
                 <span className="l3-aud-ico"><Icon d={a.icon} size={26} /></span>
                 <h3>{a.name}</h3>
                 <p>{a.body}</p>
                 <Link className="ek-more" href={a.href}>See the use case <Icon d={P.arrow} size={14} /></Link>
                 <span className="l3-aud-glow" aria-hidden="true" />
-              </Tilt>
+              </GlowCard>
             </Reveal>
           ))}
         </div>
@@ -671,21 +702,31 @@ function Audience() {
 
 /* ========================================================== 12. FINAL CTA */
 
+const FINAL_CHIPS = [
+  { cls: "l3-cf-a", icon: P.scan, label: "Card scanned" },
+  { cls: "l3-cf-b", icon: P.users, label: "Contact saved" },
+  { cls: "l3-cf-c", icon: P.send, label: "Follow-up sent" },
+];
+
 function FinalCta() {
+  const reduced = useReducedMotion();
   return (
     <section className="l3-final" data-section="final" id="get-started">
-      <Scene kind="globe" speed={0.035} distance={6.4} className="l3-final-scene" />
       <div className="l3-final-shade" aria-hidden="true" />
-      <div className="l3-chip-float l3-cf-a" aria-hidden="true"><Icon d={P.scan} size={14} /> Card scanned</div>
-      <div className="l3-chip-float l3-cf-b" aria-hidden="true"><Icon d={P.users} size={14} /> Contact saved</div>
-      <div className="l3-chip-float l3-cf-c" aria-hidden="true"><Icon d={P.send} size={14} /> Follow-up sent</div>
+      {/* The three steps of a card's journey fade up once, in order. */}
+      {FINAL_CHIPS.map((c, i) => (
+        <motion.div key={c.cls} className={`l3-chip-float ${c.cls}`} aria-hidden="true"
+          initial={{ opacity: 0, y: reduced ? 0 : 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: reduced ? 0.01 : 0.55, delay: reduced ? 0 : 0.2 + i * 0.15, ease: EASE }}>
+          <Icon d={c.icon} size={14} /> {c.label}
+        </motion.div>
+      ))}
       <div className="lpx-container l3-final-in">
         <Reveal>
           <span className="l3-kicker"><i />Get started</span>
           <h2 className="l3-h2 l3-final-h"><Words text="Turn Your Next Stack Of Cards" accent="Into Relationships." /></h2>
           <p className="l3-lead">Create a free workspace, scan your first cards and send the follow-up today.</p>
           <div className="l3-actions l3-actions-c">
-            <Btn lg href={SITE.signUp}>Start Your Free Workspace</Btn>
             <Btn lg kind="ghost" href="/contact-sales">Talk To Sales</Btn>
           </div>
         </Reveal>
@@ -713,13 +754,12 @@ function StickyCta() {
       <span className="l7-sticky-text"><span className="l7-dot" /> Start free: 50 scans a month, no card required</span>
       <div className="l7-sticky-actions">
         <button type="button" className="l7-btn l7-btn-ghost" tabIndex={show ? 0 : -1} onClick={() => scrollToId("pricing")}>Pricing</button>
-        <a className="l7-btn l7-btn-primary" tabIndex={show ? 0 : -1} href={SITE.signUp}>Get Started Free</a>
       </div>
     </div>
   );
 }
 
-export function EcardLanding({ mocks, pricing, faq, links }: Slots) {
+export function EcardLanding({ mocks, pricing, faq, links, footerBottom }: Slots) {
   const [tab, setTab] = useState("scan");
   const openFeature = (k: string) => {
     setTab(k);
@@ -750,17 +790,17 @@ export function EcardLanding({ mocks, pricing, faq, links }: Slots) {
       <section className="l3-pricing l3-sec" data-section="pricing" id="pricing">
         <div className="lpx-container">
           <Head center kicker="Pricing" title="Start free." accent="Upgrade as your network grows." lead="Prices in INR per month. Every plan includes AI scanning, the digital card, email and WhatsApp outreach, and the Telegram bot." />
-          {pricing}
+          <Reveal from="scale">{pricing}</Reveal>
           <div className="l3-cta-row l3-cta-c"><Btn href="/pricing">Compare All Plans</Btn><Btn kind="ghost" href={links.fairPrice}>Fair Price Guarantee</Btn></div>
         </div>
       </section>
       <section className="l3-faq l3-sec" data-section="faq" id="faq">
-        <div className="lpx-container ek-faq">{faq}</div>
+        <div className="lpx-container ek-faq"><Reveal from="fade">{faq}</Reveal></div>
       </section>
       <FinalCta />
       <StickyCta />
       <PromoPopup onExplore={() => scrollToId("showcase")} visual={mocks.scan} />
-      <EcardFooter links={links} />
+      <EcardFooter links={links} bottom={footerBottom} />
     </div>
   );
 }

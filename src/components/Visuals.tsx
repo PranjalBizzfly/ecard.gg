@@ -23,7 +23,7 @@ function PaperCard() {
       <p className="font-semibold text-ink-950">Priya Shah</p>
       <p className="text-xs text-ink-500">Sales Manager · Sample Realty</p>
       <div className="mt-3 space-y-1 text-[11px] text-ink-700"><p>+91 98xxx xxx10</p><p>priya@example.com</p><p>Andheri East, Mumbai</p></div>
-      <span className="absolute inset-x-0 top-1/2 h-0.5 animate-pulse bg-brand-600/70" aria-hidden />
+      <span className="absolute inset-x-0 top-1/2 h-0.5 bg-brand-600/70" aria-hidden />
     </div>
   );
 }

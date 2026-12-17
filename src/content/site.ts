@@ -13,6 +13,9 @@ export const SITE = {
   verifiedOn: "2026-11-25",
 };
 
+/** Sign-up and sign-in links appear only in the header; other places use this to leave them out. */
+export const isAccountLink = (href: string) => href.startsWith(SITE.signUp) || href.startsWith(SITE.signIn);
+
 /**
  * Social profiles shown in the footer. Official eCard profile URLs are not known, so the
  * icons are not linked. OWNER: put each real profile URL in `href`.

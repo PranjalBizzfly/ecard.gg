@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  // Hide the floating "N" dev indicator; compile and runtime errors are still shown.
+  devIndicators: false,
   // ~420 static pages: use fewer, lighter build workers so builds fit on low-memory machines.
   experimental: {
     staticGenerationMinPagesPerWorker: 150,

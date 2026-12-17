@@ -102,7 +102,7 @@ body:has([data-sticky-bottom][data-show="true"]) .offers-fab { bottom: 96px; }
 .offer .offer-valid { display: flex; align-items: center; gap: 6px; max-width: none; font-size: .76rem; font-weight: 600; opacity: .8; }
 .offer-valid svg { flex: none; width: 14px; height: 14px; }
 .offer-art { position: absolute; inset: 0; pointer-events: none; }
-.offer-art svg { position: absolute; opacity: .6; animation: offer-drift 4s ease-in-out infinite; }
+.offer-art svg { position: absolute; opacity: .6; }
 .offer-art svg:nth-child(1) { top: 20px; right: 24px; width: 20px; height: 20px; }
 .offer-art svg:nth-child(2) { top: 24px; right: 96px; width: 10px; height: 10px; animation-delay: -1.3s; }
 .offer-art svg:nth-child(3) { top: 58px; right: 64px; width: 12px; height: 12px; animation-delay: -2.6s; }
@@ -157,5 +157,5 @@ body:has([data-sticky-bottom][data-show="true"]) .offers-fab { bottom: 96px; }
 
 /* The /ecard landing footer follows the theme too. */
 html:not(.dark) .l7f { background: var(--color-surface); color: var(--color-ink-950); border-top-color: var(--color-ink-100); --f-muted: var(--color-ink-500); --f-line: var(--color-ink-100); --f-accent: var(--color-brand-700); }
-html:not(.dark) .l7f :is(.l7f-col h3, .l7f-col a:hover, .l7f-bar-links a:hover, .l7-btn-ghost) { color: var(--color-ink-950); }
+html:not(.dark) .l7f :is(.l7f-col h3, .l7f-col a:hover, .l7-btn-ghost) { color: var(--color-ink-950); }
 html:not(.dark) .l7f .l7-btn-ghost { border-color: var(--color-ink-100); background: transparent; }

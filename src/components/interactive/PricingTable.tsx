@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Check } from "lucide-react";
 import { MotionConfig, motion } from "motion/react";
-import { BASE_FEATURES, PLANS, PRICING_NOTES } from "@/content/site";
+import { BASE_FEATURES, PLANS, PRICING_NOTES, isAccountLink } from "@/content/site";
 import { currencyFor, detectCountry, money, type Source } from "@/lib/currency";
 
 /** The three plan cards; Free and Enterprise sit in the strip underneath. */
@@ -39,7 +39,7 @@ export function PricingTable() {
         <div role="radiogroup" aria-label="Billing cycle" className="inline-flex rounded-full border border-ink-100 bg-surface p-1 shadow-sm">
           {(["monthly", "yearly"] as const).map((c) => (
             <button key={c} type="button" role="radio" aria-checked={cycle === c} onClick={() => setCycle(c)}
-              className={`rounded-full px-5 py-2 text-sm font-semibold capitalize transition ${cycle === c ? "bg-night text-white" : "text-ink-500 hover:text-ink-950"}`}>
+              className={`rounded-full px-5 py-2 text-sm font-semibold capitalize transition ${cycle === c ? "bg-brand-600 text-white dark:bg-night" : "text-ink-500 hover:text-ink-950"}`}>
               {c === "monthly" ? "Monthly" : "Yearly"}{c === "yearly" && <span className="ml-2 rounded-full bg-mint-100 px-2 py-0.5 text-[11px] text-mint-600">Save ~2 Months</span>}
             </button>
           ))}
@@ -71,7 +71,7 @@ export function PricingTable() {
             <ul className="mt-5 flex-1 space-y-2 text-sm">
               {[...p.extras, ...BASE_FEATURES].map((f) => <li key={f} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-mint-600" aria-hidden />{f}</li>)}
             </ul>
-            <a href={p.id === "business" ? p.cta.href.replace("monthly", cycle) : p.cta.href} className={`mt-6 ${p.popular ? "btn-primary" : "btn-ghost"}`}>{p.cta.label}</a>
+            {!isAccountLink(p.cta.href) && <a href={p.id === "business" ? p.cta.href.replace("monthly", cycle) : p.cta.href} className={`mt-6 ${p.popular ? "btn-primary" : "btn-ghost"}`}>{p.cta.label}</a>}
           </motion.div>
         ))}
       </div>
@@ -79,7 +79,7 @@ export function PricingTable() {
         {OTHERS.map((p) => (
           <li key={p.id} className="plan-strip">
             <span><b>{p.name}</b> <b>{p.price === 0 ? money(0, currency) : "Custom Quote"}</b> <small>{p.users} users · {p.storage} · {p.scans} scans a month</small></span>
-            <a href={p.cta.href} className="btn-ghost">{p.cta.label}</a>
+            {!isAccountLink(p.cta.href) && <a href={p.cta.href} className="btn-ghost">{p.cta.label}</a>}
           </li>
         ))}
       </ul>

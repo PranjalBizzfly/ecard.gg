@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import type { Recognition } from "@/content/recognition";
 
@@ -9,24 +9,16 @@ const pad = (n: number) => String(n).padStart(2, "0");
 /** Hero carousel of the review platforms eCard tracks. They are listings, not awards. */
 export function RecognitionCarousel({ items }: { items: Recognition[] }) {
   const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
   const n = items.length;
 
-  // Moves on by itself every 6 seconds; stops on hover, focus and for reduced motion.
-  useEffect(() => {
-    if (paused || n < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => setI((x) => (x + 1) % n), 6000);
-    return () => clearInterval(t);
-  }, [paused, n]);
-
+  // Moves only when the visitor uses the controls (no auto-advance).
   if (!n) return null;
   const go = (d: number) => setI((x) => (x + d + n) % n);
   const cur = items[i];
   const side = [1, 2].slice(0, Math.max(0, n - 1)).map((k) => ({ k, p: items[(i + k) % n] }));
 
   return (
-    <div className="rc-car" role="group" aria-roledescription="carousel" aria-label="Review platforms we track"
-      onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+    <div className="rc-car" role="group" aria-roledescription="carousel" aria-label="Review platforms we track">
       <div className="rc-stage">
         <article key={cur.id} className="rc-feat" aria-live="polite">
           <span className="rc-ribbon" aria-hidden="true">Tracked</span>

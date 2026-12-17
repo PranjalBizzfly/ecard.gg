@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
 import type { PageDef } from "@/content/types";
-import { CATEGORIES, SITE, VERIFIED_FAQS } from "@/content/site";
+import { CATEGORIES, VERIFIED_FAQS } from "@/content/site";
 import { getPage, trail } from "@/content/registry";
 import { Breadcrumbs, CtaBand, FaqList, RelatedPages } from "./blocks";
 import { SectionBlock, sectionId } from "./Sections";
@@ -50,7 +50,6 @@ function HeroButtons({ page, isDeal }: { page: PageDef; isDeal: boolean }) {
         : { href: "/contact", label: "Contact" };
   return (
     <div className="ip-actions">
-      <a href={SITE.signUp} className="btn-primary">Start Free <ArrowRight className="size-4" aria-hidden /></a>
       <Link href={secondary.href} className="btn-ghost">{secondary.label}</Link>
     </div>
   );

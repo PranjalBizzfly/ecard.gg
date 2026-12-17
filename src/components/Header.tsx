@@ -14,7 +14,7 @@ import { SITE } from "@/content/site";
 import { isPlaceholder, useSiteContent, type MdLink } from "@/lib/md";
 
 /** Built-in header buttons (Master Dashboard can replace them; [] hides them all). */
-const BUILT_IN_BUTTONS: MdLink[] = [{ label: "Sign In", url: SITE.signIn, plain: true }, { label: "Start Free", url: SITE.signUp, primary: true }];
+const BUILT_IN_BUTTONS: MdLink[] = [{ label: "Sign In", url: SITE.signIn, plain: true }, { label: "Get started", url: SITE.signUp, primary: true }];
 const MdA = ({ l, className, children }: { l: MdLink; className?: string; children?: React.ReactNode }) =>
   l.url ? <a href={l.url} className={className} {...(l.new_tab && { target: "_blank", rel: "noopener noreferrer" })}>{children ?? l.label}</a> : <span className={className}>{children ?? l.label}</span>;
 
@@ -23,7 +23,7 @@ const panelId = (label: string) => `mega-${label.toLowerCase().replace(/[^a-z0-9
 
 const isCurrent = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
-/** Site header — reference spec §2: sticky blurred bar, centred inline nav with mega panels (≥1280px), pill actions, side-sheet mobile menu. */
+/** Site header — reference spec §2: sticky blurred bar, centred inline nav with mega panels (≥1440px), pill actions, side-sheet mobile menu. */
 export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
   const [open, setOpen] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
@@ -170,8 +170,8 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
           <ThemeToggle />
           {buttons.map((b) => b.primary
             ? <MdA key={b.label} l={b} className="hdr-cta hidden sm:inline-flex">{b.label} <span className="hdr-cta-ic"><ArrowRight aria-hidden /></span></MdA>
-            : <MdA key={b.label} l={b} className="hdr-login hidden xl:inline-flex" />)}
-          <button type="button" className="icon-btn xl:hidden" aria-label="Open menu" aria-expanded={mobile} onClick={() => setMobile(true)}>
+            : <MdA key={b.label} l={b} className="hdr-login hidden min-[1440px]:inline-flex" />)}
+          <button type="button" className="icon-btn min-[1440px]:hidden" aria-label="Open menu" aria-expanded={mobile} onClick={() => setMobile(true)}>
             <Menu aria-hidden />
           </button>
         </div>
@@ -179,8 +179,8 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
 
       {mobile && createPortal(
         <>
-          <div className="m-backdrop xl:hidden" onClick={() => setMobile(false)} aria-hidden />
-          <div className="m-sheet xl:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+          <div className="m-backdrop min-[1440px]:hidden" onClick={() => setMobile(false)} aria-hidden />
+          <div className="m-sheet min-[1440px]:hidden" role="dialog" aria-modal="true" aria-label="Menu">
             <div className="m-sheet-head">
               <Logo />
               <button type="button" className="icon-btn" aria-label="Close menu" onClick={() => setMobile(false)}>
@@ -219,7 +219,7 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
               <Link href="/about" className="m-group block px-3.5 py-2.75 font-bold text-ink-950">About</Link>
               <Link href="/book-a-demo" onClick={() => setMobile(false)} className="m-group block px-3.5 py-2.75 font-bold text-ink-950">Book A Demo</Link>
               <div className="grid grid-cols-2 gap-2 pt-2">
-                {buttons.map((b) => <MdA key={b.label} l={b} className={b.primary ? "btn-primary" : "btn-ghost"} />)}
+                {buttons.map((b) => <MdA key={b.label} l={b} className={b.primary ? "btn-primary" : "btn-ghost"}>{b.primary ? <>{b.label} <ArrowRight aria-hidden className="size-4 shrink-0" /></> : undefined}</MdA>)}
               </div>
             </nav>
           </div>

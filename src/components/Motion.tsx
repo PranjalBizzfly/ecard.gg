@@ -10,7 +10,6 @@ import { afterHydration } from "@/lib/after-hydration";
  *    callouts pop, stats count up, related cards fan out
  *  - pointer: 3D tilt with a moving light on cards, magnetic buttons, click ripples,
  *    parallax depth on hero mockups
- *  - a scroll progress bar
  * Everything is skipped when the visitor prefers reduced motion.
  */
 const REVEAL: [selector: string, effect: string][] = [
@@ -152,25 +151,11 @@ export function Motion() {
     };
     document.addEventListener("pointerdown", onDown);
 
-    // Scroll progress bar.
-    const bar = document.createElement("div");
-    bar.className = "mo-progress";
-    bar.setAttribute("aria-hidden", "true");
-    document.body.appendChild(bar);
-    const onScroll = () => {
-      const max = root.scrollHeight - innerHeight;
-      bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-    };
-    onScroll();
-    addEventListener("scroll", onScroll, { passive: true });
-
     return () => {
       cancelStart(); io.disconnect(); mo.disconnect(); clearTimeout(retryTimer);
       document.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerleave", onLeave);
       document.removeEventListener("pointerdown", onDown);
-      removeEventListener("scroll", onScroll);
-      bar.remove();
       cancelAnimationFrame(raf);
     };
   }, [pathname]);

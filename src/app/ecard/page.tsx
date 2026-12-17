@@ -6,6 +6,7 @@ import { HeroMock } from "@/components/HeroMock";
 import { PricingTable } from "@/components/interactive/PricingTable";
 import { FaqList } from "@/components/blocks";
 import { JsonLd } from "@/components/JsonLd";
+import { FooterBottom } from "@/components/FooterBottom";
 import { EcardLanding, type MockKey } from "@/components/ecard-landing/EcardLanding";
 import "@/styles/kit/tokens.css";
 import "@/styles/kit/landing.css";
@@ -39,6 +40,7 @@ export default function EcardPage() {
       <EcardLanding
         mocks={mocks}
         pricing={<PricingTable />}
+        footerBottom={<FooterBottom />}
         faq={<FaqList faqs={[...VERIFIED_FAQS, ...pricingFaqs]} heading="Questions About eCard" />}
         links={{ awards: pathFor("about/awards"), fairPrice: pathFor("pricing/fair-price-guarantee"), about: pathFor("about"), guides: pathFor("resources/guides"), help: pathFor("help"), integrations: pathFor("integrations") }}
       />

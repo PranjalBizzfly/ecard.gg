@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { SITE } from "@/content/site";
 
 // Shown once per browser session. Closing it reveals the /ecard landing page underneath.
 const KEY = "ecard-promo-dismissed";
@@ -114,9 +113,6 @@ export function PromoPopup({ onExplore, visual }: { onExplore: () => void; visua
                   Explore eCard
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
                 </button>
-                <a className="l7-btn l7-btn-ghost" href={SITE.signUp} onClick={() => { try { sessionStorage.setItem(KEY, "1"); } catch {} }}>
-                  Start Free
-                </a>
               </div>
               <p className="l7-pop-note">No card required · Illustrative screen with sample data</p>
             </div>

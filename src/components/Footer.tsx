@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { Award,CheckCircle2, ScanLine, ShieldCheck, LifeBuoy, IndianRupee } from "lucide-react";
-import { CREDIT, SITE, SOCIAL } from "@/content/site";
-import { PAYMENT_MARKS } from "./FooterIcons";
+import { SITE, SOCIAL } from "@/content/site";
 import { FooterColumns } from "./FooterColumns";
-import { FootCopyright, FootEmail, FootGroups, FootLegal, FootPoints, FootSocials } from "./md/FooterSite";
+import { FooterBottom } from "./FooterBottom";
+import { FootEmail, FootGroups, FootPoints, FootSocials } from "./md/FooterSite";
 import { PLAN } from "@/content/plan";
 import { pathFor, resolveItem } from "@/content/registry";
 import type { CategoryKey } from "@/content/types";
@@ -60,6 +60,13 @@ for (const g of Object.values(G)) g.items = g.items.map(resolveItem);
 // Short footer labels for two Company links; the pages keep their own titles ("Discover eCard", "Fair Price Guarantee").
 const SHORT_LABELS = new Map([[resolveItem(["ecard", ""])[0], "Landing Page"], [resolveItem(["pricing/fair-price-guarantee", ""])[0], "Fair Pricing"]]);
 G.company.items = G.company.items.map(([s, t]) => [s, SHORT_LABELS.get(s) ?? t]);
+// Pricing column: "Fair Pricing" straight after "Pricing", so it is within the links shown before "All N pages".
+{
+  const fair = resolveItem(["pricing/fair-price-guarantee", ""])[0];
+  const rest = G.pricing.items.filter(([s]) => s !== fair);
+  const at = rest.findIndex(([s]) => s === resolveItem(["pricing", ""])[0]) + 1;
+  G.pricing.items = [...rest.slice(0, at), [fair, "Fair Pricing"], ...rest.slice(at)];
+}
 
 // Above the divider: the product pages we built (balanced columns).
 // Below it: company, corporate and site groups in their own five-column grid.
@@ -109,11 +116,6 @@ const FEATURED = [
   { icon: IndianRupee, label: "Pricing", body: "Free plan · 14-day trial", href: "/pricing", tag: "Plans" },
 ];
 
-// Card logos first in the standard order, then the other payment methods.
-const CARD_ORDER = ["Mastercard", "Maestro", "Diners Club", "PayPal", "American Express", "Visa"];
-const rankCard = (label: string) => { const i = CARD_ORDER.indexOf(label); return i < 0 ? CARD_ORDER.length : i; };
-const CARDS = [...PAYMENT_MARKS].sort((a, b) => rankCard(a.label) - rankCard(b.label));
-
 export function Footer() {
   const brandTop = (
     <>
@@ -161,26 +163,7 @@ export function Footer() {
       <FootGroups drawnAbove={[...BRAND_COL, ...FLOW, ...CTA_COL].map((g) => g.title)} columns={LOWER_COLUMNS.map((col) => col.map((g) => ({ title: g.title, links: g.items.map(([slug, title]) => ({ label: title, url: `/${slug}` })) })))} />
 
       {/* Bottom bar: cards, then copyright | credit | four links */}
-      <div className="foot-bottom">
-        <div className="inner fb-cards">
-          <p className="foot-label">We Accept</p>
-          <ul className="foot-pay" aria-label="Payment methods">
-            {CARDS.map((p) => <li key={p.label}>{p.svg}</li>)}
-          </ul>
-        </div>
-        <div className="inner fb-legal">
-          <FootCopyright text="© {year} eCard. All rights reserved." />
-          <span className="foot-credit">Made with <a href={CREDIT.href} target="_blank" rel="noopener noreferrer">{CREDIT.label}</a></span>
-          <div className="fb-links">
-            <FootLegal links={[
-              { slug: "privacy", label: "Privacy Policy", url: "/legal-centre/privacy-policy" },
-              { slug: "terms", label: "Terms and Conditions", url: "/legal-centre/terms-of-service" },
-              { slug: "api", label: "API Integration", url: pathFor("integrations/api") },
-              { slug: "sitemap", label: "Sitemap", url: pathFor("site-index") },
-            ]} />
-          </div>
-        </div>
-      </div>
+      <FooterBottom />
     </footer>
   );
 }

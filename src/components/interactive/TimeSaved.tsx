@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useState } from "react";
-import { SITE } from "@/content/site";
 
 function Field({ label, value, onChange, min, max, suffix }: { label: string; value: number; onChange: (n: number) => void; min: number; max: number; suffix?: string }) {
   const id = useId();
@@ -26,11 +25,10 @@ export function TimeSaved() {
         <Field label="Minutes to type one card by hand" value={mins} onChange={setMins} min={1} max={10} />
         <Field label="Cards with an email" value={pct} onChange={setPct} min={0} max={100} suffix="%" />
       </div>
-      <div className="flex flex-col justify-center rounded-2xl bg-night p-6 text-white" aria-live="polite">
-        <p className="text-4xl font-bold">{hours} hours</p><p className="text-ink-300">of typing saved</p>
-        <p className="mt-4 text-4xl font-bold">{emails}</p><p className="text-ink-300">intro emails sent for you</p>
+      <div className="flex flex-col justify-center rounded-2xl border border-brand-100 bg-brand-50 p-6 text-ink-950 dark:border-transparent dark:bg-night dark:text-white" aria-live="polite">
+        <p className="text-4xl font-bold">{hours} hours</p><p className="text-ink-500 dark:text-ink-300">of typing saved</p>
+        <p className="mt-4 text-4xl font-bold">{emails}</p><p className="text-ink-500 dark:text-ink-300">intro emails sent for you</p>
         <p className="mt-4 text-xs text-ink-500">Estimates, not promises.</p>
-        <a href={SITE.signUp} className="btn-primary mt-6">Get Those Hours Back</a>
       </div>
     </div>
   );

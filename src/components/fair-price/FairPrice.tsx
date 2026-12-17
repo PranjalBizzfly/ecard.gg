@@ -238,6 +238,14 @@ export function FairPriceContent({ crumbs }: { crumbs: { title: string; href: st
           </div>
         </section>
 
+        {/* The country table comes straight after the intro, so visitors see it without scrolling past the explainer. */}
+        <section className="lpx-section" id="discounts">
+          <div className="lpx-container">
+            <Heading eyebrow="DISCOUNT PER COUNTRY" title="Find Your Country's Price." lead={<>Search, filter and sort all {COUNTRIES.length} countries. Listed from the lowest GDP per capita to the highest.</>} />
+            <DiscountTable />
+          </div>
+        </section>
+
         <section className="lpx-section">
           <div className="lpx-container">
             <Heading eyebrow="HOW IT WORKS" title="How Country-Based Pricing Works." lead="Discounts vary by country. Your tier is set by the economy your business operates in, and confirmed before it is applied." />
@@ -300,13 +308,6 @@ export function FairPriceContent({ crumbs }: { crumbs: { title: string; href: st
           </div>
         </section>
 
-        <section className="lpx-section" id="discounts">
-          <div className="lpx-container">
-            <Heading eyebrow="DISCOUNT PER COUNTRY" title="Find Your Country's Price." lead={<>Search, filter and sort all {COUNTRIES.length} countries. Listed from the lowest GDP per capita to the highest.</>} />
-            <DiscountTable />
-          </div>
-        </section>
-
         <section className="lpx-section">
           <div className="lpx-container">
             <motion.div className="pp-cta" {...reveal} transition={{ duration: 0.5, ease: EASE }}>
@@ -315,7 +316,6 @@ export function FairPriceContent({ crumbs }: { crumbs: { title: string; href: st
                 <p>Tell us where your business is based and we will confirm your tier.</p>
               </div>
               <div className="pp-cta-actions">
-                <Link className="lpx-btn lpx-btn-primary" href="/pricing">Get Started For Free</Link>
                 <Link className="lpx-btn lpx-btn-ghost" href="/contact-sales">Talk To Our Team</Link>
               </div>
             </motion.div>

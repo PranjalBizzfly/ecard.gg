@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { pathFor } from "@/content/registry";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ChevronUp, LogIn, MessageCircle, Send, ShieldCheck, Sparkles, Minus } from "lucide-react";
+import { ChevronUp, LogIn, MessageCircleQuestion, Send, ShieldCheck, Sparkles, Minus } from "lucide-react";
 import { ANONYMOUS, AMA_LIMITS, AMA_TOPICS, validateAmaField, type AmaField, type AmaValues } from "@/content/ama";
+import { FAB_SLOT_ID } from "@/components/ScrollButtons";
+import { useIsClient } from "@/lib/use-client";
 import "@/styles/ama-widget.css";
 
 /* Floating "Ask Me" chatbot. Uses the same session check and /api/ama endpoint as the AMA page form,
@@ -42,6 +45,8 @@ export function AmaWidget() {
   const log = useRef<HTMLDivElement>(null);
   const area = useRef<HTMLTextAreaElement>(null);
   const launcher = useRef<HTMLButtonElement>(null);
+  // The icon launcher lives in the right-hand scroll stack (ScrollButtons), directly above ↑ / ↓.
+  const slot = useIsClient() ? document.getElementById(FAB_SLOT_ID) : null;
 
   // Session check once, restore any draft saved before a sign-in redirect.
   useEffect(() => {
@@ -234,17 +239,21 @@ export function AmaWidget() {
         )}
       </AnimatePresence>
 
-      <AnimatePresence>
-        {!open && (
-          <motion.button
-            ref={launcher} type="button" className="amaw-launch" aria-label="Ask Me Anything: open chat" aria-expanded={false} aria-controls={`${uid}-panel`}
-            onClick={() => setOpen(true)}
-            initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }} transition={{ duration: dur }}
-          >
-            <MessageCircle size={20} aria-hidden /><span>Ask Me</span>
-          </motion.button>
-        )}
-      </AnimatePresence>
+      {slot && createPortal(
+        <AnimatePresence>
+          {!open && (
+            <motion.button
+              ref={launcher} type="button" className="fab-round amaw-launch" aria-label="Ask Me Anything" title="Ask Me Anything" aria-expanded={false} aria-controls={`${uid}-panel`}
+              onClick={() => setOpen(true)}
+              initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }} transition={{ duration: dur }}
+              whileHover={reduced ? undefined : { y: -2 }} /* inline transform overrides .fab-round:hover, so lift here */
+            >
+              <MessageCircleQuestion aria-hidden />
+            </motion.button>
+          )}
+        </AnimatePresence>,
+        slot,
+      )}
     </div>
   );
 }

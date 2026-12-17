@@ -4,12 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUp } from "lucide-react";
 
 const GAP = 12;
+/** Slot at the top of the stack; AmaWidget portals its icon launcher into it. */
+export const FAB_SLOT_ID = "fab-slot";
 
 const behavior = (): ScrollBehavior =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 
 /**
- * Fixed bottom-right stack on every page: ↑ (top) and ↓ (bottom).
+ * Fixed bottom-right stack on every page: Ask Me launcher (portalled in), ↑ (top) and ↓ (bottom).
  * Moves up out of the way of any visible fixed bar marked `data-sticky-bottom` that it would overlap.
  */
 export function ScrollButtons() {
@@ -58,6 +60,7 @@ export function ScrollButtons() {
 
   return (
     <div ref={ref} className="fab-stack">
+      <div id={FAB_SLOT_ID} className="fab-slot" />
       {scrollable && (
         <div className="fab-arrows">
           <button type="button" className="fab-round" onClick={toTop} aria-label="Scroll to top" title="Scroll to top">

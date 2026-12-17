@@ -74,9 +74,6 @@
   .pm-float-ic { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; flex-shrink: 0; color: #fff; background: linear-gradient(135deg, var(--color-brand-600), var(--color-mint-600)); }
   .pm-tr { top: -6px; right: -6px; } .pm-bl { bottom: 6px; left: -10px; }
   @media (prefers-reduced-motion: no-preference) {
-    .pm-float { animation: ip-float 6s ease-in-out infinite; } .pm-bl { animation-delay: -3s; }
-    .ip-eyebrow::before { animation: ip-pulse 2.4s infinite; }
-    .ip-cta-glow { animation: ip-glow 6s ease-in-out infinite; }
   }
   @keyframes ip-float { 50% { translate: 0 -8px; } }
   @keyframes ip-pulse { 0% { box-shadow: 0 0 0 0 var(--ip-ring); } 50% { opacity: .55; box-shadow: 0 0 0 7px transparent; } }
@@ -168,7 +165,7 @@
   @media (min-width: 1024px) { .ip-related ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .ip-kicker { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ip-brand); }
 
-  /* Dark CTA band */
+  /* CTA band */
   .ip-cta { margin-top: 5rem; }
   .ip-cta-box { position: relative; overflow: hidden; border-radius: 1.5rem; background: var(--color-night); padding: 3rem 1.5rem; text-align: center; }
   @media (min-width: 640px) { .ip-cta-box { padding-inline: 3rem; } }
@@ -179,6 +176,10 @@
   .ip-cta-btn:hover { background: rgb(255 255 255 / .9); transform: translateY(-2px); }
   .ip-cta-btn.is-ghost { background: transparent; color: #fff; border: 1px solid rgb(255 255 255 / .2); }
   .ip-cta-btn.is-ghost:hover { border-color: rgb(255 255 255 / .5); }
+  /* Light mode: the band is a light surface; dark mode keeps the night panel. */
+  html:not(.dark) .ip-cta-box { background: linear-gradient(160deg, var(--color-brand-50), #fff); border: 1px solid var(--color-brand-100); }
+  html:not(.dark) .ip-cta-btn.is-ghost { color: var(--color-ink-950); border-color: var(--color-ink-100); background: #fff; }
+  html:not(.dark) .ip-cta-btn.is-ghost:hover { border-color: var(--color-brand-600); }
 
   /* Form controls (§5.9) */
   .ip-form { border-radius: 1.1rem; border: 1px solid var(--color-ink-100); background: var(--color-surface); padding: 1.25rem; display: grid; gap: 1.25rem; }

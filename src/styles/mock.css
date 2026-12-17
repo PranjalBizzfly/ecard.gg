@@ -226,11 +226,11 @@
   .hx-cam-card b, .hx-cam-card small { display: block; } .hx-cam-card small { font-size: 11px; color: #6a677e; }
 
   @media (prefers-reduced-motion: no-preference) {
-    .hx-scanline { animation: hx-scan 2.8s ease-in-out infinite; }
-    .hx-sendbar-fill { animation: hx-send 5s linear infinite; }
+    .hx-scanline { animation: hx-scan 2.8s ease-in-out 1 both; }
+    .hx-sendbar-fill { right: 0; transform-origin: left; animation: hx-send 5s linear 1 forwards; }
   }
   @keyframes hx-scan { 0%, 100% { top: 12%; } 50% { top: 88%; } }
-  @keyframes hx-send { from { right: 100%; } to { right: 0; } }
+  @keyframes hx-send { from { transform: scaleX(0); } to { transform: none; } }
 
   .pm-phone { padding-inline: 28px; }
   .pm-phone .pm-tr { right: 0; } .pm-phone .pm-bl { left: 0; }

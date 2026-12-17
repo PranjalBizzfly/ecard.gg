@@ -1,15 +1,14 @@
-/* Floating Ask Me chatbot. Sits left of the scroll-button stack (bottom-right). Tokens follow html.dark. */
+/* Floating Ask Me chatbot. The icon launcher sits in the scroll-button stack (bottom-right, directly above ↑ / ↓)
+   and takes its size, shape and light/dark look from .fab-round; the panel opens left of the stack. Tokens follow html.dark. */
 .amaw { --w-bg: var(--color-surface); --w-ink: var(--color-ink-950); --w-mut: var(--color-ink-500); --w-line: var(--color-ink-100);
   --w-soft: var(--color-ink-50); --w-brand: #8018f7;
   position: fixed; z-index: 70; right: 84px; bottom: 24px; font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif; color: var(--w-ink); }
 html.dark .amaw { --w-bg: #0f0d1a; --w-soft: #181527; --w-line: #2a2640; --w-ink: #f6f5fa; --w-mut: #b7b5c5; }
 
-.amaw-launch { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px 0 14px; border: 0; border-radius: 999px; cursor: pointer;
-  font: inherit; font-size: 14px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #9a3cff, #6515c1);
-  box-shadow: 0 12px 28px -10px color-mix(in srgb, var(--w-brand) 75%, transparent); transition: transform .2s, box-shadow .2s; animation: amaw-pulse 3.2s ease-in-out infinite; }
-.amaw-launch:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -10px color-mix(in srgb, var(--w-brand) 85%, transparent); }
-.amaw-launch:focus-visible, .amaw button:focus-visible { outline: 2px solid var(--w-brand); outline-offset: 2px; }
-@keyframes amaw-pulse { 50% { box-shadow: 0 12px 28px -10px color-mix(in srgb, var(--w-brand) 75%, transparent), 0 0 0 8px color-mix(in srgb, var(--w-brand) 14%, transparent); } }
+/* Launcher: a .fab-round inside .fab-stack (display: contents slot, so the stack's 10px / 8px gap applies). */
+.fab-slot { display: contents; }
+.amaw-launch svg { width: 18px; height: 18px; stroke-width: 2.2; }
+.amaw button:focus-visible { outline: 2px solid var(--w-brand); outline-offset: 2px; }
 
 .amaw-panel { position: absolute; right: 0; bottom: 0; display: flex; flex-direction: column; width: min(384px, calc(100vw - 32px)); max-height: min(640px, calc(100dvh - 48px));
   overflow: hidden; border-radius: 22px; background: var(--w-bg); border: 1px solid var(--w-line); box-shadow: 0 30px 70px -20px rgb(0 0 0 / .45); transform-origin: bottom right; }
@@ -58,20 +57,16 @@ html.dark .amaw-msg.is-error { color: #fca5a5; }
 
 @media (max-width: 767px) { .amaw { right: 72px; bottom: 16px; } }
 @media (max-width: 520px) {
-  .amaw-launch { height: 44px; padding: 0 14px 0 12px; }
   .amaw-panel { position: fixed; right: 12px; left: 12px; bottom: 12px; width: auto; max-height: calc(100dvh - 24px); }
   .amaw-two { grid-template-columns: 1fr; }
 }
-@media (prefers-reduced-motion: reduce) { .amaw-launch, .amaw-typing i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .amaw-typing i { animation: none; } }
 
 /* Light theme: stronger edges so the panel and fields read clearly on a white page. */
 html:not(.dark) .amaw { --w-bg: #fff; --w-soft: #f4f2fb; --w-line: #d9d5ea; --w-ink: #16132a; --w-mut: #5d5a72; }
 html:not(.dark) .amaw-panel { box-shadow: 0 24px 60px -18px rgb(40 20 90 / .38), 0 0 0 1px rgb(128 24 247 / .08); }
 html:not(.dark) .amaw-msg.is-bot { background: #f1edff; border-color: #d8ccf7; }
 html:not(.dark) .amaw input:not([type=checkbox]), html:not(.dark) .amaw select, html:not(.dark) .amaw textarea { background: #fff; border-color: #c9c3df; }
-html:not(.dark) .amaw-launch { box-shadow: 0 10px 26px -8px rgb(101 21 193 / .6), 0 0 0 3px rgb(255 255 255 / .9); }
-/* Dark theme: keep the button edge visible against the dark page. */
-html.dark .amaw-launch { box-shadow: 0 10px 28px -8px rgb(128 24 247 / .7), 0 0 0 1px rgb(255 255 255 / .18); }
 html.dark .amaw-msg.is-bot { background: #1b1830; }
 
 .amaw-two > div { min-width: 0; }

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Check, Bot, Languages, Timer, Gift, Lock, Wallet, type LucideIcon } from "lucide-react";
 import { getPage, pathFor, titleFor } from "@/content/registry";
 import { pageMetadata } from "@/lib/seo";
-import { ROLES, SITE, VERIFIED_FAQS, WA_LANGUAGES } from "@/content/site";
+import { ROLES, VERIFIED_FAQS, WA_LANGUAGES } from "@/content/site";
 import { Visual } from "@/components/Visuals";
 import { Icon } from "@/components/Icon";
 import { FaqList } from "@/components/blocks";
@@ -93,7 +93,6 @@ export default function Home() {
             </h1>
             <p className="hm-hr-lead mt-6">eCard reads visiting cards with AI, files them as clean contacts, remembers where you met, and sends the follow-up by email, WhatsApp or your own digital card.</p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <a href={SITE.signUp} className="hm-btn hm-btn-primary">Start Free With A 14-Day Pro Trial <ArrowRight className="size-4" aria-hidden /></a>
               <a href="#try" className="hm-btn hm-btn-ghost">Try A Sample Scan</a>
             </div>
             <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2.5">{PROOF.map((t) => <li key={t} className="hm-hr-proof"><Check className="size-4" aria-hidden />{t}</li>)}</ul>
@@ -158,7 +157,6 @@ export default function Home() {
               </li>
             ))}
           </ol>
-          <div className="mt-12 text-center"><a href={SITE.signUp} className="hm-btn hm-btn-primary">Start Free With A 14-Day Pro Trial <ArrowRight className="size-4" aria-hidden /></a></div>
         </div>
       </section>
 
@@ -235,7 +233,6 @@ export default function Home() {
           <h2 className="hm-title relative mx-auto max-w-3xl text-center">Turn Your Next Stack Of Cards <span className="hm-accent">Into Relationships.</span></h2>
           <p className="hm-lead relative mx-auto mt-5 max-w-xl text-center">Scan, remember and follow up with every person you meet.</p>
           <div className="relative mt-9 flex flex-wrap justify-center gap-3">
-            <a href={SITE.signUp} className="hm-btn hm-btn-primary">Start Free <ArrowRight className="size-4" aria-hidden /></a>
             <Link href="/pricing" className="hm-outline">Pricing</Link>
           </div>
           <ul className="relative mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-ink-700">{PROOF.map((t) => <li key={t} className="flex items-center gap-1.5"><Check className="size-4 text-brand-600" aria-hidden />{t}</li>)}</ul>

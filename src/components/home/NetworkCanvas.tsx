@@ -77,13 +77,16 @@ export function NetworkCanvas() {
     io.observe(canvas);
     const ro = new ResizeObserver(() => { resize(); if (still) draw(); });
     ro.observe(host);
+    // Redraw in the new colours when the theme toggles (the still, reduced-motion canvas draws only once).
+    const mo = new MutationObserver(() => { if (still) draw(); });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     if (!still) {
       host.addEventListener("pointermove", onMove, { passive: true });
       host.addEventListener("pointerleave", onOut);
       host.addEventListener("pointerdown", onClick);
     }
     return () => {
-      cancelAnimationFrame(raf); io.disconnect(); ro.disconnect();
+      cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); mo.disconnect();
       host.removeEventListener("pointermove", onMove);
       host.removeEventListener("pointerleave", onOut);
       host.removeEventListener("pointerdown", onClick);

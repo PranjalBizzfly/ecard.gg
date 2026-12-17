@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import type { FAQ, PageDef } from "@/content/types";
-import { CATEGORIES, SITE } from "@/content/site";
+import { CATEGORIES } from "@/content/site";
 import { toTitleCase } from "@/lib/text";
 import { FaqAccordion } from "./FaqAccordion";
 
@@ -44,10 +44,9 @@ export function CtaBand({ title = "Turn Your Next Stack Of Cards Into Relationsh
       <div className="ip-cta-box">
         <div aria-hidden className="ip-cta-glow a" />
         <div aria-hidden className="ip-cta-glow b" />
-        <h2 className="relative text-2xl font-extrabold tracking-tight text-white sm:text-3xl">{toTitleCase(title)}</h2>
-        <p className="relative mx-auto mt-3 max-w-xl text-white/75">{body}</p>
+        <h2 className="relative text-2xl font-extrabold tracking-tight text-ink-950 dark:text-white sm:text-3xl">{toTitleCase(title)}</h2>
+        <p className="relative mx-auto mt-3 max-w-xl text-ink-500 dark:text-white/75">{body}</p>
         <div className="relative mt-7 flex flex-wrap justify-center gap-3">
-          <a href={SITE.signUp} className="ip-cta-btn">Start Free <ArrowRight className="size-4" aria-hidden /></a>
           <Link href="/pricing" className="ip-cta-btn is-ghost">Pricing</Link>
         </div>
       </div>

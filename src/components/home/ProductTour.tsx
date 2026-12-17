@@ -1,33 +1,20 @@
 "use client";
 
 import { toTitleCase } from "@/lib/text";
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 export interface TourItem { title: string; body: string; caption: string; href: string; icon: ReactNode; panel: ReactNode }
 
-const DUR = 7000;
-
-/** Tabbed product tour (reference §4.3). Auto-advances unless the user prefers reduced motion, hovers or focuses it. */
+/** Tabbed product tour (reference §4.3). Changes only when the visitor picks a tab (no auto-advance). */
 export function ProductTour({ items }: { items: TourItem[] }) {
   const [active, setActive] = useState(0);
-  const [auto, setAuto] = useState(false);
-  const [paused, setPaused] = useState(false);
   const base = useId();
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setAuto(!mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
-
   const select = (i: number, focus = false) => {
     setActive(i);
-    setAuto(false); // a manual choice stops the carousel
     if (focus) tabs.current[i]?.focus();
   };
 
@@ -41,7 +28,7 @@ export function ProductTour({ items }: { items: TourItem[] }) {
 
   const cur = items[active];
   return (
-    <div className={`hm-tabs mt-14${paused ? " paused" : ""}`} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+    <div className="hm-tabs mt-14">
       <div role="tablist" aria-label="Product tour" aria-orientation="vertical" className="grid gap-2" onKeyDown={onKey}>
         {items.map((it, i) => {
           const sel = i === active;
@@ -52,8 +39,7 @@ export function ProductTour({ items }: { items: TourItem[] }) {
               <span className="min-w-0"><span className="block font-bold text-ink-950">{toTitleCase(it.title)}</span><span className="hm-tab-text">{it.body}</span></span>
               {sel && (
                 <span className="hm-tab-progress" aria-hidden>
-                  <i key={`${active}-${auto}`} className={auto ? "run" : "full"} style={{ ["--dur" as string]: `${DUR}ms` }}
-                    onAnimationEnd={() => auto && setActive((a) => (a + 1) % items.length)} />
+                  <i className="full" />
                 </span>
               )}
             </button>

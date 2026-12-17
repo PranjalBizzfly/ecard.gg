@@ -193,7 +193,7 @@ html.dark {
   .m-group a.mg-all { color: var(--brand-strong); font-weight: 700; }
 
   @media (min-width: 640px) { .site-header .nav-wrap { padding-inline: 32px; } }
-  @media (min-width: 1280px) {
+  @media (min-width: 1440px) {
     .site-header .nav { display: flex; }
     .nav-actions { margin-left: 0; }
   }
@@ -207,7 +207,7 @@ html.dark {
 @keyframes breathe { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--brand) 16%, transparent), 0 10px 22px -10px var(--brand); } }
 
 @media (prefers-reduced-motion: no-preference) {
-  .grad-text, .sec-accent { animation: grad-sheen 6.5s linear infinite; }
+  /* Gradient accents stay still (no looping sheen). */
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
