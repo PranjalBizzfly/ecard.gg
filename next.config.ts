@@ -11,6 +11,10 @@ const nextConfig: NextConfig = {
     staticGenerationRetryCount: 1,
   },
   partialPrefetching: true,
+  // The Ask Me Anything routes read the knowledge base and small-talk replies from disk; ship them with their server build.
+  outputFileTracingIncludes: {
+    "/api/ama/*": ["./public/docs/ama-knowledge-base.md", "./public/docs/ama-small-talk.md"],
+  },
   turbopack: {
     rules: {
       "*.css": {

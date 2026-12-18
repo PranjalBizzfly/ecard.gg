@@ -14,7 +14,7 @@ import { PricingTable } from "@/components/interactive/PricingTable";
 import { ProductTour } from "@/components/home/ProductTour";
 import { SectionHead } from "@/components/home/SectionHead";
 import { HeroScanStory } from "@/components/home/HeroScanStory";
-import { RecognitionSection } from "@/components/home/RecognitionSection";
+import { AwardsShowcase } from "@/components/home/AwardsShowcase";
 import type { IconName, VisualKey } from "@/content/types";
 import "@/styles/ama-home.css";
 
@@ -104,7 +104,7 @@ export default function Home() {
       </section>
 
       {/* Awards and recognition, directly under the hero */}
-      <RecognitionSection awardsHref={pathFor("about/awards")} />
+      <AwardsShowcase awardsHref={pathFor("about/awards")} />
 
       {/* 2 · Stats strip */}
       <section aria-label="eCard at a glance" className="hm-stats">

@@ -26,51 +26,68 @@ html.dark .amaw { --w-bg: #0f0d1a; --w-soft: #181527; --w-line: #2a2640; --w-ink
 .amaw-msg.is-me { align-self: flex-end; color: #fff; background: var(--w-brand); border-bottom-right-radius: 6px; }
 .amaw-msg.is-error { border-color: #ef4444; color: #dc2626; }
 html.dark .amaw-msg.is-error { color: #fca5a5; }
+.amaw-text { margin: 0; white-space: pre-line; }
+/* User messages: short right-aligned pills. */
+.amaw-msg.is-me { max-width: 80%; padding: 9px 16px; border-radius: 20px; border-bottom-right-radius: 20px; }
+
+/* Answer cards: link chips along the bottom. Suggested questions: pill buttons under the welcome text. */
+.amaw-msg.is-bot:has(.amaw-links, .amaw-tips) { max-width: 94%; }
+.amaw-links, .amaw-tips { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.amaw-links { padding-top: 10px; border-top: 1px solid var(--w-line); }
+.amaw-links li, .amaw-tips li { max-width: 100%; min-width: 0; }
+.amaw-link, .amaw-tip { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; min-height: 32px; box-sizing: border-box; padding: 6px 12px;
+  border-radius: 999px; font: inherit; font-size: 12.5px; font-weight: 600; line-height: 1.3; text-align: left; white-space: normal; overflow-wrap: anywhere;
+  text-decoration: none; cursor: pointer; transition: background .18s, border-color .18s, color .18s; }
+.amaw-link { color: var(--w-brand); background: var(--w-bg); border: 1px solid color-mix(in srgb, var(--w-brand) 35%, transparent); }
+.amaw-link svg { flex: none; transition: transform .18s; }
+.amaw-link:hover { color: #fff; background: var(--w-brand); border-color: var(--w-brand); }
+.amaw-link:hover svg { transform: translateX(2px); }
+.amaw-tip { color: var(--w-ink); background: var(--w-bg); border: 1px solid var(--w-line); }
+.amaw-tip:hover:not(:disabled) { color: var(--w-brand); border-color: var(--w-brand); background: color-mix(in srgb, var(--w-brand) 8%, var(--w-bg)); }
+.amaw-tip:disabled { opacity: .5; cursor: wait; }
+.amaw a:focus-visible { outline: 2px solid var(--w-brand); outline-offset: 2px; }
+html.dark .amaw-link { color: #c4a0ff; border-color: rgb(196 160 255 / .38); background: #13111f; }
+html.dark .amaw-link:hover { color: #fff; background: #8018f7; border-color: #8018f7; }
+html.dark .amaw-tip { background: #13111f; }
+html.dark .amaw-tip:hover:not(:disabled) { color: #c4a0ff; border-color: #a66bff; background: #201a38; }
+html.dark .amaw button:focus-visible, html.dark .amaw a:focus-visible { outline-color: #c4a0ff; }
+
+/* "Suggested questions" toggle above the question box once a chat has started. */
+.amaw-more { margin: -2px 0 10px; }
+.amaw-more-btn { display: inline-flex; align-items: center; gap: 4px; padding: 4px 2px; border: 0; background: none; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--w-mut); cursor: pointer; }
+.amaw-more-btn:hover { color: var(--w-brand); }
+html.dark .amaw-more-btn:hover { color: #c4a0ff; }
+.amaw-more-btn svg { transition: transform .2s; }
+.amaw-more-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.amaw-more .amaw-tips { margin-top: 6px; max-height: 112px; overflow-y: auto; }
 .amaw-typing { display: inline-flex; gap: 5px; }
 .amaw-typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--w-mut); animation: amaw-dot 1s infinite; }
 .amaw-typing i:nth-child(2) { animation-delay: .15s; } .amaw-typing i:nth-child(3) { animation-delay: .3s; }
 @keyframes amaw-dot { 40% { transform: translateY(-4px); opacity: .5; } }
 
-.amaw-foot { padding: 10px 14px 12px; border-top: 1px solid var(--w-line); overflow-y: auto; }
-.amaw-hp { position: absolute; left: -9999px; }
-.amaw-gate { display: grid; gap: 10px; padding: 12px; margin-bottom: 8px; border-radius: 14px; background: var(--w-soft); border: 1px solid var(--w-line); font-size: 13.5px; color: var(--w-mut); }
-.amaw-gate p, .amaw-note { margin: 0; }
-.amaw-note { font-size: 13px; color: var(--w-mut); padding: 4px 4px 8px; }
-.amaw-btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; border: 0; border-radius: 12px; cursor: pointer; font: inherit; font-weight: 700; font-size: 14px; color: #fff; background: var(--w-brand); }
-.amaw-details-h { display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 14px; border-radius: 14px; cursor: pointer; font: inherit; font-size: 13px; font-weight: 700; color: var(--w-mut); background: var(--w-soft); border: 1px solid var(--w-line); }
-.amaw-details-h span { flex: 1; text-align: left; }
-.amaw-chev { transition: transform .2s; } .amaw-details-h[aria-expanded="false"] .amaw-chev { transform: rotate(180deg); }
-.amaw-fields { display: grid; gap: 8px; margin-top: 10px; }
-.amaw-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; cursor: pointer; }
-.amaw-check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--w-brand); flex: none; }
-.amaw-check b { display: block; font-size: 14px; } .amaw-check small { display: block; font-size: 12px; color: var(--w-mut); }
-.amaw-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.amaw input:not([type=checkbox]), .amaw select, .amaw textarea { width: 100%; min-width: 0; box-sizing: border-box; font: inherit; font-size: 14px; color: var(--w-ink); background: var(--w-soft); border: 1px solid var(--w-line); border-radius: 12px; padding: 11px 12px; }
-.amaw input:disabled { opacity: .7; }
+/* Question box: textarea + send, then the validation message and the character count. */
+.amaw-foot { padding: 12px 14px; border-top: 1px solid var(--w-line); }
+.amaw-compose { display: flex; gap: 10px; align-items: flex-end; }
+.amaw textarea { flex: 1; width: 100%; min-width: 0; min-height: 62px; box-sizing: border-box; resize: none; font: inherit; font-size: 14px; color: var(--w-ink);
+  background: var(--w-soft); border: 1px solid var(--w-line); border-radius: 14px; padding: 11px 12px; }
 .amaw ::placeholder { color: var(--w-mut); }
-.amaw input:focus, .amaw select:focus, .amaw textarea:focus { outline: 0; border-color: var(--w-brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--w-brand) 25%, transparent); }
-.amaw-compose { display: flex; gap: 10px; align-items: flex-end; margin-top: 10px; }
-.amaw-compose textarea { resize: none; min-height: 62px; border-radius: 14px; }
+.amaw textarea:focus { outline: 0; border-color: var(--w-brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--w-brand) 25%, transparent); }
+.amaw [aria-invalid="true"] { border-color: #ef4444 !important; }
 .amaw-send { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border: 0; border-radius: 50%; cursor: pointer; color: #fff; background: var(--w-brand); transition: transform .2s, opacity .2s; }
 .amaw-send:hover:not(:disabled) { transform: scale(1.07); } .amaw-send:disabled { opacity: .45; cursor: not-allowed; }
-.amaw-count { margin: 6px 4px 0; text-align: right; font-size: 11.5px; color: var(--w-mut); }
+.amaw-err { margin: 6px 2px 0; font-size: 11.5px; line-height: 1.35; color: #c62828; }
+html.dark .amaw-err { color: #ff8a8a; }
+.amaw-count { margin: 6px 2px 0; text-align: right; font-size: 11.5px; color: var(--w-mut); }
 
 @media (max-width: 767px) { .amaw { right: 72px; bottom: 16px; } }
 @media (max-width: 520px) {
   .amaw-panel { position: fixed; right: 12px; left: 12px; bottom: 12px; width: auto; max-height: calc(100dvh - 24px); }
-  .amaw-two { grid-template-columns: 1fr; }
 }
-@media (prefers-reduced-motion: reduce) { .amaw-typing i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .amaw-typing i { animation: none; } .amaw-link svg, .amaw-more-btn svg { transition: none; } }
 
-/* Light theme: stronger edges so the panel and fields read clearly on a white page. */
+/* Light theme: stronger edges so the panel and field read clearly on a white page. */
 html:not(.dark) .amaw { --w-bg: #fff; --w-soft: #f4f2fb; --w-line: #d9d5ea; --w-ink: #16132a; --w-mut: #5d5a72; }
 html:not(.dark) .amaw-panel { box-shadow: 0 24px 60px -18px rgb(40 20 90 / .38), 0 0 0 1px rgb(128 24 247 / .08); }
 html:not(.dark) .amaw-msg.is-bot { background: #f1edff; border-color: #d8ccf7; }
-html:not(.dark) .amaw input:not([type=checkbox]), html:not(.dark) .amaw select, html:not(.dark) .amaw textarea { background: #fff; border-color: #c9c3df; }
+html:not(.dark) .amaw textarea { background: #fff; border-color: #c9c3df; }
 html.dark .amaw-msg.is-bot { background: #1b1830; }
-
-.amaw-two > div { min-width: 0; }
-.amaw-two input { width: 100%; }
-.amaw-err { margin: 4px 2px 0; font-size: 11.5px; line-height: 1.35; color: #c62828; }
-html.dark .amaw-err { color: #ff8a8a; }
-.amaw [aria-invalid="true"] { border-color: #ef4444 !important; }
