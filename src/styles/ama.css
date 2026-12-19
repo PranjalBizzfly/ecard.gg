@@ -7,7 +7,7 @@ html.dark .ama { --ama-warm: var(--color-amber-500); }
 @media (min-width: 640px) { .ama-hero-inner { padding-block: 4.5rem 4.5rem; } }
 .ama-hero .ip-crumbs { margin-bottom: 1.25rem; }
 
-.ama-sec { padding-block: 3.5rem; scroll-margin-top: calc(var(--nav-h) + 16px); }
+.ama-sec { padding-block: 3.5rem; scroll-margin-top: calc(var(--nav-stuck) + 16px); }
 @media (min-width: 1024px) { .ama-sec { padding-block: 5rem; } }
 
 .ama-tag { display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .8rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--brand) 25%, var(--line)); background: var(--brand-soft); color: var(--brand-strong); font-size: .78rem; font-weight: 800; letter-spacing: .02em; }
@@ -18,7 +18,7 @@ html.dark .ama { --ama-warm: var(--color-amber-500); }
 .ama-ask { display: grid; gap: 2.5rem; }
 @media (min-width: 1024px) { .ama-ask { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 4rem; align-items: start; } }
 .ama-ask-copy, .ama-ask-form { min-width: 0; }
-@media (min-width: 1024px) { .ama-ask-copy { position: sticky; top: calc(var(--nav-h) + 32px); } }
+@media (min-width: 1024px) { .ama-ask-copy { position: sticky; top: calc(var(--nav-stuck) + 32px); } }
 
 .ama-steps { display: grid; gap: 1.1rem; margin: 2rem 0 0; padding: 0; list-style: none; }
 .ama-step { display: flex; gap: 1rem; align-items: flex-start; }

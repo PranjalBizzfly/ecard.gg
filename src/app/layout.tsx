@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Sans, Inter, Manrope } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { TypingHeadings } from "@/components/TypingHeadings";
 import { Motion } from "@/components/Motion";
 import { Intro, introInitScript } from "@/components/Intro";
 import { SITE } from "@/content/site";
@@ -59,7 +58,8 @@ const orgLd = JSON.stringify({
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} ${instrumentSans.variable} ${inter.variable} ${manrope.variable} h-full antialiased`}>
+    // data-scroll-behavior: new pages open at the top at once; only in-page jumps scroll smoothly.
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} ${instrumentSans.variable} ${inter.variable} ${manrope.variable} h-full antialiased`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script dangerouslySetInnerHTML={{ __html: introInitScript }} />
@@ -74,7 +74,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header searchIndex={SEARCH_INDEX} />
         <main id="main" className="flex-1">{children}</main>
         <Footer />
-        <TypingHeadings />
         <ScrollButtons />
         <AmaWidget />
         <OffersWidget />

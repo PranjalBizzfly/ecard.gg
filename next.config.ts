@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
+import { wallTime } from "./src/lib/tz";
+import { DEMO } from "./src/content/demo";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  // Date used in prerendered HTML (footer year and deals) until the browser reads the real one.
+  env: { BUILD_DAY: wallTime(new Date(), DEMO.timeZone).date },
   // Hide the floating "N" dev indicator; compile and runtime errors are still shown.
   devIndicators: false,
   // ~420 static pages: use fewer, lighter build workers so builds fit on low-memory machines.

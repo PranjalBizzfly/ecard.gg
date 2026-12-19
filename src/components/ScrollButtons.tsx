@@ -38,7 +38,8 @@ export function ScrollButtons() {
         const overlapsX = r.right > box.left && r.left < box.right;
         if (r.height && r.top < vh && r.bottom > 0 && overlapsX) lift = Math.max(lift, vh - r.top + GAP - base);
       });
-      el.style.setProperty("--fab-lift", `${Math.max(0, Math.round(lift))}px`);
+      const next = `${Math.max(0, Math.round(lift))}px`;
+      if (el.style.getPropertyValue("--fab-lift") !== next) el.style.setProperty("--fab-lift", next);
     };
     const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
     update();

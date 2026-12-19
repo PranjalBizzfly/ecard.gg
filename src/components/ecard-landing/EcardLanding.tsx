@@ -117,7 +117,7 @@ function Btn({ children, onClick, href, kind = "primary", lg = false }: { childr
   return <button type="button" className={cls} onClick={onClick}>{inner}</button>;
 }
 
-/** Heading text with gradient accent words. The site's TypingHeadings types every heading in <main>. */
+/** Heading text with gradient accent words. */
 const Words = ({ text, accent }: { text: string; accent?: string }) => <>{text}{accent && <> <span className="l3-accent">{accent}</span></>}</>;
 
 function Head({ kicker, title, accent, lead, center = false }: { kicker: string; title: string; accent?: string; lead?: string; center?: boolean }) {

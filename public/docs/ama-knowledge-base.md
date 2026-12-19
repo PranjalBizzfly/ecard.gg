@@ -10,7 +10,7 @@
 | Website | https://ecard.gg |
 | Document | Ask Me Anything (AMA) Knowledge Base |
 | Version | 1.0.0 |
-| Last Updated | 2026-12-18 |
+| Last Updated | 2026-12-19 |
 | Facts verified against ecard.gg on | 2026-11-25 |
 | Purpose | Grounded answers for the AMA assistant, and a downloadable reference of what the eCard website states about the product, plans, integrations, security, support and policies. |
 | Built from | The website's own content: plans and pricing, the page registry (pages marked verified), integrations directory, Fair Price data, recognition data, demo booking settings, contact form rules and offers. |
@@ -765,7 +765,7 @@ Christmas (2026-12-14 to 2026-12-26): Christmas parties and client lunches leave
 
 Also asked as: deals · coupon · promo code · Christmas offer · sale
 
-Source: https://ecard.gg/deals
+Source: https://ecard.gg/pricing#deals
 
 #### Q: Has eCard won any awards?
 

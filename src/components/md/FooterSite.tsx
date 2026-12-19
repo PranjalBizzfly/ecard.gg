@@ -4,6 +4,9 @@ import Link from "next/link";
 import { useSyncExternalStore, type ReactNode } from "react";
 import { Mail } from "lucide-react";
 import { SocialIcon } from "../FooterIcons";
+import { ALL_DEALS, currentDeals } from "@/lib/offers";
+import { BUILD_DAY, useBusinessDay } from "@/lib/use-business-day";
+import { useIsClient } from "@/lib/use-client";
 import { isPlaceholder, useSiteContent, useSitePages, useSocials, type MdLink } from "@/lib/md";
 
 /**
@@ -49,7 +52,29 @@ const LinkGroup = ({ g }: { g: Group }) => (
   </nav>
 );
 
-/** Section 2: fixed columns of groups. Master Dashboard's list replaces them when it has one. */
+/** Live deals, then the next upcoming ones, from src/content/campaigns.ts. With none, only "All deals" is left. */
+function DealsGroup({ title }: { title: string }) {
+  const deals = currentDeals(useBusinessDay());
+  // Prerendered HTML can be older than today, so it lists the deals without claiming a status.
+  const client = useIsClient();
+  return (
+    <nav className="foot-col" aria-label={title}>
+      <h2>{title}</h2>
+      {deals.length > 0 && (
+        <ul>
+          {deals.map((d) => (
+            <li key={d.slug + d.startDate}>
+              <Link href={`/${d.slug}`}>{d.title}{client && <> <span className="foot-status" data-status={d.status}>{d.status === "live" ? "Live" : "Upcoming"}</span></>}</Link>
+            </li>
+          ))}
+        </ul>
+      )}
+      <Link href={ALL_DEALS} className="foot-more">All deals</Link>
+    </nav>
+  );
+}
+
+/** Section 2: fixed columns of groups. Master Dashboard's list replaces them when it has one; Deals always follows the calendar. */
 export function FootGroups({ columns, drawnAbove = [] }: { columns: Group[][]; drawnAbove?: string[] }) {
   const c = useSiteContent();
   // Groups the product section above already draws are not repeated here.
@@ -57,7 +82,7 @@ export function FootGroups({ columns, drawnAbove = [] }: { columns: Group[][]; d
   const list = fromMd?.length ? fromMd.map((g) => [g]) : columns;
   return (
     <div className={fromMd?.length ? "foot-lower is-flow" : "foot-lower"}>
-      {list.map((col, i) => <div key={i} className="foot-lower-col">{col.map((g) => <LinkGroup key={g.title} g={g} />)}</div>)}
+      {list.map((col, i) => <div key={i} className="foot-lower-col">{col.map((g) => (g.title === "Deals" ? <DealsGroup key={g.title} title={g.title} /> : <LinkGroup key={g.title} g={g} />))}</div>)}
     </div>
   );
 }
@@ -74,12 +99,11 @@ export function FootLegal({ links }: { links: { slug: string; label: string; url
 }
 
 const noop = () => () => {};
-const BUILD_YEAR = 2026;
 
 export function FootCopyright({ text }: { text: string }) {
   const c = useSiteContent();
   // The year is read in the browser; the prerendered page uses the build year.
-  const year = useSyncExternalStore(noop, () => new Date().getFullYear(), () => BUILD_YEAR);
+  const year = useSyncExternalStore(noop, () => new Date().getFullYear(), () => Number(BUILD_DAY.slice(0, 4)));
   const v = pick(c.brand?.copyright, text).replace("{year}", String(year));
   return <span>{v}{c.brand?.disclaimer && !isPlaceholder(c.brand.disclaimer) ? ` ${c.brand.disclaimer}` : ""}</span>;
 }

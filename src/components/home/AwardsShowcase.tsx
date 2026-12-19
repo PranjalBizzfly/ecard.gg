@@ -16,7 +16,7 @@ import "@/styles/kit/awards-showcase.css";
  * Desktop: copy in 4 of 12 columns, cards in 8, the supporting cards stacked beside the featured one.
  *
  * Honesty rule (src/content/recognition.ts): only entries in `verifiedAwards` (issued, with a proof link) are
- * shown as awarded. Review platforms are labelled "Not yet awarded". The counts are computed from that data.
+ * shown as awarded and get the "Verified" badge; other cards have no badge. The counts are computed from that data.
  * The carousel moves only when the visitor uses it (no auto-advance).
  */
 
@@ -29,10 +29,10 @@ function Mark({ item, big = false }: { item: Recognition; big?: boolean }) {
   return <span aria-hidden className={`aws-mark${big ? " is-big" : ""}`}><span>{item.mark}</span></span>;
 }
 
-function Status({ item }: { item: Recognition }) {
-  return item.status === "verified"
-    ? <span className="aws-status is-ok"><ShieldCheck aria-hidden />Verified{item.year ? ` · ${item.year}` : ""}</span>
-    : <span className="aws-status">Not yet awarded</span>;
+/** Verified awards only. Anything else renders nothing, spacing included. */
+function Status({ item, className }: { item: Recognition; className: string }) {
+  if (item.status !== "verified") return null;
+  return <span className={className}><span className="aws-status is-ok"><ShieldCheck aria-hidden />Verified{item.year ? ` · ${item.year}` : ""}</span></span>;
 }
 
 /** Diagonal "AWARDS" corner ribbon on review-platform cards. Clipped by its own corner box, so the card keeps its 3D depth. */
@@ -102,7 +102,7 @@ export function AwardsShowcase({ awardsHref }: { awardsHref: string }) {
                     <p className="aws-cat">{featured.category}</p>
                     <h3 className="aws-plat">{featured.platform}</h3>
                     <p className="aws-title">{featured.title}</p>
-                    <div className="aws-mt3"><Status item={featured} /></div>
+                    <Status item={featured} className="aws-mt3" />
                     <p className="aws-desc">{featured.description}</p>
                     <div className="aws-feat-act">
                       {featured.status === "verified" && featured.proofUrl ? (
@@ -125,7 +125,7 @@ export function AwardsShowcase({ awardsHref }: { awardsHref: string }) {
                     <span className="aws-z"><Mark item={it} /></span>
                     <span className="aws-mini-plat">{it.platform}</span>
                     <span className="aws-mini-title">{it.title}</span>
-                    <span className="aws-mt2"><Status item={it} /></span>
+                    <Status item={it} className="aws-mt2" />
                   </Tilt>
                 </motion.button>
               ))}

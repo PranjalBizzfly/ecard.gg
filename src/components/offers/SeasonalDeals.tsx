@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Gift, Snowflake, Sparkles } from "lucide-react";
-import { activeCampaigns, campaignEnd, validity } from "@/lib/offers";
+import { activeCampaigns, businessDay, campaignEnd, currentDeals, validity } from "@/lib/offers";
 
 export interface DealCard { href: string; title: string; blurb: string }
 
@@ -26,6 +26,8 @@ export function SeasonalDeals({ pages }: { pages: DealCard[] }) {
     return () => { clearTimeout(first); clearInterval(t); };
   }, []);
   const live = now ? activeCampaigns(new Date(now)) : [];
+  // The same list as the footer, so both always agree.
+  const dated = new Map(now ? currentDeals(businessDay(new Date(now))).map((d) => [`/${d.slug}`, d]) : []);
   return (
     <section id="deals" className="deals" aria-labelledby="deals-h">
       <div className="deals-head">
@@ -34,27 +36,27 @@ export function SeasonalDeals({ pages }: { pages: DealCard[] }) {
         <p>Live offers with their dates, and every campaign page in one place.</p>
       </div>
       {live.map((o) => (
-        <article key={o.id} className="deal-live offer" data-theme={o.theme}>
+        <article key={o.slug} className="deal-live offer" data-theme={o.theme}>
           <div>
             <span className="offer-badge">Live Now</span>
             <h3>{o.title}</h3>
             <p>{o.description}</p>
             {o.discount && <p className="offer-off">{o.discount}</p>}
             <p className="offer-valid">Valid {validity(o)}</p>
-            <Link href={o.cta.href} className="offer-cta">{o.cta.label}</Link>
+            <Link href={`/${o.slug}`} className="offer-cta">{o.ctaLabel ?? "See Details"}</Link>
           </div>
           <Countdown end={campaignEnd(o)} now={now} />
         </article>
       ))}
       <ul className="deals-grid">
         {pages.map((p) => {
-          const c = live.find((o) => o.cta.href === p.href);
+          const c = dated.get(p.href);
           const Icon = iconFor(p.href);
           return (
             <li key={p.href}>
-              <Link href={p.href} className="deal-card" data-live={c ? "" : undefined}>
+              <Link href={p.href} className="deal-card" data-live={c?.status === "live" ? "" : undefined}>
                 <span className="deal-ico" aria-hidden><Icon /></span>
-                {c && <span className="offer-badge">{c.discount ?? "Live now"}</span>}
+                {c && <span className="offer-badge">{c.status === "live" ? (c.published && c.discount) || "Live now" : "Upcoming"}</span>}
                 <h3>{p.title}</h3>
                 <p>{p.blurb}</p>
                 <span className="deal-more">Dates and terms →</span>

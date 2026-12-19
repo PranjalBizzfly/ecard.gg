@@ -1,42 +1,9 @@
 /* Motion layer (components/Motion.tsx). Only active when html.mo-on is set, which
-   Motion.tsx skips for visitors who prefer reduced motion. Reveals use the individual
-   translate/rotate/scale properties so they never fight a component's own transform. */
+   Motion.tsx skips for visitors who prefer reduced motion. Scroll reveals run from there. */
 @layer components {
-  .mo-on [data-mo] {
-    --mo-d: calc(var(--mo-i, 0) * 70ms);
-    transition: opacity .7s var(--mo-d) ease, translate .8s var(--mo-d) cubic-bezier(.2,.8,.2,1), rotate .9s var(--mo-d) cubic-bezier(.2,.8,.2,1), scale .7s var(--mo-d) cubic-bezier(.34,1.56,.64,1), clip-path .9s var(--mo-d) cubic-bezier(.7,0,.2,1), filter .7s var(--mo-d) ease;
-  }
-  .mo-on [data-mo]:not(.mo-in) { opacity: 0; }
-
-  /* Headings: wipe in from the left. */
-  .mo-on [data-mo="wipe"]:not(.mo-in) { clip-path: inset(0 100% 0 0); translate: -12px 0; }
-  .mo-on [data-mo="wipe"].mo-in { clip-path: inset(-10% -2% -10% 0); }
-  /* Feature cards: flip up in 3D. */
-  .mo-on [data-mo="flip"] { transform-origin: 50% 100%; }
-  .mo-on [data-mo="flip"]:not(.mo-in) { rotate: x 38deg; translate: 0 30px; }
-  /* Steps: slide in from alternating sides. */
-  .mo-on [data-mo="slide"][data-side="l"]:not(.mo-in) { translate: -48px 0; }
-  .mo-on [data-mo="slide"][data-side="r"]:not(.mo-in) { translate: 48px 0; }
-  /* Callouts: springy pop. */
-  .mo-on [data-mo="pop"]:not(.mo-in) { scale: .85; }
-  /* Split columns: drift up with blur. */
-  .mo-on [data-mo="drift"]:not(.mo-in) { translate: 0 24px; filter: blur(6px); }
-  /* Related pages: fan out like dealt cards. */
-  .mo-on [data-mo="fan"] { transform-origin: 50% 120%; }
-  .mo-on [data-mo="fan"]:not(.mo-in) { rotate: z -9deg; translate: 0 40px; }
-  /* Stats: rise and grow. */
-  .mo-on [data-mo="rise"]:not(.mo-in) { translate: 0 36px; scale: .9; }
-  /* Home steps: swing down like a hanging sign. */
-  .mo-on [data-mo="swing"] { transform-origin: 50% 0; }
-  .mo-on [data-mo="swing"]:not(.mo-in) { rotate: x -70deg; }
-  /* FAQ and forms: zoom out from slightly larger. */
-  .mo-on [data-mo="zoom"]:not(.mo-in) { scale: 1.06; filter: blur(4px); }
-  /* Paragraphs: gentle fade up. */
-  .mo-on [data-mo="fade"]:not(.mo-in) { translate: 0 14px; }
-
   /* 3D tilt with a light that follows the pointer. */
-  .mo-on :is(.ip-card, .hm-step, .hm-stat, .hm-card-hover, .ip-faq-box) { transform-style: preserve-3d; }
   .mo-on .mo-tilting {
+    transform-style: preserve-3d;
     transform: perspective(900px) rotateX(var(--rx, 0)) rotateY(var(--ry, 0)) translateZ(6px) !important;
     transition: transform .12s ease-out !important;
     background-image: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--color-brand-600, #7f19f7) 14%, transparent), transparent 60%);

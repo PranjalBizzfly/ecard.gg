@@ -11,6 +11,9 @@ const footer = html.slice(html.lastIndexOf("<footer"));
 const hrefs = new Set([...footer.matchAll(/href="(\/[^"#?]*)"/g)].map((m) => m[1]));
 
 const expected = NEW_GROUPS.flatMap((k) => PLAN[k].map(([s]) => `/${s}`));
+// The footer lists only live and upcoming deals; every deal page is linked from its "All deals" page.
+const pricing = await (await fetch(base + "/pricing")).text();
+for (const m of pricing.matchAll(/href="(\/deals\/[^"#?]*)"/g)) hrefs.add(m[1]);
 const missing = expected.filter((p) => !hrefs.has(p));
 console.log(`New architecture pages: ${expected.length}. Linked in footer: ${expected.length - missing.length}. Total footer links: ${hrefs.size}.`);
 missing.forEach((m) => console.log("MISSING", m));

@@ -175,7 +175,7 @@ h3("Offers And Seasonal Deals");
 {
   const live = CAMPAIGNS.filter((c) => c.published);
   md += live.length
-    ? bullets(live.map((c) => `**${c.title}** (${c.start} to ${c.end}): ${c.description}${c.discount ? ` Discount: ${c.discount}.` : " No discount is stated."} Page: ${url(c.cta.href)}`)) + "\n"
+    ? bullets(live.map((c) => `**${c.title}** (${c.startDate} to ${c.endDate}): ${c.description ?? ""}${c.discount ? ` Discount: ${c.discount}.` : " No discount is stated."} Page: ${url(`/${c.slug}`)}`)) + "\n"
     : "No offers are published.\n\n";
   p("Only the offers above are published. Offers show on the site only between their dates. No discount code or percentage is published unless it is written above.");
 }
@@ -319,7 +319,7 @@ const QUICK: { q: string; a: string; also: string[]; src: PageDef | string }[] =
   { q: "How do I sign up?", a: `Go to ${SITE.signUp}. Enter your name, an optional workspace name, your email and a password, and pick a plan.`, also: ["create account", "register", "get started", "open an account"], src: P.account },
   { q: "How do I sign in or reset my password?", a: `Sign in at ${SITE.signIn} with your email and password (plus an authenticator code if 2FA is on). Forgot your password? Use ${SITE.forgotPassword}. Lost your 2FA device? Sign in with a saved recovery code.`, also: ["login", "log in", "forgot password", "can't sign in", "locked out", "2FA lost"], src: P.account },
   { q: "What is the Fair Price Guarantee?", a: `Country-based pricing: countries are placed in tiers by GDP per capita (World Bank). ${DISCOUNTS_APPROVED ? "" : "Discount percentages are not confirmed yet (\"Rate To Be Confirmed\"), so no percentage can be quoted. "}Use the Contact page to confirm your country's tier.`, also: ["country discount", "regional pricing", "discount for India", "PPP pricing", "fair pricing"], src: P.fair },
-  { q: "Are there any offers or discounts right now?", a: (() => { const live = CAMPAIGNS.filter((c) => c.published); return live.length ? `${live.map((c) => `${c.title} (${c.start} to ${c.end}): ${c.description}`).join(" ")} No discount code or percentage is published.` : "No offers are published right now."; })(), also: ["deals", "coupon", "promo code", "Christmas offer", "sale"], src: url("/deals") },
+  { q: "Are there any offers or discounts right now?", a: (() => { const live = CAMPAIGNS.filter((c) => c.published); return live.length ? `${live.map((c) => `${c.title} (${c.startDate} to ${c.endDate}): ${c.description ?? ""}`).join(" ")} No discount code or percentage is published.` : "No offers are published right now."; })(), also: ["deals", "coupon", "promo code", "Christmas offer", "sale"], src: url("/pricing#deals") },
   { q: "Has eCard won any awards?", a: verifiedAwards.length ? `Yes: ${verifiedAwards.map((a) => `${a.title} (${a.platform}${a.year ? `, ${a.year}` : ""})`).join("; ")}.` : "No verified awards are published yet. G2, Capterra and other review platforms are listed only as places customers may review eCard in future; they are not awards.", also: ["awards", "recognition", "ratings", "reviews", "G2 rating"], src: P.awards },
 ];
 for (const x of QUICK) md += faq(x.q, x.a, typeof x.src === "string" ? x.src : link(x.src), x.also);

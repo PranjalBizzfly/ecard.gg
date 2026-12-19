@@ -2,27 +2,32 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { afterHydration } from "@/lib/after-hydration";
 
 /**
- * Site-wide motion layer. Finds elements by class and gives each kind its own effect:
- *  - scroll reveals (headings are left to TypingHeadings): cards flip up in 3D, steps slide from alternating sides,
- *    callouts pop, stats count up, related cards fan out
+ * Site-wide motion layer. Finds elements by class:
+ *  - scroll reveals: each kind eases in its own way the first time it scrolls into view; stats count up.
+ *    Anything already on screen when it is found just stays, so nothing blinks on load.
  *  - pointer: 3D tilt with a moving light on cards, magnetic buttons, click ripples,
  *    parallax depth on hero mockups
+ * Reveals use the Web Animations API with opacity, translate, rotate and scale only: the browser runs them off
+ * the main thread, they never fight a component's own transform or transitions, and they leave no markup behind.
  * Everything is skipped when the visitor prefers reduced motion.
  */
-const REVEAL: [selector: string, effect: string][] = [
-  [".ip-cards > li, .hm-uc-item", "flip"],
-  [".ip-steps > li", "slide"],
-  [".ip-callout", "pop"],
-  [".ip-split > *", "drift"],
-  [".ip-related li", "fan"],
-  [".hm-stat", "rise"],
-  [".hm-step", "swing"],
-  [".ip-faq-box, .ip-form", "zoom"],
-  [".prose-j > p, .prose-j > ul", "fade"],
+const EASE = "cubic-bezier(.22, 1, .36, 1)";
+const DURATION = 750;
+const STAGGER = 60;
+const REVEAL: [selector: string, from: (index: number) => Keyframe][] = [
+  [".ip-cards > li, .hm-uc-item, .hm-step", () => ({ translate: "0 28px" })],
+  [".ip-steps > li", (i) => ({ translate: `${i % 2 ? 24 : -24}px 0` })],
+  [".ip-callout, .ip-faq-box, .ip-form", () => ({ scale: 0.97 })],
+  [".ip-split > *", () => ({ translate: "0 24px" })],
+  [".ip-related li", () => ({ rotate: "-2deg", translate: "0 24px" })],
+  [".hm-stat", () => ({ translate: "0 24px", scale: 0.96 })],
+  [".prose-j > p, .prose-j > ul", () => ({ translate: "0 14px" })],
 ];
+const BLOCKS = REVEAL.map(([sel]) => sel).join(", ");
+// Headings rise on their own, unless they are part of a block above or of a section with its own animation.
+REVEAL.push(["main :is(h1, h2, h3)", () => ({ translate: "0 18px" })]);
 const TILT = ".ip-card, .hm-step, .hm-stat, .hm-card-hover, .pricing-card, .ip-faq-box";
 const MAGNET = ".btn-primary, .btn-ghost, .hm-btn, .hm-outline, .hdr-cta, .ip-cta-btn";
 const PARALLAX = ".pm, .hm-hero [data-depth]";
@@ -30,17 +35,20 @@ const PARALLAX = ".pm, .hm-hero [data-depth]";
 function countUp(el: HTMLElement) {
   const raw = el.textContent ?? "";
   const m = /^(\D*)(\d[\d,]*)(.*)$/.exec(raw);
-  if (!m || el.dataset.counted) return;
-  el.dataset.counted = "1";
+  const node = el.firstChild;
+  if (!m || !(node instanceof Text) || el.childNodes.length > 1) return;
   const [, pre, num, post] = m;
   const target = Number(num.replace(/,/g, ""));
+  // "1 days" can fit on one line where "14 days" needs two: hold the final height while counting.
+  el.style.minHeight = `${el.offsetHeight}px`;
   const start = performance.now();
   const dur = 1100;
   const step = (t: number) => {
     const k = Math.min(1, (t - start) / dur);
     const eased = 1 - Math.pow(1 - k, 3);
-    el.textContent = `${pre}${Math.round(target * eased).toLocaleString("en-IN")}${post}`;
+    node.data = `${pre}${Math.round(target * eased).toLocaleString("en-IN")}${post}`;
     if (k < 1) requestAnimationFrame(step);
+    else el.style.minHeight = "";
   };
   requestAnimationFrame(step);
 }
@@ -54,47 +62,54 @@ export function Motion() {
     root.classList.add("mo-on");
 
     // Scroll reveals, with a stagger among siblings.
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        const el = e.target as HTMLElement;
-        el.classList.add("mo-in");
-        el.querySelectorAll<HTMLElement>(".hm-stat-num").forEach(countUp);
-        io.unobserve(el);
-      }
-    }, { threshold: 0 });
+    const pending = new Map<Element, (index: number) => Keyframe>();
     const seen = new WeakSet<Element>();
-    const t0 = performance.now();
-    let tries = 0;
-    let retryTimer = 0;
-    // React must own an element (hydration done) before we add attributes to it, or dev builds warn about a mismatch.
-    const owned = (el: Element) => Object.keys(el).some((k) => k.startsWith("__reactFiber$")) || performance.now() - t0 > 10000;
+    const checked = new WeakSet<Element>();
+    const io = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        const el = target as HTMLElement;
+        const first = !checked.has(el); // the first report says where it was when found
+        checked.add(el);
+        if (!isIntersecting) continue;
+        io.unobserve(el);
+        el.querySelectorAll<HTMLElement>(".hm-stat-num").forEach(countUp);
+        const from = pending.get(el);
+        pending.delete(el);
+        if (first || !from) continue;
+        const index = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
+        const heading = /^H[1-3]$/.test(el.tagName);
+        el.animate([{ opacity: 0, ...from(index) }, {}], { duration: DURATION, delay: heading ? 0 : Math.min(index, 5) * STAGGER, easing: EASE, fill: "backwards" });
+      }
+    }, { rootMargin: "0px 0px 40px 0px" }); // starts just before it is visible, so it never flashes first
     const scan = () => {
-      let waiting = false;
-      for (const [sel, fx] of REVEAL) {
+      for (const [sel, from] of REVEAL) {
         document.querySelectorAll<HTMLElement>(sel).forEach((el) => {
-          if (seen.has(el) || el.closest(".m-sheet, .mega, footer")) return;
-          if (!owned(el)) { waiting = true; return; }
+          if (seen.has(el)) return;
           seen.add(el);
-          const idx = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
-          el.dataset.mo = fx;
-          el.style.setProperty("--mo-i", String(Math.min(idx, 8)));
-          if (fx === "slide") el.dataset.side = idx % 2 ? "r" : "l";
-          // Already on screen at load: show without waiting.
-          const r = el.getBoundingClientRect();
-          if (r.top < innerHeight * 0.9 && r.bottom > 0) requestAnimationFrame(() => { el.classList.add("mo-in"); el.querySelectorAll<HTMLElement>(".hm-stat-num").forEach(countUp); });
-          else io.observe(el);
+          if (el.closest(".m-sheet, .mega, footer")) return;
+          if (/^H[1-3]$/.test(el.tagName) && (el.closest(BLOCKS) || el.closest("[data-no-typing]"))) return;
+          pending.set(el, from);
+          io.observe(el);
         });
       }
-      if (waiting && tries++ < 40) retryTimer = window.setTimeout(scan, 120);
     };
-    const mo = new MutationObserver(() => scan());
-    const cancelStart = afterHydration(() => { scan(); mo.observe(document.body, { childList: true, subtree: true }); });
+    scan();
+    // New content (tabs, filters): one scan per frame at most, and only when elements were added.
+    let scanRaf = 0;
+    const mo = new MutationObserver((records) => {
+      if (scanRaf || !records.some((r) => [...r.addedNodes].some((n) => n instanceof Element))) return;
+      scanRaf = requestAnimationFrame(() => { scanRaf = 0; scan(); });
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
 
     // Pointer effects (fine pointers only, so touch scrolling stays smooth).
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     let raf = 0;
     let last: PointerEvent | null = null;
+    let card: HTMLElement | null = null;
+    let btn: HTMLElement | null = null;
+    const dropCard = () => { card?.classList.remove("mo-tilting"); card?.style.removeProperty("--rx"); card?.style.removeProperty("--ry"); card = null; };
+    const dropBtn = () => { btn?.classList.remove("mo-magnet"); btn?.style.removeProperty("--bx"); btn?.style.removeProperty("--by"); btn = null; };
     const onMove = (ev: PointerEvent) => {
       last = ev;
       if (raf) return;
@@ -102,36 +117,37 @@ export function Motion() {
         raf = 0;
         const e = last!;
         const t = e.target as Element | null;
-        const card = t?.closest<HTMLElement>(TILT);
-        document.querySelectorAll<HTMLElement>(".mo-tilting").forEach((c) => { if (c !== card) { c.classList.remove("mo-tilting"); c.style.removeProperty("--rx"); c.style.removeProperty("--ry"); } });
-        if (card) {
-          const r = card.getBoundingClientRect();
-          const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        const nextCard = t?.closest<HTMLElement>(TILT) ?? null;
+        const nextBtn = t?.closest<HTMLElement>(MAGNET) ?? null;
+        // Measure everything first, then write, so the browser lays out at most once per frame.
+        const cr = nextCard?.getBoundingClientRect();
+        const br = nextBtn?.getBoundingClientRect();
+        const depth = [...document.querySelectorAll<HTMLElement>(PARALLAX)].map((p) => ({ p, r: p.getBoundingClientRect() }));
+        if (card !== nextCard) dropCard();
+        if (btn !== nextBtn) dropBtn();
+        card = nextCard;
+        btn = nextBtn;
+        if (card && cr) {
+          const x = (e.clientX - cr.left) / cr.width, y = (e.clientY - cr.top) / cr.height;
           card.classList.add("mo-tilting");
-          card.style.setProperty("--rx", `${(0.5 - y) * 9}deg`);
-          card.style.setProperty("--ry", `${(x - 0.5) * 11}deg`);
+          card.style.setProperty("--rx", `${(0.5 - y) * 6}deg`);
+          card.style.setProperty("--ry", `${(x - 0.5) * 7}deg`);
           card.style.setProperty("--mx", `${x * 100}%`);
           card.style.setProperty("--my", `${y * 100}%`);
         }
-        const btn = t?.closest<HTMLElement>(MAGNET);
-        document.querySelectorAll<HTMLElement>(".mo-magnet").forEach((b) => { if (b !== btn) { b.classList.remove("mo-magnet"); b.style.removeProperty("--bx"); b.style.removeProperty("--by"); } });
-        if (btn) {
-          const r = btn.getBoundingClientRect();
+        if (btn && br) {
           btn.classList.add("mo-magnet");
-          btn.style.setProperty("--bx", `${(e.clientX - r.left - r.width / 2) * 0.22}px`);
-          btn.style.setProperty("--by", `${(e.clientY - r.top - r.height / 2) * 0.3}px`);
+          btn.style.setProperty("--bx", `${(e.clientX - br.left - br.width / 2) * 0.12}px`);
+          btn.style.setProperty("--by", `${(e.clientY - br.top - br.height / 2) * 0.16}px`);
         }
-        document.querySelectorAll<HTMLElement>(PARALLAX).forEach((p) => {
-          const r = p.getBoundingClientRect();
-          if (r.bottom < 0 || r.top > innerHeight) return;
-          const dx = (e.clientX - (r.left + r.width / 2)) / innerWidth;
-          const dy = (e.clientY - (r.top + r.height / 2)) / innerHeight;
-          p.style.setProperty("--px", dx.toFixed(3));
-          p.style.setProperty("--py", dy.toFixed(3));
-        });
+        for (const { p, r } of depth) {
+          if (r.bottom < 0 || r.top > innerHeight) continue;
+          p.style.setProperty("--px", ((e.clientX - (r.left + r.width / 2)) / innerWidth).toFixed(3));
+          p.style.setProperty("--py", ((e.clientY - (r.top + r.height / 2)) / innerHeight).toFixed(3));
+        }
       });
     };
-    const onLeave = () => document.querySelectorAll<HTMLElement>(".mo-tilting, .mo-magnet").forEach((c) => c.classList.remove("mo-tilting", "mo-magnet"));
+    const onLeave = () => { dropCard(); dropBtn(); };
     if (fine) {
       document.addEventListener("pointermove", onMove, { passive: true });
       document.addEventListener("pointerleave", onLeave);
@@ -152,7 +168,7 @@ export function Motion() {
     document.addEventListener("pointerdown", onDown);
 
     return () => {
-      cancelStart(); io.disconnect(); mo.disconnect(); clearTimeout(retryTimer);
+      io.disconnect(); mo.disconnect(); cancelAnimationFrame(scanRaf); onLeave();
       document.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerleave", onLeave);
       document.removeEventListener("pointerdown", onDown);

@@ -836,7 +836,7 @@ html.ek-no-site-footer .site-footer:not(.ek-foot-bottom) { display: none; }
   .ek-landing .l3-hero-scene { top: 40px; bottom: auto; height: 300px; }
   .ek-landing .l3-hero-shade { background: linear-gradient(180deg, transparent 0%, transparent 52%, rgb(7 5 15 / .7) 64%, var(--bg)); }
 }
-.ek-landing .l3-how-pin { top: var(--nav-h, 62px); height: calc(100svh - var(--nav-h, 62px)); }
+.ek-landing .l3-how-pin { top: var(--nav-stuck, 62px); height: calc(100svh - var(--nav-stuck, 62px)); }
 .ek-landing .l3-sec, .ek-landing [id] { scroll-margin-top: 80px; }
 
 /* The site's sample screens (HeroMock) carry their own window chrome and "Sample" label. */

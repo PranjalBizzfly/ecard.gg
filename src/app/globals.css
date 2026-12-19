@@ -224,10 +224,3 @@ body { background: var(--color-page); color: var(--color-ink-900); overflow-x: c
   .reveal { animation: reveal .6s ease both; }
   @keyframes reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 }
-
-/* Heading typing animation (components/TypingHeadings.tsx) */
-.tw-ch { opacity: 0; animation: tw-in 1ms linear forwards; }
-@keyframes tw-in { to { opacity: 1; } }
-.tw-typing::after { content: ""; display: inline-block; width: 0.08em; height: 0.9em; margin-left: 0.06em; vertical-align: -0.08em; background: var(--color-brand-600); }
-@keyframes tw-caret { 50% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .tw-ch { opacity: 1; animation: none; } }

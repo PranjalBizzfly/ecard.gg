@@ -25,13 +25,14 @@
   --maxw: 1568px;
   --gutter: clamp(16px, 4vw, 32px);
   --nav-h: 76px;
+  /* Visible header height once the page is scrolled: use it for anything that sticks below the header. */
+  --nav-stuck: 62px;
 }
 html.dark {
   --brand-strong: var(--color-brand-700); /* ecard.gg dark accent-foreground #d9b8ff */
   --shadow: 0 18px 40px rgb(0 0 0 / .45), 0 4px 10px rgb(0 0 0 / .25);
   --shadow-lg: 0 24px 60px -20px rgb(0 0 0 / .7);
 }
-:root[data-scrolled] { --nav-h: 62px; }
 
 /* ---------- §1 global ---------- */
 @layer base {
@@ -92,17 +93,19 @@ html.dark {
   /* ---------- §2 header ---------- */
   .site-header {
     position: sticky; top: 0; z-index: 100;
-    background: color-mix(in srgb, var(--bg) 92%, transparent);
-    -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px);
-    border-bottom: 1px solid var(--line); transition: box-shadow .3s;
+    /* Solid: a see-through blurred header would be redrawn on every scrolled frame. */
+    background: var(--bg);
+    border-bottom: 1px solid var(--line); transition: box-shadow .35s, translate .35s cubic-bezier(.22,1,.36,1);
   }
-  :root[data-scrolled] .site-header { box-shadow: 0 6px 24px rgb(0 0 0 / .12); }
+  /* Scrolled: the header slides up to --nav-stuck and its row stays centred. Its box keeps its height, so the page never shifts. */
+  :root[data-scrolled] .site-header { box-shadow: 0 6px 24px rgb(0 0 0 / .12); translate: 0 calc(var(--nav-stuck) - var(--nav-h)); }
+  :root[data-scrolled] .site-header .nav-wrap { translate: 0 calc((var(--nav-h) - var(--nav-stuck)) / 2); }
   .site-header .nav-wrap {
     height: var(--nav-h); max-width: var(--maxw); margin: 0 auto; display: flex; align-items: center; gap: 18px;
-    padding-inline: 20px; transition: height .3s; position: relative;
+    padding-inline: 20px; transition: translate .35s cubic-bezier(.22,1,.36,1); position: relative;
   }
   .site-header .nav { display: none; list-style: none; margin: 0 auto; padding: 0; gap: 2px; }
-  .site-header .nav > li { height: var(--nav-h); display: flex; align-items: center; position: static; transition: height .3s; }
+  .site-header .nav > li { height: var(--nav-h); display: flex; align-items: center; position: static; }
 
   .site-header .logo { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
   .site-header .logo img { transition: transform .9s cubic-bezier(.2,.8,.2,1); }
@@ -281,7 +284,7 @@ html.dark {
   .dir-chip.is-on { border: 2px solid var(--brand); background: var(--brand-soft); padding: 9px 15px; }
   .dir-chip.is-on small { color: var(--brand-strong); }
   .dir-empty { margin-top: 32px; color: var(--ink-mute); }
-  .dir-sec { margin-top: 56px; scroll-margin-top: calc(var(--nav-h) + 24px); }
+  .dir-sec { margin-top: 56px; scroll-margin-top: calc(var(--nav-stuck) + 24px); }
   .dir-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line); position: relative; }
   .dir-head h2 { position: relative; margin: 0; font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; color: var(--ink); }
   .dir-head h2::after { content: ""; position: absolute; left: 0; bottom: -17px; width: 48px; height: 3px; border-radius: 2px; background: var(--brand); }

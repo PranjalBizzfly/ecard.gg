@@ -40,7 +40,7 @@
 @media (min-width: 1024px) { .ixd-cols { grid-template-columns: 15rem minmax(0, 1fr); gap: 40px; align-items: start; } }
 
 .ixd-side { min-width: 0; }
-@media (min-width: 1024px) { .ixd-side { position: sticky; top: calc(var(--nav-h) + 24px); } }
+@media (min-width: 1024px) { .ixd-side { position: sticky; top: calc(var(--nav-stuck) + 24px); } }
 .ixd-sort { margin: 0; padding: 0; border: 0; min-width: 0; }
 .ixd-sort legend, .ixd-side-h { margin: 0 0 10px; padding: 0; font-size: .74rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-mute); }
 .ixd-sort-opts { display: flex; flex-wrap: wrap; gap: 4px 16px; }
@@ -58,7 +58,7 @@
 .ixd-cat[aria-current="true"] small { color: var(--brand-strong); }
 
 /* ---------- Results ---------- */
-.ixd-results { min-width: 0; scroll-margin-top: calc(var(--nav-h) + 24px); }
+.ixd-results { min-width: 0; scroll-margin-top: calc(var(--nav-stuck) + 24px); }
 .ixd-results-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 .ixd-h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; color: var(--ink); overflow-wrap: anywhere; }
 .ixd-blurb { margin: 6px 0 0; color: var(--ink-soft); }

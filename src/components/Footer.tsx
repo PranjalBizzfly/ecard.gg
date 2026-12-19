@@ -52,6 +52,7 @@ const G = {
   developerSites: { title: "Developer Sites", key: "developerSites", items: PLAN.developerSites, all: true },
   corporateSites: { title: "Corporate Sites", key: "corporateSites", items: PLAN.corporateSites, all: true },
   reportingSites: { title: "Reporting Sites", key: "reportingSites", items: PLAN.reportingSites, all: true },
+  // The footer draws this column from src/content/campaigns.ts (live and next upcoming only); this full list feeds .md-site.json.
   deals: { title: "Deals", key: "deals", items: PLAN.deals, all: true },
 } satisfies Record<string, Group>;
 

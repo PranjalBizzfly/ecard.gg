@@ -95,7 +95,7 @@ export function OffersWidget() {
           {count === 0 && <p className="offers-empty">There is no live offer right now.</p>}
           <ul>
             {offers.map((o) => (
-              <li key={o.id} className="offer" data-theme={o.theme}>
+              <li key={o.slug} className="offer" data-theme={o.theme}>
                 <span className="offer-art" aria-hidden>{o.theme === "christmas" ? <><Snowflake /><Snowflake /><Snowflake /></> : <><Sparkles /><Sparkles /><Sparkles /></>}</span>
                 <span className="offer-gift" aria-hidden><Gift /></span>
                 {o.badge && <span className="offer-badge"><Sparkles aria-hidden />{o.badge}</span>}
@@ -103,7 +103,7 @@ export function OffersWidget() {
                 <p>{o.description}</p>
                 {o.discount && <p className="offer-off">{o.discount}</p>}
                 <p className="offer-valid"><CalendarDays aria-hidden />Valid {validity(o)}</p>
-                <Link href={o.cta.href} className="offer-cta">{o.cta.label}<ArrowRight aria-hidden /></Link>
+                <Link href={`/${o.slug}`} className="offer-cta">{o.ctaLabel ?? "See Details"}<ArrowRight aria-hidden /></Link>
               </li>
             ))}
           </ul>
