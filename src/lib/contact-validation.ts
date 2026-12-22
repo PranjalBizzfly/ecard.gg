@@ -1,4 +1,4 @@
-import { countryByIso } from "@/content/countries";
+import { countryByIso, phonePrefixError } from "@/content/countries";
 
 export type ContactField = "name" | "email" | "country" | "phone" | "company" | "topic" | "otherTopic" | "companyCount" | "message";
 export type ContactValues = Record<ContactField, string>;
@@ -55,6 +55,9 @@ export function validateField(field: ContactField, raw: string, all?: Partial<Co
       if (!v) return "Please enter your phone number.";
       if (!/^\d+$/.test(v)) return "Use digits only.";
       const c = countryByIso((all?.country ?? "").trim());
+      // A wrong first digit can't be fixed by typing more, so it is reported before the length.
+      const prefix = c && phonePrefixError(c.iso, v);
+      if (prefix) return prefix;
       const [min, max] = c ? [c.min, c.max] : [6, 15];
       if (v.length < min || v.length > max) {
         const need = min === max ? `${min}` : `${min} to ${max}`;

@@ -159,3 +159,15 @@ body:has([data-sticky-bottom][data-show="true"]) .offers-fab { bottom: 96px; }
 html:not(.dark) .l7f { background: var(--color-surface); color: var(--color-ink-950); border-top-color: var(--color-ink-100); --f-muted: var(--color-ink-500); --f-line: var(--color-ink-100); --f-accent: var(--color-brand-700); }
 html:not(.dark) .l7f :is(.l7f-col h3, .l7f-col a:hover, .l7-btn-ghost) { color: var(--color-ink-950); }
 html:not(.dark) .l7f .l7-btn-ghost { border-color: var(--color-ink-100); background: transparent; }
+
+/* Confirmation after the frontend-only Contact and Book A Demo submit (src/lib/mock-send.ts). */
+.form-done { display: grid; justify-items: start; gap: .75rem; outline: none; }
+.form-done-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--color-mint-100); color: var(--color-mint-600); }
+.form-done-ic svg { width: 24px; height: 24px; }
+.form-done h3 { font-size: 1.25rem; font-weight: 800; color: var(--color-ink-950); }
+.form-done p { max-width: 60ch; font-size: .92rem; line-height: 1.6; color: var(--color-ink-700); }
+.form-done p a { font-weight: 700; color: var(--color-brand-600); text-decoration: underline; text-underline-offset: 2px; }
+.form-done-slot { display: grid; gap: .35rem; width: 100%; margin: 0; padding: .9rem 1rem; border-radius: 12px; border: 1px solid var(--color-ink-100); background: var(--color-ink-50); font-size: .9rem; }
+.form-done-slot div { display: flex; flex-wrap: wrap; gap: .25rem .75rem; }
+.form-done-slot dt { min-width: 6.5rem; font-weight: 700; color: var(--color-ink-950); }
+.form-done-slot dd { margin: 0; color: var(--color-ink-700); }

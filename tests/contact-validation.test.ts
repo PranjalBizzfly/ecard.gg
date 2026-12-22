@@ -58,3 +58,39 @@ test("validateAll reports each bad field", () => {
   const e = validateAll({ ...OK, topic: "", companyCount: "", message: "x" });
   assert.ok(e.topic && e.companyCount && e.message);
 });
+
+const phone = (country: string, v: string) => validateField("phone", v, { ...OK, country });
+
+test("phone: India takes 10 digits starting with 6 to 9, and a wrong first digit shows at once", () => {
+  for (const d of "6789") assert.equal(phone("IN", d + "876543210"), undefined);
+  for (const d of "012345") assert.equal(phone("IN", d), "Indian mobile numbers must start with 6, 7, 8, or 9.");
+  assert.equal(phone("IN", "35435264564"), "Indian mobile numbers must start with 6, 7, 8, or 9.");
+  assert.match(phone("IN", "987654321") ?? "", /10 digits. You entered 9/);
+});
+
+test("phone: US, Canada, UK, Australia and UAE first digits and lengths", () => {
+  assert.equal(phone("US", "2125550123"), undefined);
+  assert.match(phone("US", "1125550123") ?? "", /can't start with 0 or 1/);
+  assert.match(phone("CA", "0") ?? "", /Canada can't start with 0 or 1/);
+  assert.equal(phone("GB", "7911123456"), undefined);
+  assert.match(phone("GB", "2071234567") ?? "", /start with 7/);
+  assert.equal(phone("AU", "412345678"), undefined);
+  assert.match(phone("AU", "212345678") ?? "", /start with 4/);
+  assert.equal(phone("AE", "501234567"), undefined);
+  assert.match(phone("AE", "50123456") ?? "", /9 digits/);
+  assert.equal(phone("DE", "15123456789"), undefined, "other countries: length only");
+});
+
+test("phone: switching country re-checks the same digits", () => {
+  assert.equal(phone("IN", "7911123456"), undefined);
+  assert.equal(phone("GB", "7911123456"), undefined);
+  assert.match(phone("AU", "7911123456") ?? "", /start with 4/);
+});
+
+test("phone input keeps digits only, drops a pasted dial code or leading 0, and blocks extra digits", async () => {
+  const { cleanPhone } = await import("../src/content/countries");
+  assert.equal(cleanPhone("IN", "+91 98765-43210"), "9876543210");
+  assert.equal(cleanPhone("GB", "07911 123456"), "7911123456");
+  assert.equal(cleanPhone("IN", "987654321099"), "9876543210");
+  assert.equal(cleanPhone("AE", "+971 50 123 4567"), "501234567");
+});

@@ -235,7 +235,7 @@ TV|Tuvalu|688|5|6
 VI|U.S. Virgin Islands|1340|7|7
 UG|Uganda|256|9|9
 UA|Ukraine|380|9|9
-AE|United Arab Emirates|971|8|9
+AE|United Arab Emirates|971|9|9
 GB|United Kingdom|44|10|10
 US|United States|1|10|10
 UY|Uruguay|598|8|8
@@ -259,3 +259,45 @@ export const COUNTRIES: Country[] = RAW.split("\n").map((line) => {
 });
 
 export const countryByIso = (iso: string) => COUNTRIES.find((c) => c.iso === iso);
+
+/**
+ * Allowed first digit of the national number (mobile numbers, without the country code or a leading 0).
+ * The same rules and wording as PRL.gg. Countries not listed here are checked for length only.
+ */
+const FIRST_DIGIT: Record<string, { test: RegExp; message: string }> = {
+  IN: { test: /^[6-9]/, message: "Indian mobile numbers must start with 6, 7, 8, or 9." },
+  GB: { test: /^7/, message: "UK mobile numbers start with 7. Leave out the first 0." },
+  AU: { test: /^4/, message: "Australian mobile numbers start with 4. Leave out the first 0." },
+  AE: { test: /^5/, message: "UAE mobile numbers start with 5. Leave out the first 0." },
+};
+
+/** The wrong-first-digit message, from the first digit typed. US and Canada: area codes start with 2 to 9. */
+export function phonePrefixError(iso: string, digits: string): string | undefined {
+  const c = countryByIso(iso);
+  const d = digits.trim();
+  if (!c || !d) return;
+  const rule = FIRST_DIGIT[c.iso] ?? (c.dial === "+1" ? { test: /^[2-9]/, message: `Area codes for ${c.name} can't start with 0 or 1.` } : undefined);
+  return rule && !rule.test.test(d) ? rule.message : undefined;
+}
+
+/** Example for the phone field: a sample Indian mobile, otherwise how many digits to type. */
+export function phonePlaceholder(iso: string): string {
+  const c = countryByIso(iso);
+  if (!c) return "Phone number";
+  if (c.iso === "IN") return "98765 43210";
+  return `${c.min === c.max ? c.min : `${c.min} to ${c.max}`} digits`;
+}
+
+/**
+ * Digits only, at most the country's maximum. A pasted dial code (+91…) or trunk zero (07…) is dropped
+ * first, so "+91 98765 43210" becomes "9876543210", and digits past the maximum are blocked.
+ */
+export function cleanPhone(iso: string, raw: string): string {
+  let digits = raw.replace(/\D/g, "");
+  const c = countryByIso(iso);
+  const max = c?.max ?? FALLBACK[1];
+  const dial = c?.dial.slice(1) ?? "";
+  if (c && digits.length > max && digits.startsWith(dial)) digits = digits.slice(dial.length);
+  else if (digits.length > max && digits.startsWith("0")) digits = digits.slice(1);
+  return digits.slice(0, max);
+}

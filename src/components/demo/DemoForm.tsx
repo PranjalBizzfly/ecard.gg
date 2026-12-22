@@ -1,19 +1,20 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
-import { CalendarCheck, ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { CalendarCheck, CheckCircle2, ChevronLeft, ChevronRight } from "lucide-react";
 import { DEMO } from "@/content/demo";
-import { DEFAULT_COUNTRY, countryByIso } from "@/content/countries";
+import { DEFAULT_COUNTRY, cleanPhone, phonePlaceholder } from "@/content/countries";
 import { SITE } from "@/content/site";
 import { CountrySelect } from "../interactive/CountrySelect";
 import { TimeZonePicker } from "./TimeZonePicker";
-import { DEMO_FIELDS, dateRange, isBookable, validateDemoField, validateDemo, type DemoErrors, type DemoField, type DemoValues } from "@/lib/demo-validation";
+import { DEMO_FIELDS, dateRange, isBookable, validateDemoField, validateDemo, type DemoField, type DemoValues } from "@/lib/demo-validation";
 import { allZones, zoneOption } from "@/lib/zones";
 import { addDays, formatIn, weekday, zonedToUtc } from "@/lib/tz";
 import { useIsClient } from "@/lib/use-client";
-import { salesforgeTracking } from "@/lib/salesforge/tracking";
+import { mockSend } from "@/lib/mock-send";
 
-type Status = { state: "idle" | "sending" } | { state: "failed"; message: string } | { state: "sent"; business: string; visitor: string };
+/** Frontend only for now (src/lib/mock-send.ts): nothing is sent; the confirmation repeats the chosen slot. */
+type Status = { state: "idle" | "sending" } | { state: "sent"; day: string; business: string; visitor?: string; zone: string };
 const WEEK = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 const monthName = (m: string) => new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${m}-01T00:00:00Z`));
 const Req = () => <span className="req" aria-hidden> *</span>;
@@ -28,11 +29,13 @@ function Form() {
   const id = (f: string) => `${uid}-${f}`;
   const [now] = useState(() => new Date());
   const range = dateRange(now);
-  const [v, setV] = useState<DemoValues>(() => ({ name: "", email: "", country: DEFAULT_COUNTRY, phone: "", company: "", notes: "", date: "", time: "", timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || DEMO.timeZone }));
+  const blank = (): DemoValues => ({ name: "", email: "", country: DEFAULT_COUNTRY, phone: "", company: "", notes: "", date: "", time: "", timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || DEMO.timeZone });
+  const [v, setV] = useState<DemoValues>(blank);
   const [touched, setTouched] = useState<Partial<Record<DemoField, boolean>>>({});
   const [tried, setTried] = useState(false);
-  const [server, setServer] = useState<DemoErrors>({});
   const [status, setStatus] = useState<Status>({ state: "idle" });
+  const done = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (status.state === "sent") done.current?.focus(); }, [status.state]);
   const [month, setMonth] = useState(range.min.slice(0, 7));
 
   // Offsets and abbreviations follow the selected date, so daylight saving is right for that day.
@@ -49,12 +52,12 @@ function Form() {
     { label: "Afternoon", slots: DEMO.slots.filter((t) => t >= "12:00") },
   ].filter((p) => p.slots.length);
 
-  const set = (f: DemoField, value: string) => { setV((s) => ({ ...s, [f]: value })); setServer((s) => ({ ...s, [f]: undefined })); };
+  const set = (f: DemoField, value: string) => setV((s) => ({ ...s, [f]: value }));
   const blur = (f: DemoField) => () => setTouched((t) => ({ ...t, [f]: true }));
   // Email waits for blur, so half-typed addresses are not flagged.
   const err = (f: DemoField) => {
     const e = validateDemoField(f, v[f], v, now);
-    return (e && (tried || touched[f] || (v[f].trim() !== "" && f !== "email")) ? e : undefined) ?? server[f];
+    return e && (tried || touched[f] || (v[f].trim() !== "" && f !== "email")) ? e : undefined;
   };
   const aria = (f: DemoField) => ({ "aria-invalid": !!err(f), "aria-describedby": err(f) ? id(`${f}-e`) : undefined });
   const msg = (f: DemoField) => (err(f) ? <p id={id(`${f}-e`)} className="cf-error">{err(f)}</p> : null);
@@ -80,31 +83,36 @@ function Form() {
     const bad = DEMO_FIELDS.find((f) => errors[f]);
     if (bad) { document.getElementById(id(bad))?.focus(); return; }
     setStatus({ state: "sending" });
-    try {
-      const res = await fetch("/api/demo", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...v, tracking: salesforgeTracking() }) });
-      const data = (await res.json()) as { ok: boolean; errors?: DemoErrors & { form?: string }; business?: string; visitor?: string };
-      if (data.ok) { setStatus({ state: "sent", business: data.business!, visitor: data.visitor! }); return; }
-      setServer(data.errors ?? {});
-      setStatus({ state: "failed", message: data.errors?.form ?? "Please fix the highlighted fields and try again." });
-    } catch {
-      setStatus({ state: "failed", message: "We couldn't reach the server. Check your connection." });
-    }
+    await mockSend();
+    const at = slotAt(v.time, v.date);
+    setStatus({
+      state: "sent",
+      day: new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: DEMO.timeZone }).format(at),
+      business: `${formatIn(at, DEMO.timeZone)} ${bizAbbr}`,
+      visitor: sameTime ? undefined : `${formatIn(at, v.timeZone, true)} ${myAbbr}`,
+      zone: v.timeZone,
+    });
+    setV(blank());
+    setTouched({});
+    setTried(false);
   };
 
   if (status.state === "sent") {
     return (
-      <div className="demo-done" role="status">
-        <h3>Your demo request is in.</h3>
-        <p><b>{DEMO.zoneName} time:</b> {status.business}</p>
-        <p><b>Your time:</b> {status.visitor}</p>
-        <p>We&apos;ll confirm by email.</p>
+      <div ref={done} tabIndex={-1} className="form-done" role="status">
+        <span className="form-done-ic" aria-hidden><CheckCircle2 /></span>
+        <h3>Demo Request Received</h3>
+        <dl className="form-done-slot">
+          <div><dt>Date</dt><dd>{status.day}</dd></div>
+          <div><dt>Time</dt><dd>{status.business} ({DEMO.zoneName} time)</dd></div>
+          {status.visitor && <div><dt>Your time</dt><dd>{status.visitor}</dd></div>}
+          <div><dt>Time zone</dt><dd>{status.zone}</dd></div>
+        </dl>
+        <p>This is a frontend demo preview and is not connected to a backend yet, so the booking was not sent. To book for real, email <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>.</p>
+        <button type="button" className="btn-ghost" onClick={() => setStatus({ state: "idle" })}>Book Another Demo</button>
       </div>
     );
   }
-
-  const c = countryByIso(v.country);
-  const slotText = chosen ? `${formatIn(chosen, DEMO.timeZone, true)} ${bizAbbr}; my time ${formatIn(chosen, v.timeZone, true)} (${v.timeZone})` : "";
-  const mailto = `mailto:${SITE.salesEmail}?subject=${encodeURIComponent("eCard demo request")}&body=${encodeURIComponent(`Name: ${v.name}\nPhone: ${c?.dial} ${v.phone}\nPreferred slot: ${slotText}\n\n${v.notes}`)}`;
 
   return (
     <form noValidate onSubmit={submit} className="demo">
@@ -117,21 +125,21 @@ function Form() {
         </div>
         <div>
           <label className="ip-label" htmlFor={id("email")}>Work email<Req /></label>
-          <input id={id("email")} required type="email" autoComplete="email" placeholder="Your work email address" className="ip-control" value={v.email} onChange={(e) => set("email", e.target.value)} onBlur={blur("email")} {...aria("email")} />
+          <input id={id("email")} required type="email" autoComplete="email" placeholder="name@company.com" className="ip-control" value={v.email} onChange={(e) => set("email", e.target.value)} onBlur={blur("email")} {...aria("email")} />
           {msg("email")}
         </div>
         <div>
           <label className="ip-label" htmlFor={id("phone")}>Phone<Req /></label>
           <div className="cc-row">
             <CountrySelect id={id("country")} value={v.country} onChange={(iso) => set("country", iso)} />
-            <input id={id("phone")} required type="tel" inputMode="numeric" autoComplete="tel-national" placeholder="Phone number" className="ip-control min-w-0 flex-1" maxLength={c?.max ?? 15}
-              value={v.phone} onChange={(e) => set("phone", e.target.value.replace(/\D/g, ""))} onBlur={blur("phone")} {...aria("phone")} />
+            <input id={id("phone")} required type="tel" inputMode="numeric" autoComplete="tel-national" placeholder={phonePlaceholder(v.country)} className="ip-control min-w-0 flex-1"
+              value={v.phone} onChange={(e) => set("phone", cleanPhone(v.country, e.target.value))} onBlur={blur("phone")} {...aria("phone")} />
           </div>
           {msg("phone")}
         </div>
         <div>
           <label className="ip-label" htmlFor={id("company")}>Company <span className="text-ink-500">(optional)</span></label>
-          <input id={id("company")} autoComplete="organization" className="ip-control" value={v.company} onChange={(e) => set("company", e.target.value)} onBlur={blur("company")} {...aria("company")} />
+          <input id={id("company")} autoComplete="organization" placeholder="Your company name" className="ip-control" value={v.company} onChange={(e) => set("company", e.target.value)} onBlur={blur("company")} {...aria("company")} />
           {msg("company")}
         </div>
         <div>
@@ -198,9 +206,6 @@ function Form() {
           </div>
         </div>
         <button type="submit" className="btn-primary w-full" disabled={status.state === "sending"}>{status.state === "sending" ? "Sending…" : "Book A Demo"}</button>
-        {status.state === "failed" && (
-          <p className="cf-error" role="alert">{status.message} <button type="submit" className="demo-link">Retry</button> or <a className="demo-link" href={mailto}>email {SITE.salesEmail}</a>.</p>
-        )}
       </fieldset>
     </form>
   );
