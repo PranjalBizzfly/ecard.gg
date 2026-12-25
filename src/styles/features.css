@@ -122,13 +122,24 @@ body:has([data-sticky-bottom][data-show="true"]) .offers-fab { bottom: 96px; }
 .plan-strip small { display: block; color: var(--color-ink-500); }
 
 /* ---------- footer icon row (FOLLOW US) ----------
-   One look for every footer (site footer and /ecard landing footer): round 40px buttons in eCard colours,
-   tinted card fill and hairline border from the footer tokens (light by default, html.dark), filled brand purple
-   on hover and keyboard focus. Five buttons with 8px gaps are 232px, so the row fits a 320px phone. */
-.site-footer .foot-social { gap: 8px; flex-wrap: wrap; }
-.site-footer .foot-social svg { width: 17px; height: 17px; }
-.site-footer .foot-social li > * { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; background: var(--ft-card); border: 1px solid var(--ft-line); color: var(--foot-accent); transition: transform .2s, background-color .2s, border-color .2s, color .2s; }
-.site-footer .foot-social li > *:hover, .site-footer .foot-social a:focus-visible { background: var(--color-brand-600); border-color: var(--color-brand-600); color: #fff; transform: translateY(-2px); }
+   Every footer (site footer and /ecard landing footer): 44px rounded-square tiles in each brand's colour with a
+   white mark, as on the reference: Facebook blue, Instagram gradient, LinkedIn blue, X black, Email red.
+   Same in light and dark mode (X gets a hairline so it stays visible on the dark footer). */
+.site-footer .foot-social { gap: 10px; flex-wrap: nowrap; }
+.site-footer .foot-social svg { width: 22px; height: 22px; }
+.site-footer .foot-social li > * { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; color: #fff; border: 1px solid transparent; transition: transform .2s, filter .2s; }
+.site-footer .foot-social li[data-net="facebook"] > * { background: #1877f2; }
+.site-footer .foot-social li[data-net="facebook"] svg { width: 24px; height: 24px; }
+.site-footer .foot-social li[data-net="instagram"] > * { background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5); }
+.site-footer .foot-social li[data-net="linkedin"] > * { background: #0a66c2; }
+.site-footer .foot-social li[data-net="linkedin"] svg { width: 20px; height: 20px; }
+.site-footer .foot-social li[data-net="x"] > * { background: #000; }
+.site-footer .foot-social li[data-net="x"] svg { width: 20px; height: 20px; }
+html.dark .site-footer .foot-social li[data-net="x"] > * { border-color: rgb(255 255 255 / .22); }
+.site-footer .foot-social li[data-net="email"] > * { background: #ea4335; }
+.site-footer .foot-social li > *:hover, .site-footer .foot-social a:focus-visible { filter: brightness(1.1); transform: translateY(-2px); }
+/* Five 44px tiles need 260px: on the narrowest phones they shrink a little so the last one (Email) is never clipped. */
+@media (max-width: 359px) { .site-footer .foot-social { gap: 6px; } .site-footer .foot-social li > * { width: 40px; height: 40px; } }
 @media (prefers-reduced-motion: reduce) { .site-footer .foot-social li > * { transition: none; } .site-footer .foot-social li > *:hover, .site-footer .foot-social a:focus-visible { transform: none; } }
 
 @media (prefers-reduced-motion: reduce) { .offer:hover, .offers-fab:hover { transform: none; } .offer::after { display: none; } .offer-art svg { animation: none; } }

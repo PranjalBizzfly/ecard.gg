@@ -3,7 +3,8 @@
 export function SocialIcon({ name }: { name: string }) {
   switch (name) {
     case "Facebook":
-      return <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.6 21v-7.4h2.5l.4-2.9h-2.9V8.9c0-.8.2-1.4 1.4-1.4h1.6V4.9c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2H8v2.9h2.5V21z" /></svg>;
+      // Round Facebook mark: white disc, the "f" shows the tile's blue through it.
+      return <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.7 4.53-4.7 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.49 0-1.95.93-1.95 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z" /></svg>;
     case "Instagram":
       return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" strokeWidth="1.8" /><circle cx="12" cy="12" r="3.7" fill="none" stroke="currentColor" strokeWidth="1.8" /><circle cx="16.9" cy="7.1" r="1.1" fill="currentColor" /></svg>;
     case "LinkedIn":
@@ -11,7 +12,8 @@ export function SocialIcon({ name }: { name: string }) {
     case "X":
       return <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3.5h3l-6.6 7.5 7.8 9.5h-6.1l-4.8-5.9-5.5 5.9H2.6l7.1-8L2.2 3.5h6.2l4.3 5.4zm-1 15.2h1.7L7.4 5.2H5.6z" /></svg>;
     case "Email":
-      return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="3" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="m4.5 7.5 7.5 5.6 7.5-5.6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+      // Solid white envelope; the flap line is the tile's red.
+      return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.2" fill="currentColor" /><path d="m3.6 6.6 8.4 6.2 8.4-6.2" fill="none" stroke="#ea4335" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" /></svg>;
     default:
       return null;
   }
