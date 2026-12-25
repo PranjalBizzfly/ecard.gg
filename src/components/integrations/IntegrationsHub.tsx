@@ -4,7 +4,7 @@ import { pathFor, trail } from "@/content/registry";
 import {
   CATEGORIES, DIRECTORY, DIRECTORY_SEO, EMPTY_TIPS, POPULAR, TOP_SEARCHES,
 } from "@/content/integrations-directory";
-import { Breadcrumbs, FaqList } from "@/components/blocks";
+import { FaqList } from "@/components/blocks";
 import { IntegrationsDirectory, type IntegrationsDirectoryProps } from "./IntegrationsDirectory";
 import "@/styles/integrations.css";
 
@@ -43,7 +43,6 @@ export function IntegrationsHub({ page }: { page: PageDef }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />
       <section className="ip ip-hero ixd-hero">
         <div className="container-x ixd-hero-inner">
-          <Breadcrumbs items={crumbs} />
           <span className="ip-eyebrow">Integrations Directory</span>
           <h1 className="ip-h1">eCard Integrations</h1>
           <p className="ip-intro">

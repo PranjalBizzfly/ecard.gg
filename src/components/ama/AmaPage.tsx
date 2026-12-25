@@ -2,7 +2,6 @@ import { ArrowDown, BookOpenCheck, ClipboardCheck, MessageCircleQuestion, Messag
 import type { PageDef } from "@/content/types";
 import { pathFor, trail } from "@/content/registry";
 import { AMA_STEPS, PUBLISHED_ANSWERS, topicLabel } from "@/content/ama";
-import { Breadcrumbs } from "@/components/blocks";
 import { JsonLd } from "@/components/JsonLd";
 import { AmaForm } from "./AmaForm";
 
@@ -20,7 +19,6 @@ export function AmaPage({ page }: { page: PageDef }) {
 
       <section className="ip-hero ama-hero">
         <div className="container-x ama-hero-inner">
-          <Breadcrumbs items={crumbs} />
           <span className="ip-eyebrow">Ask Me Anything (AMA)</span>
           <h1 className="ip-h1">{page.h1}</h1>
           <p className="ip-intro">{page.intro}</p>

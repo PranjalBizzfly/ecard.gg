@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSyncExternalStore, type ReactNode } from "react";
 import { Mail } from "lucide-react";
 import { SocialIcon } from "../FooterIcons";
-import { ALL_DEALS, currentDeals } from "@/lib/offers";
+import { ALL_DEALS, currentDeals, offerPath } from "@/lib/offers";
 import { BUILD_DAY, useBusinessDay } from "@/lib/use-business-day";
 import { useIsClient } from "@/lib/use-client";
 import { isPlaceholder, useSiteContent, useSitePages, useSocials, type MdLink } from "@/lib/md";
@@ -52,7 +52,7 @@ const LinkGroup = ({ g }: { g: Group }) => (
   </nav>
 );
 
-/** Live deals, then the next upcoming ones, from src/content/campaigns.ts. With none, only "All deals" is left. */
+/** Up to 2 live offers, then the next 3 upcoming, from src/content/offers.ts; each links to its own page. With none, only "See All Offers" is left. */
 function DealsGroup({ title }: { title: string }) {
   const deals = currentDeals(useBusinessDay());
   // Prerendered HTML can be older than today, so it lists the deals without claiming a status.
@@ -63,13 +63,13 @@ function DealsGroup({ title }: { title: string }) {
       {deals.length > 0 && (
         <ul>
           {deals.map((d) => (
-            <li key={d.slug + d.startDate}>
-              <Link href={`/${d.slug}`}>{d.title}{client && <> <span className="foot-status" data-status={d.status}>{d.status === "live" ? "Live" : "Upcoming"}</span></>}</Link>
+            <li key={d.slug}>
+              <Link href={offerPath(d)}>{d.title}{client && <> <span className="foot-status" data-status={d.status}>{d.status === "live" ? "Live" : "Upcoming"}</span></>}</Link>
             </li>
           ))}
         </ul>
       )}
-      <Link href={ALL_DEALS} className="foot-more">All deals</Link>
+      <Link href={ALL_DEALS} className="foot-more">See All Offers</Link>
     </nav>
   );
 }

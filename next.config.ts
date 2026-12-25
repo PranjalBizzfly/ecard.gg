@@ -40,6 +40,10 @@ const nextConfig: NextConfig = {
       { source: "/recognition", destination: "/about-ecard/awards-and-recognition", permanent: true },
       { source: "/company/recognition", destination: "/about-ecard/awards-and-recognition", permanent: true },
       { source: "/fair-price-guarantee", destination: "/pricing/fair-price-guarantee", permanent: true },
+      // Old deal URLs of offers that are still live or upcoming → their pages under Pricing. Retired deal pages are gone (404).
+      { source: "/deals", destination: "/pricing/deals_and_offers", permanent: true },
+      ...([["christmas", "christmas_offer"], ["boxing-day", "boxing_day_offer"], ["year-end-clearance", "year_end_offer"], ["new-year", "new_year_offer"], ["valentines-day", "valentines_day_offer"], ["easter", "easter_offer"]] as const)
+        .map(([from, to]) => ({ source: `/deals/${from}`, destination: `/pricing/deals_and_offers/${to}`, permanent: true })),
       // Directory-style names → the existing Integrations Directory
       { source: "/apps", destination: "/integrations", permanent: true },
       { source: "/apps-directory", destination: "/integrations", permanent: true },

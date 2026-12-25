@@ -19,7 +19,7 @@
     background: radial-gradient(circle, var(--ip-soft-bg), transparent 68%); }
   .ip-hero-inner { position: relative; z-index: 10; padding-block: 4rem; }
   @media (min-width: 640px) { .ip-hero-inner { padding-block: 6rem; } }
-  .ip-hero-grid { margin-top: 1.5rem; display: grid; align-items: center; gap: 2.5rem; }
+  .ip-hero-grid { display: grid; align-items: center; gap: 2.5rem; }
   @media (min-width: 1024px) { .ip-hero-grid.has-visual { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); } }
   @media (min-width: 1280px) { .ip-hero-grid { gap: 4rem; } }
   .ip-hero-grid.is-centred { text-align: center; justify-items: center; }
@@ -39,13 +39,6 @@
   .ip .btn-primary:hover svg:last-child { translate: 4px; }
 
   /* Breadcrumb */
-  .ip-crumbs { font-size: .875rem; color: var(--ip-mute); }
-  .ip-crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem; }
-  .ip-crumbs li { display: flex; align-items: center; gap: .375rem; }
-  .ip-crumbs a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .3s, color .2s; }
-  .ip-crumbs a:hover { color: var(--ip-brand); background-size: 100% 1.5px; }
-  .ip-crumbs [aria-current] { max-width: 16rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: var(--ip-soft); }
-  .ip-crumbs.is-centred ol { justify-content: center; }
 
   /* ---------- Hero product mock (browser window) ---------- */
   .pm { position: relative; margin: 0; padding: 28px 18px 30px; font-size: 13px; color: var(--ip-ink); }
@@ -142,7 +135,7 @@
   .ip-toc ul { margin-top: .75rem; display: grid; gap: .5rem; border-left: 1px solid var(--ip-line); }
   .ip-toc a { margin-left: -1px; display: block; border-left: 1px solid transparent; padding-left: 1rem; font-size: .875rem; color: var(--ip-soft); transition: color .2s, border-color .2s, padding .2s; }
   .ip-toc a:hover, .ip-toc a[aria-current] { border-color: var(--ip-brand); color: var(--ip-brand); }
-  @media (pointer: coarse) { .ip-toc a, .ip-crumbs a { min-height: 24px; min-width: 24px; display: inline-flex; align-items: center; } .ip-toc a { display: flex; } }
+  @media (pointer: coarse) { .ip-toc a { min-height: 24px; min-width: 24px; display: inline-flex; align-items: center; } .ip-toc a { display: flex; } }
 
   /* FAQ accordion */
   .ip-faq { margin-inline: auto; width: 100%; max-width: 48rem; scroll-margin-top: 6rem; border-top: 1px solid var(--ip-line); padding-block: 2.25rem; }

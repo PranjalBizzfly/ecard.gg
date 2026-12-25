@@ -174,5 +174,3 @@ html.dark .rc-badge{box-shadow:var(--shadow-card),inset 0 1px 0 rgb(255 255 255/
 }
 
 /* eCard additions: breadcrumb in the hero, theme icon contrast in light mode */
-.rc-crumbs{margin-bottom:18px}
-.rc-crumbs .ip-crumbs{margin:0}

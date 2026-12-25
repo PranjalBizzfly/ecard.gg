@@ -3,7 +3,7 @@ import { ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
 import type { PageDef } from "@/content/types";
 import { CATEGORIES, VERIFIED_FAQS } from "@/content/site";
 import { getPage, trail } from "@/content/registry";
-import { Breadcrumbs, CtaBand, FaqList, RelatedPages } from "./blocks";
+import { CtaBand, FaqList, RelatedPages } from "./blocks";
 import { SectionBlock, sectionId } from "./Sections";
 import { HeroMock, isPhoneMock, mockKindOf } from "./HeroMock";
 import { JsonLd } from "./JsonLd";
@@ -17,7 +17,7 @@ import { LEGAL_SLUGS } from "@/lib/md-legal";
 function layoutOf(page: PageDef) {
   const centred = page.category === "aboutus" || page.category === "company" || page.category === "corporate" || page.id === "help/faq";
   const tocType = page.variant === "guide" || page.variant === "support" || page.variant === "legal";
-  return { centred, tocType, isDeal: (page.id ?? page.slug).startsWith("deals/") };
+  return { centred, tocType };
 }
 
 function readMinutes(page: PageDef) {
@@ -35,12 +35,9 @@ function readMinutes(page: PageDef) {
   return Math.max(1, Math.round(words / 220));
 }
 
-function HeroButtons({ page, isDeal }: { page: PageDef; isDeal: boolean }) {
+function HeroButtons({ page }: { page: PageDef }) {
   if (page.id === "contact") {
     return <div className="ip-actions"><Link href={DEMO.path} className="btn-primary">Book A Demo <ArrowRight className="size-4" aria-hidden /></Link><a href="#form" className="btn-ghost">Send A Message</a></div>;
-  }
-  if (isDeal) {
-    return <div className="ip-actions"><a href="#form" className="btn-primary">Ask About This Offer <ArrowRight className="size-4" aria-hidden /></a></div>;
   }
   const secondary =
     page.variant === "feature" || page.variant === "guide" || page.variant === "reference"
@@ -55,20 +52,19 @@ function HeroButtons({ page, isDeal }: { page: PageDef; isDeal: boolean }) {
   );
 }
 
-function Hero({ page, centred, isDeal }: { page: PageDef; centred: boolean; isDeal: boolean }) {
+function Hero({ page, centred }: { page: PageDef; centred: boolean }) {
   const eyebrow = toTitleCase(page.eyebrow ?? CATEGORIES[page.category].label);
   const kind = mockKindOf(page);
   return (
     <header className="ip ip-hero" data-layout={centred ? "split-centred" : "split"}>
       <div className="container-x ip-hero-inner">
-        <Breadcrumbs items={trail(page.slug)} centred={false} />
         <div className="ip-hero-grid has-visual">
           <div className="min-w-0">
             <span className="ip-eyebrow">{eyebrow}</span>
             <h1 className="ip-h1">{toTitleCase(page.h1)}</h1>
             <p className="ip-intro">{page.intro}</p>
             <p className="ip-meta">{readMinutes(page)} min read</p>
-            <HeroButtons page={page} isDeal={isDeal} />
+            <HeroButtons page={page} />
           </div>
           <div className={`pm ${isPhoneMock(kind) ? "pm-phone" : "pm-tilt-r"}`}>
             <div aria-hidden className="pm-glow" />
@@ -89,18 +85,18 @@ function Hero({ page, centred, isDeal }: { page: PageDef; centred: boolean; isDe
 }
 
 export function PageView({ page }: { page: PageDef }) {
-  const { centred, tocType, isDeal } = layoutOf(page);
+  const { centred, tocType } = layoutOf(page);
   const related = page.related.map(getPage).filter((p): p is PageDef => !!p && p.slug !== page.slug).slice(0, 6);
   const headings = page.sections.flatMap((s) => ("heading" in s ? [s.heading] : []));
   const withToc = !centred && headings.length > 2 && (tocType || headings.length > 3);
   const crumbs = trail(page.slug);
-  const extra = getExtra(page.id ?? page.slug, page.title);
+  const extra = getExtra(page.id ?? page.slug);
   const formExtra = extra && isFormExtra(page.id ?? page.slug);
 
   return (
     <>
       <JsonLd page={page} crumbs={crumbs} />
-      <Hero page={page} centred={centred} isDeal={isDeal} />
+      <Hero page={page} centred={centred} />
       <div className="ip container-x ip-body">
         {extra && !formExtra && <div className="mb-12">{extra}</div>}
         <div className={`ip-layout ${withToc ? "has-toc" : ""} ${centred || !withToc ? "is-narrow" : ""}`}>
@@ -108,7 +104,7 @@ export function PageView({ page }: { page: PageDef }) {
             {/* Form pages: the form comes first, directly under the hero. */}
             {formExtra && (
               <section id="form" className="ip-sec" aria-labelledby="form-h">
-                <h2 id="form-h" className="ip-h2">{isDeal ? "Ask About This Offer" : "Send Us A Message"}</h2>
+                <h2 id="form-h" className="ip-h2">Send Us A Message</h2>
                 <div className="mt-6">{extra}</div>
               </section>
             )}

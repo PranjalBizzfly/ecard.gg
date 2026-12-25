@@ -1,4 +1,5 @@
 import type { CategoryKey } from "./types";
+import { DEALS_HUB_SLUG, OFFERS } from "./offers";
 
 /** Approved 300-route plan. Each entry: [slug, short title]. Content lives in src/content/pages/<category>.ts */
 export const PLAN: Record<CategoryKey, [string, string][]> = {
@@ -249,13 +250,6 @@ export const PLAN: Record<CategoryKey, [string, string][]> = {
     ["reporting-sites/speakup", "Speak-Up Site"], ["reporting-sites/ethics", "Ethics Site"],
     ["reporting-sites/complaints", "Complaints Site"], ["reporting-sites/surveys", "Surveys"],
   ],
-  deals: [
-    ["deals/black-friday", "Black Friday"], ["deals/cyber-monday", "Cyber Monday"], ["deals/11-11-singles-day", "11.11 Singles' Day"],
-    ["deals/christmas", "Christmas"], ["deals/new-year", "New Year"], ["deals/boxing-day", "Boxing Day"],
-    ["deals/year-end-clearance", "Year-End Clearance"], ["deals/easter", "Easter"], ["deals/valentines-day", "Valentine's Day"],
-    ["deals/summer-sale", "Summer Sale"], ["deals/back-to-business", "Back To Business"], ["deals/spring-sale", "Spring Sale"],
-    ["deals/anniversary", "Anniversary"], ["deals/founders-day", "Founders' Day"], ["deals/flash-sale", "Flash Sale"],
-    ["deals/lifetime-deal", "Lifetime Deal"], ["deals/startup-small-business", "Startup & Small Business"],
-    ["deals/world-productivity-day", "World Productivity Day"], ["deals/halloween", "Halloween"], ["deals/secret-deal", "Secret Deal"],
-  ],
+  // The Deals & Offers hub and one page per offer, all from src/content/offers.ts.
+  deals: [[DEALS_HUB_SLUG, "Deals & Offers"], ...OFFERS.map((o): [string, string] => [`${DEALS_HUB_SLUG}/${o.slug}`, o.title])],
 };

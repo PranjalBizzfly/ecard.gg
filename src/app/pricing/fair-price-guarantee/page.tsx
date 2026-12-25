@@ -20,7 +20,7 @@ export default function FairPricePage() {
   return (
     <>
       <JsonLd page={page} crumbs={trail(SLUG)} />
-      <FairPriceContent crumbs={trail(SLUG)} faqs={page.faqs ?? []} />
+      <FairPriceContent />
     </>
   );
 }

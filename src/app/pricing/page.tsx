@@ -1,17 +1,19 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getPage, pagesIn, trail, pathFor, titleFor } from "@/content/registry";
+import { getPage, trail, pathFor, titleFor } from "@/content/registry";
 import { pageMetadata } from "@/lib/seo";
 import { BASE_FEATURES, PLANS } from "@/content/site";
 import { PricingTable } from "@/components/interactive/PricingTable";
-import { Breadcrumbs, CtaBand, FaqList } from "@/components/blocks";
+import { CtaBand, FaqList } from "@/components/blocks";
 import { OffersButton } from "@/components/offers/OffersButton";
-import { SeasonalDeals } from "@/components/offers/SeasonalDeals";
+import { OfferHub } from "@/components/offers/OfferHub";
+import { ALL_DEALS } from "@/lib/offers";
 import { JsonLd } from "@/components/JsonLd";
 import { Check, Minus } from "lucide-react";
 import { DiscountTable } from "@/components/fair-price/FairPrice";
 import "@/styles/kit/tokens.css";
 import "@/styles/kit/fair-price.css";
+import "@/styles/kit/offers.css";
 
 export function generateMetadata() {
   const p = getPage("pricing");
@@ -43,7 +45,6 @@ export default function PricingPage() {
       <JsonLd page={page} crumbs={trail("pricing")} />
       <header className="ip ip-hero">
         <div className="container-x ip-hero-inner">
-          <Breadcrumbs items={trail("pricing")} centred />
           <div className="ip-hero-grid is-centred">
             <div className="mx-auto min-w-0 max-w-3xl">
               <span className="ip-eyebrow">{page.eyebrow ?? "Pricing"}</span>
@@ -90,7 +91,15 @@ export default function PricingPage() {
         </section>
 
         <div className="mt-16 flex justify-center"><OffersButton /></div>
-        <SeasonalDeals pages={pagesIn("deals").map((d) => ({ href: `/${d.slug}`, title: d.title, blurb: d.h1 }))} />
+        {/* Same data as the footer, the Offers popup and the Deals & Offers hub: src/content/offers.ts */}
+        <section id="deals-offers" className="of-page is-section" aria-labelledby="deals-offers-h">
+          <div className="of-head">
+            <span className="ip-eyebrow">DEALS &amp; OFFERS</span>
+            <h2 id="deals-offers-h" className="ip-h2"><Link href={ALL_DEALS} className="hover:underline">Deals &amp; Offers</Link></h2>
+            <p>Live and upcoming offers, each with its own page of dates and exact terms.</p>
+          </div>
+          <OfferHub compact />
+        </section>
 
         {page.faqs && <div className="mt-12"><FaqList id="faqs" faqs={page.faqs} heading="Pricing questions" /></div>}
       </div>

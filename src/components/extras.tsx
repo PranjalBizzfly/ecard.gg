@@ -44,14 +44,13 @@ const FORM_EXTRAS = new Set(["contact", "contact-sales", "help/contact-support"]
 
 /** True when the page's extra widget is an enquiry form (rendered as `section#form` in the article). */
 export function isFormExtra(slug: string) {
-  return !!FORM_PAGES[slug] || FORM_EXTRAS.has(slug) || slug.startsWith("deals/");
+  return !!FORM_PAGES[slug] || FORM_EXTRAS.has(slug);
 }
 
-export function getExtra(slug: string, title: string): ReactNode | null {
+export function getExtra(slug: string): ReactNode | null {
   if (EXTRAS[slug]) return EXTRAS[slug]();
   // Only forms listed in src/lib/salesforge/forms.ts get a formId and are sent to Salesforge.
   if (FORM_PAGES[slug]) return <ContactForm subject={FORM_PAGES[slug]} formId={slug === "contact/sales" ? "sales-enquiry" : undefined} />;
-  if (slug.startsWith("deals/")) return <ContactForm subject={`eCard ${title} enquiry`} formId="deal-enquiry" />;
   return null;
 }
 

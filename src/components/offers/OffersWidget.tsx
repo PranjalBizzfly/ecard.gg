@@ -5,12 +5,21 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, CalendarDays, Gift, Snowflake, Sparkles, Tag, X } from "lucide-react";
 import { DEMO } from "@/content/demo";
-import { OPEN_OFFERS, activeCampaigns, validity } from "@/lib/offers";
+import { ALL_DEALS, OPEN_OFFERS, activeCampaigns, offerPath, validity } from "@/lib/offers";
 import { useIsClient } from "@/lib/use-client";
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Bottom-left Offers button and its popup (auto-opens on every visit to the site when a live campaign asks for it). */
+/** Set once the popup has been shown in this browser tab's session, so it never opens by itself again until the tab is closed. */
+const SEEN_KEY = "hasSeenOffersPopup";
+const seen = () => { try { return sessionStorage.getItem(SEEN_KEY) === "true"; } catch { return false; } };
+const markSeen = () => { try { sessionStorage.setItem(SEEN_KEY, "true"); } catch { /* storage unavailable */ } };
+
+/**
+ * Bottom-left Offers button and its popup. Mounted once in the root layout, so it survives in-site navigation.
+ * It opens by itself only once a session (on the first page load, after the home intro); the button and
+ * "Offers & Deals" links still open it any time.
+ */
 export function OffersWidget() {
   const client = useIsClient();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -24,6 +33,7 @@ export function OffersWidget() {
     const d = dialog.current;
     if (!d || d.open) return;
     d.showModal();
+    markSeen();
     setOpen(true);
   }, []);
   const finish = useCallback(() => {
@@ -61,16 +71,17 @@ export function OffersWidget() {
   useEffect(() => {
     const toggle = () => (dialog.current?.open ? dismiss() : show());
     window.addEventListener(OPEN_OFFERS, toggle);
-    // Opens on each page load (not on in-site navigation, this widget stays mounted).
+    // Once a session: reloads, typed URLs and server redirects within the session don't reopen it.
     let timer: ReturnType<typeof setTimeout> | undefined;
     const auto = () => {
-      // Wait for the home intro to leave first.
       const intro = document.documentElement.dataset.intro;
-      if (intro === "play" || intro === "exit") { timer = setTimeout(auto, 300); return; }
+      // Wait for the home intro, and for the /ecard preloader and motto popup, to leave first.
+      if (intro === "play" || intro === "exit" || document.documentElement.dataset.landing === "busy") { timer = setTimeout(auto, 300); return; }
+      if (seen()) return;
       // Never stacks on another popup (e.g. the /ecard intro).
       if (!document.querySelector('dialog[open], [aria-modal="true"]')) show();
     };
-    if (activeCampaigns().some((c) => c.autoOpen)) timer = setTimeout(auto, 600);
+    if (!seen() && activeCampaigns().some((c) => c.autoOpen)) timer = setTimeout(auto, 600);
     return () => { window.removeEventListener(OPEN_OFFERS, toggle); clearTimeout(timer); };
   }, [show, dismiss]);
 
@@ -100,15 +111,15 @@ export function OffersWidget() {
                 <span className="offer-gift" aria-hidden><Gift /></span>
                 {o.badge && <span className="offer-badge"><Sparkles aria-hidden />{o.badge}</span>}
                 <h3>{o.title}</h3>
-                <p>{o.description}</p>
+                <p>{o.summary}</p>
                 {o.discount && <p className="offer-off">{o.discount}</p>}
                 <p className="offer-valid"><CalendarDays aria-hidden />Valid {validity(o)}</p>
-                <Link href={`/${o.slug}`} className="offer-cta">{o.ctaLabel ?? "See Details"}<ArrowRight aria-hidden /></Link>
+                <Link href={offerPath(o)} className="offer-cta">View {o.title}<ArrowRight aria-hidden /></Link>
               </li>
             ))}
           </ul>
           <div className="offers-foot">
-            <Link href="/pricing#deals" className="btn-ghost">All Deals<ArrowRight className="size-4" aria-hidden /></Link>
+            <Link href={ALL_DEALS} className="btn-ghost">See All Offers<ArrowRight className="size-4" aria-hidden /></Link>
             <Link href={DEMO.path} className="btn-ghost">Book A Demo</Link>
           </div>
         </div>

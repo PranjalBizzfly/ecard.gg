@@ -10,7 +10,7 @@
 | Website | https://ecard.gg |
 | Document | Ask Me Anything (AMA) Knowledge Base |
 | Version | 1.0.0 |
-| Last Updated | 2026-12-19 |
+| Last Updated | 2026-12-24 |
 | Facts verified against ecard.gg on | 2026-11-25 |
 | Purpose | Grounded answers for the AMA assistant, and a downloadable reference of what the eCard website states about the product, plans, integrations, security, support and policies. |
 | Built from | The website's own content: plans and pricing, the page registry (pages marked verified), integrations directory, Fair Price data, recognition data, demo booking settings, contact form rules and offers. |
@@ -225,7 +225,7 @@ Page: [Fair Price Guarantee](https://ecard.gg/pricing/fair-price-guarantee). Cou
 
 ### Offers And Seasonal Deals
 
-- **Christmas** (2026-12-14 to 2026-12-26): Christmas parties and client lunches leave a pile of cards. Scan them on the Free plan or the 14-day Professional trial. No discount is stated. Page: https://ecard.gg/deals/christmas
+- **Christmas Offer** (2026-12-14 to 2026-12-26): Christmas parties and client lunches leave a pile of cards. Scan them on the Free plan or the 14-day Professional trial. No discount is stated. Page: https://ecard.gg/pricing/deals_and_offers/christmas_offer
 
 Only the offers above are published. Offers show on the site only between their dates. No discount code or percentage is published unless it is written above.
 
@@ -761,11 +761,11 @@ Source: [Fair Price Guarantee](https://ecard.gg/pricing/fair-price-guarantee)
 
 #### Q: Are there any offers or discounts right now?
 
-Christmas (2026-12-14 to 2026-12-26): Christmas parties and client lunches leave a pile of cards. Scan them on the Free plan or the 14-day Professional trial. No discount code or percentage is published.
+Christmas Offer (2026-12-14 to 2026-12-26): Christmas parties and client lunches leave a pile of cards. Scan them on the Free plan or the 14-day Professional trial. No discount code or percentage is published.
 
 Also asked as: deals · coupon · promo code · Christmas offer · sale
 
-Source: https://ecard.gg/pricing#deals
+Source: https://ecard.gg/pricing/deals_and_offers
 
 #### Q: Has eCard won any awards?
 
@@ -3311,6 +3311,126 @@ No security contact is published. Write to contact@ecard.gg asking for one, with
 
 Source: [Trust Site](https://ecard.gg/corporate-sites/trust-site)
 
+**Christmas Offer** (https://ecard.gg/pricing/deals_and_offers/christmas_offer)
+
+#### Q: Is there a Christmas discount on eCard?
+
+No discount code is published. The verified ways to save are the ₹0 Free plan, the 14-day Professional trial and yearly billing, which saves about two months.
+
+Source: [Christmas Offer](https://ecard.gg/pricing/deals_and_offers/christmas_offer)
+
+#### Q: Will my trial run out over the holidays?
+
+The trial lasts 14 days from when you create the workspace, so start it when you expect the most cards.
+
+Source: [Christmas Offer](https://ecard.gg/pricing/deals_and_offers/christmas_offer)
+
+#### Q: Do guests need an app to save my details?
+
+No. Your digital business card opens in any browser from a QR code or link.
+
+Source: [Christmas Offer](https://ecard.gg/pricing/deals_and_offers/christmas_offer)
+
+#### Q: Can I talk to someone before the new year?
+
+Yes. Use the enquiry form on this page or write to contact@ecard.gg; replies come on working days.
+
+Source: [Christmas Offer](https://ecard.gg/pricing/deals_and_offers/christmas_offer)
+
+**Boxing Day Offer** (https://ecard.gg/pricing/deals_and_offers/boxing_day_offer)
+
+#### Q: Is there a Boxing Day sale on eCard?
+
+No sale price is published. The 14-day Professional trial and the Free plan let you evaluate eCard at no cost.
+
+Source: [Boxing Day Offer](https://ecard.gg/pricing/deals_and_offers/boxing_day_offer)
+
+#### Q: What happens when the trial ends?
+
+Choose a paid plan or continue on Free. Nothing is charged during the trial.
+
+Source: [Boxing Day Offer](https://ecard.gg/pricing/deals_and_offers/boxing_day_offer)
+
+#### Q: Can I change the AI model used for scanning?
+
+Yes. Add keys for several providers and eCard rotates and fails over when one is rate-limited.
+
+Source: [Boxing Day Offer](https://ecard.gg/pricing/deals_and_offers/boxing_day_offer)
+
+**Year-End Offer** (https://ecard.gg/pricing/deals_and_offers/year_end_offer)
+
+#### Q: Does eCard offer a year-end discount?
+
+No campaign discount is published. Yearly billing, which saves about two months, is the verified saving.
+
+Source: [Year-End Offer](https://ecard.gg/pricing/deals_and_offers/year_end_offer)
+
+#### Q: Is GST charged?
+
+GST is applied where applicable and shown at checkout.
+
+Source: [Year-End Offer](https://ecard.gg/pricing/deals_and_offers/year_end_offer)
+
+#### Q: How can we pay?
+
+In India by UPI, net banking, wallets, EMI or cards. International customers pay by card.
+
+Source: [Year-End Offer](https://ecard.gg/pricing/deals_and_offers/year_end_offer)
+
+#### Q: Can Enterprise pricing fit our budget cycle?
+
+Enterprise pricing is custom. Write to contact@ecard.gg or use the enquiry form.
+
+Source: [Year-End Offer](https://ecard.gg/pricing/deals_and_offers/year_end_offer)
+
+**New Year Offer** (https://ecard.gg/pricing/deals_and_offers/new_year_offer)
+
+#### Q: Is there a New Year price on eCard?
+
+No special price is published. The Free plan, the 14-day trial and yearly billing are the verified ways to save.
+
+Source: [New Year Offer](https://ecard.gg/pricing/deals_and_offers/new_year_offer)
+
+#### Q: How long does a large backlog take?
+
+Each card is one photo. Many people clear a few hundred cards in an afternoon.
+
+Source: [New Year Offer](https://ecard.gg/pricing/deals_and_offers/new_year_offer)
+
+#### Q: Can I import contacts I already have?
+
+Yes. Bulk import and export are included on every plan.
+
+Source: [New Year Offer](https://ecard.gg/pricing/deals_and_offers/new_year_offer)
+
+**Valentine's Day Offer** (https://ecard.gg/pricing/deals_and_offers/valentines_day_offer)
+
+#### Q: Is there a Valentine's Day discount?
+
+No discount is published. Use the Free plan, the 14-day trial or yearly billing to save.
+
+Source: [Valentine's Day Offer](https://ecard.gg/pricing/deals_and_offers/valentines_day_offer)
+
+#### Q: Can I see whether a client opened my card?
+
+Yes. Link tracking shows opens of your card, PDFs and WhatsApp links.
+
+Source: [Valentine's Day Offer](https://ecard.gg/pricing/deals_and_offers/valentines_day_offer)
+
+**Easter Offer** (https://ecard.gg/pricing/deals_and_offers/easter_offer)
+
+#### Q: Is there an Easter discount?
+
+No discount is published. Use the Free plan, the trial or yearly billing to save.
+
+Source: [Easter Offer](https://ecard.gg/pricing/deals_and_offers/easter_offer)
+
+#### Q: Can temporary stand staff scan cards?
+
+Yes. The Scan-only guest role lets helpers capture cards while the workspace stays private.
+
+Source: [Easter Offer](https://ecard.gg/pricing/deals_and_offers/easter_offer)
+
 ## 10. Strict Fallback / Boundary Rules
 
 The AMA assistant follows these rules for every question:
@@ -3479,3 +3599,10 @@ Every page marked verified on the website, with its summary.
 | Onboarding | https://ecard.gg/customer-sites/onboarding | Instead of a separate onboarding subdomain, eCard's getting-started guide walks you from sign-up to your first scan, digital card and first intro email. |
 | Integrations Hub | https://ecard.gg/developer-sites/integrations-hub | A technical look at eCard's named integrations grouped by how data moves (into, out of or through eCard), with the details the site does and doesn't document. |
 | Trust Site | https://ecard.gg/corporate-sites/trust-site | A trust center collects security controls, certifications and documents. eCard has no trust subdomain; here are the verified controls and the gaps. |
+| Deals & Offers | https://ecard.gg/pricing/deals_and_offers | Every live and upcoming eCard offer in one place, with dates, exact terms and the verified ways to save: the Free plan, the 14-day trial and yearly billing. |
+| Christmas Offer | https://ecard.gg/pricing/deals_and_offers/christmas_offer | Scan the cards from Christmas parties and client lunches with eCard: start on the ₹0 Free plan or a 14-day Professional trial with no card needed. |
+| Boxing Day Offer | https://ecard.gg/pricing/deals_and_offers/boxing_day_offer | Use the quiet Boxing Day to test eCard with your own cards: a 14-day Professional trial with no card, then stay on Free at ₹0 or pick a plan. |
+| Year-End Offer | https://ecard.gg/pricing/deals_and_offers/year_end_offer | Planning next year's software budget? eCard yearly billing saves about two months, Free costs ₹0, and the Fair Price Guarantee prices plans by country. |
+| New Year Offer | https://ecard.gg/pricing/deals_and_offers/new_year_offer | Start the new year with a clean contact list: scan last year's visiting cards on eCard's ₹0 Free plan or a 14-day Professional trial with no card. |
+| Valentine's Day Offer | https://ecard.gg/pricing/deals_and_offers/valentines_day_offer | Use Valentine's Day to check in with clients you have not spoken to in months. eCard's Free plan is ₹0 and the Professional trial needs no card. |
+| Easter Offer | https://ecard.gg/pricing/deals_and_offers/easter_offer | Easter sits in a busy spring trade-show season. Time eCard's 14-day Professional trial to cover the fair and follow-ups, or start on the ₹0 Free plan. |

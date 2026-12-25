@@ -52,7 +52,7 @@ const G = {
   developerSites: { title: "Developer Sites", key: "developerSites", items: PLAN.developerSites, all: true },
   corporateSites: { title: "Corporate Sites", key: "corporateSites", items: PLAN.corporateSites, all: true },
   reportingSites: { title: "Reporting Sites", key: "reportingSites", items: PLAN.reportingSites, all: true },
-  // The footer draws this column from src/content/campaigns.ts (live and next upcoming only); this full list feeds .md-site.json.
+  // The footer draws this column from src/content/offers.ts (1-2 live and the next 3 upcoming); this full list feeds .md-site.json.
   deals: { title: "Deals", key: "deals", items: PLAN.deals, all: true },
 } satisfies Record<string, Group>;
 
@@ -100,7 +100,6 @@ function inOrder(g: Group, slugs: string[]) {
 }
 inOrder(G.contact, ["contact", "contact/sales", "contact/media", "contact/partners", "contact/locations"]);
 inOrder(G.legal, ["legal", "legal/terms-of-service", "legal/privacy-policy", "legal/cookie-policy", "legal/accessibility", "legal/notices", "legal/disclaimer", "legal/licenses", "legal/data-processing"]);
-inOrder(G.deals, ["black-friday", "cyber-monday", "11-11-singles-day", "christmas", "new-year", "boxing-day", "year-end-clearance", "easter", "valentines-day", "summer-sale", "spring-sale", "halloween", "world-productivity-day", "back-to-business", "anniversary", "founders-day", "flash-sale", "lifetime-deal", "startup-small-business", "secret-deal"].map((s) => `deals/${s}`));
 
 /** "Why eCard" points — verified product facts only. */
 const WHY = [

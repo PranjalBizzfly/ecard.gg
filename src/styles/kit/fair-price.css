@@ -1,10 +1,6 @@
 /* Fair Price Guarantee page (ported from the design kit). Shared page styles first, then the page layer. Built on kit/tokens.css. */
 .pp-hero{position:relative;overflow:hidden;padding:150px 0 56px;background:radial-gradient(60% 70% at 80% 0%,color-mix(in srgb,var(--primary) 16%,transparent),transparent 70%),var(--bg)}
 .pp-grid-bg{position:absolute;inset:0;background-image:linear-gradient(color-mix(in srgb,var(--text) 5%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--text) 5%,transparent) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(70% 60% at 50% 20%,#000,transparent 75%);-webkit-mask-image:radial-gradient(70% 60% at 50% 20%,#000,transparent 75%)}
-.pp-crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:22px;font-size:13px;color:var(--text-faint)}
-.pp-crumbs a{color:var(--text-muted)}
-.pp-crumbs a:hover{color:var(--primary)}
-.pp-crumbs [aria-current]{color:var(--text)}
 .pp-title{margin-top:16px;max-width:880px;font-family:var(--font-heading);font-weight:800;font-size:clamp(36px,5.4vw,64px);line-height:1.04;letter-spacing:-.04em;color:var(--text);text-wrap:balance}
 .pp-lead{margin-top:20px;max-width:680px;font-size:clamp(16px,1.4vw,19px);line-height:1.65;color:var(--text-muted)}
 .pp-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
@@ -308,7 +304,6 @@ html:not(.dark) .fp-badge[data-tier=review]{color:#b45309}
 .fp-page .pp-hero { padding-top: 56px; }
 @media (max-width: 640px) { .fp-page .pp-hero { padding-top: 36px; } }
 .fp-page [id] { scroll-margin-top: 90px; }
-.pp-crumb { display: inline-flex; align-items: center; gap: 8px; }
 /* Perspective floor grid behind the hero (the kit's "hero-plane"). */
 .fp-plane { position: absolute; left: -20%; right: -20%; bottom: -2px; height: 46%; z-index: 0; pointer-events: none; opacity: .5;
   background: linear-gradient(color-mix(in srgb, var(--primary) 22%, transparent) 1px, transparent 1px) 0 0 / 100% 44px, linear-gradient(90deg, color-mix(in srgb, var(--primary) 22%, transparent) 1px, transparent 1px) 0 0 / 64px 100%;

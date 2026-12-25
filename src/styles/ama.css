@@ -5,7 +5,6 @@ html.dark .ama { --ama-warm: var(--color-amber-500); }
 
 .ama-hero-inner { position: relative; z-index: 10; padding-block: 3rem 3.25rem; }
 @media (min-width: 640px) { .ama-hero-inner { padding-block: 4.5rem 4.5rem; } }
-.ama-hero .ip-crumbs { margin-bottom: 1.25rem; }
 
 .ama-sec { padding-block: 3.5rem; scroll-margin-top: calc(var(--nav-stuck) + 16px); }
 @media (min-width: 1024px) { .ama-sec { padding-block: 5rem; } }

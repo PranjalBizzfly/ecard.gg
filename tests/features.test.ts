@@ -6,7 +6,7 @@ import { formatIn, zonedToUtc } from "../src/lib/tz";
 import { allZones, searchZones } from "../src/lib/zones";
 import { currencyFor, detectCountry, money } from "../src/lib/currency";
 import { activeCampaigns, campaignEnd } from "../src/lib/offers";
-import { CAMPAIGNS } from "../src/content/campaigns";
+import { OFFERS } from "../src/content/offers";
 
 const NOW = new Date("2026-12-14T12:00:00Z"); // Monday in India
 const logger = { warn() {}, error() {}, info() {} };
@@ -82,7 +82,7 @@ test("country detection order and currency", () => {
 });
 
 test("offers show only when published and inside their dates", () => {
-  const c = { ...CAMPAIGNS[0], published: true };
+  const c = { ...OFFERS[0], published: true };
   assert.equal(activeCampaigns(NOW, [c]).length, 1);
   assert.equal(activeCampaigns(new Date("2026-12-27T00:00:00+05:30"), [c]).length, 0);
   assert.equal(activeCampaigns(NOW, [{ ...c, published: false }]).length, 0);

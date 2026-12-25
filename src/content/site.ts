@@ -69,7 +69,7 @@ export const CATEGORIES: Record<CategoryKey, { label: string; base: string; blur
   developerSites: { label: "Developer Sites", base: "developer-sites", blurb: "Developer and technical areas." },
   corporateSites: { label: "Corporate Sites", base: "corporate-sites", blurb: "Corporate information areas." },
   reportingSites: { label: "Reporting Sites", base: "reporting-sites", blurb: "Reporting and survey areas." },
-  deals: { label: "Deals", base: "deals", blurb: "Seasonal and campaign offers." },
+  deals: { label: "Deals & Offers", base: "pricing/deals_and_offers", blurb: "Live and upcoming offers, each with its own page." },
 };
 
 export const AI_MODELS = ["Claude", "OpenAI", "Gemini", "DeepSeek", "Grok"];

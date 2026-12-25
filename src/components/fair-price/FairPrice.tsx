@@ -170,7 +170,7 @@ export function DiscountTable() {
 }
 
 /* ---------- page ---------- */
-export function FairPriceContent({ crumbs }: { crumbs: { title: string; href: string }[]; faqs?: { q: string; a: string }[] }) {
+export function FairPriceContent() {
   const hero = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: hero, offset: ["start start", "end start"] });
   const slow = useTransform(scrollYProgress, [0, 1], [0, 90]);
@@ -189,14 +189,6 @@ export function FairPriceContent({ crumbs }: { crumbs: { title: string; href: st
           <motion.div className="pp-par" style={{ y: fast }} aria-hidden="true"><div className="pp-orb pp-orb-b" /></motion.div>
           <div className="lpx-container fp-hero-grid">
             <div>
-              <nav className="pp-crumbs" aria-label="Breadcrumb">
-                {crumbs.map((c, i) => (
-                  <span key={c.href} className="pp-crumb">
-                    {i > 0 && <span aria-hidden="true">/ </span>}
-                    {i < crumbs.length - 1 ? <Link href={c.href}>{c.title}</Link> : <span aria-current="page">{c.title}</span>}
-                  </span>
-                ))}
-              </nav>
               <motion.span className="lpx-eyebrow" {...reveal} transition={{ duration: 0.45, ease: EASE }}>Pricing Policy</motion.span>
               <h1 className="pp-title">Fair Price <span className="lpx-grad-text">Guarantee.</span></h1>
               <motion.p className="pp-lead" {...reveal} transition={{ delay: 0.12, duration: 0.5, ease: EASE }}>

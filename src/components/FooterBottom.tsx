@@ -10,7 +10,7 @@ const CARDS = [...PAYMENT_MARKS].sort((a, b) => rankCard(a.label) - rankCard(b.l
 
 /**
  * Footer bottom bar: payment cards, then copyright | credit | four links.
- * Shared by the site footer and the /ecard landing footer so both look the same.
+ * Used by the site footer.
  * Its styles are scoped to .site-footer, so it must sit inside an element with that class.
  */
 export function FooterBottom() {

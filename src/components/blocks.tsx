@@ -1,30 +1,9 @@
 import Link from "next/link";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { FAQ, PageDef } from "@/content/types";
 import { CATEGORIES } from "@/content/site";
 import { toTitleCase } from "@/lib/text";
 import { FaqAccordion } from "./FaqAccordion";
-
-export function Breadcrumbs({ items, centred = false }: { items: { title: string; href: string }[]; centred?: boolean }) {
-  return (
-    <nav aria-label="Breadcrumb" className={`ip-crumbs ${centred ? "is-centred" : ""}`}>
-      <ol>
-        {items.map((c, i) => (
-          <li key={c.href}>
-            {i === items.length - 1 ? (
-              <span aria-current="page">{c.title}</span>
-            ) : (
-              <>
-                <Link href={c.href}>{c.title}</Link>
-                <ChevronRight className="size-3.5" aria-hidden />
-              </>
-            )}
-          </li>
-        ))}
-      </ol>
-    </nav>
-  );
-}
 
 /** Centred FAQ block with a single-open, keyboard-accessible accordion. */
 export function FaqList({ faqs, heading = "Frequently Asked Questions", id, bare = false }: { faqs: FAQ[]; heading?: string; id?: string; bare?: boolean }) {
