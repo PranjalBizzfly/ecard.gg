@@ -57,7 +57,7 @@ export default function PricingPage() {
       <div className="ip container-x ip-body">
         <PricingTable />
 
-        <section className="ip-sec mt-16" aria-labelledby="compare-h">
+        <section className="ip-sec mt-10" aria-labelledby="compare-h">
           <h2 id="compare-h" className="ip-h2">Compare Plans</h2>
           <div className="ip-table">
             <table className="!min-w-[44rem]">
@@ -80,7 +80,7 @@ export default function PricingPage() {
           {PLANS.map((p) => <Link key={p.id} href={pathFor(`pricing/${p.id}`)} className="font-bold text-brand-600 hover:underline">{titleFor(`pricing/${p.id}`)}</Link>)}
         </p>
 
-        <section className="ip-sec mt-16" aria-labelledby="fair-h">
+        <section className="ip-sec mt-10" aria-labelledby="fair-h">
           <h2 id="fair-h" className="ip-h2">Fair Pricing</h2>
           <p className="mt-3 max-w-2xl text-ink-700">eCard&apos;s Fair Price Guarantee adjusts paid plan pricing by country, using GDP per capita. A country rate applies only after your business details are verified.</p>
           <ul className="my-6 grid gap-4 md:grid-cols-3">
@@ -90,7 +90,7 @@ export default function PricingPage() {
           <Link href={pathFor("pricing/fair-price-guarantee")} className="btn-ghost">Read The Fair Price Guarantee</Link>
         </section>
 
-        <div className="mt-16 flex justify-center"><OffersButton /></div>
+        <div className="mt-10 flex justify-center"><OffersButton /></div>
         {/* Same data as the footer, the Offers popup and the Deals & Offers hub: src/content/offers.ts */}
         <section id="deals-offers" className="of-page is-section" aria-labelledby="deals-offers-h">
           <div className="of-head">
@@ -101,7 +101,7 @@ export default function PricingPage() {
           <OfferHub compact />
         </section>
 
-        {page.faqs && <div className="mt-12"><FaqList id="faqs" faqs={page.faqs} heading="Pricing questions" /></div>}
+        {page.faqs && <div className="mt-10"><FaqList id="faqs" faqs={page.faqs} heading="Pricing questions" /></div>}
       </div>
       <CtaBand />
     </>

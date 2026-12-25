@@ -1,8 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { DEALS_HUB_SLUG, OFFERS } from "../src/content/offers";
-import { ALL_PAGES, getPage, trail } from "../src/content/registry";
-import { ALL_DEALS, activeCampaigns, businessDay, currentDeals, datedOffers, dealStatus, offerPath } from "../src/lib/offers";
+import { ALWAYS_ON, DEALS_HUB_SLUG, OFFERS, applyOverrides, cleanOverrides } from "../src/content/offers";
+import { ALL_PAGES, getPage, resolveItem, trail } from "../src/content/registry";
+import { FOOTER_SOCIAL, LANDING_FOOTER, SITE } from "../src/content/site";
+import { ALL_DEALS, activeCampaigns, businessDay, currentDeals, datedOffers, dealStatus, offerHighlight, offerPath } from "../src/lib/offers";
 
 const show = (day: string) => {
   const d = currentDeals(day);
@@ -68,4 +69,44 @@ test("retired deal pages are gone", () => {
 test("an unpublished offer is never announced in the popup", () => {
   assert.deepEqual(activeCampaigns(new Date("2026-12-31T12:00:00Z")), []);
   assert.deepEqual(activeCampaigns(new Date("2026-12-24T12:00:00Z")).map((c) => c.title), ["Christmas Offer"]);
+});
+
+test("landing footer: brand column + Product, Company, Resources, Legal & Deals, every link a live page, none repeated", () => {
+  assert.deepEqual(LANDING_FOOTER.columns.map((c) => c.title), ["Product", "Company", "Resources", "Legal & Deals"]);
+  const all = LANDING_FOOTER.columns.flatMap((c) => c.links.map(([slug, label]) => ({ col: c.title, label, url: resolveItem([slug, ""])[0] })));
+  for (const l of all) assert.ok(getPage(l.url), `${l.col} > ${l.label}: no page at /${l.url}`);
+  assert.equal(new Set(all.map((l) => l.url)).size, all.length, "a page is linked twice");
+  const labels = (t: string) => all.filter((l) => l.col === t).map((l) => l.label);
+  assert.deepEqual(labels("Company"), ["About eCard", "Customers", "Recognition", "Contact", "Ask Me Anything"]);
+  for (const w of ["How It Works", "Use Cases", "Integrations", "API Integration", "FAQ", "Blog"]) assert.ok(labels("Resources").includes(w), w);
+  assert.deepEqual(labels("Legal & Deals"), ["Privacy Policy", "Terms of Service", "Cookie Policy", "Fair Price Guarantee", "Deals & Offers"]);
+  assert.ok(all.some((l) => l.label === "Deals & Offers" && `/${l.url}` === ALL_DEALS && l.url === DEALS_HUB_SLUG));
+});
+
+test("live offer updates: only known slugs, approved-looking codes and short text are applied", () => {
+  const o = cleanOverrides([
+    { slug: "christmas_offer", code: "xmas-26", discount: "20% off yearly" },
+    { slug: "black_friday", code: "BF50" }, // no such offer
+    { slug: "new_year_offer", code: "no spaces!" }, // bad code, nothing else: dropped
+    { slug: "easter_offer", summary: "x".repeat(201) }, // too long: dropped
+    "nope",
+  ]);
+  assert.deepEqual(o, [{ slug: "christmas_offer", code: "XMAS-26", discount: "20% off yearly" }]);
+  const merged = applyOverrides(OFFERS, o);
+  assert.equal(merged.find((x) => x.slug === "christmas_offer")?.code, "XMAS-26");
+  assert.equal(offerHighlight(merged.find((x) => x.slug === "christmas_offer")!).value, "20% off yearly");
+  // Without live data the standard offers are unchanged and carry no code or discount.
+  assert.equal(applyOverrides(OFFERS, cleanOverrides(undefined)), OFFERS);
+  for (const x of OFFERS) assert.ok(!x.code && !x.discount, x.title);
+  assert.deepEqual(offerHighlight(OFFERS[0]), { value: OFFERS[0].perks[0].value, label: OFFERS[0].perks[0].front });
+});
+
+test("always-on savings each link to a real pricing page", () => {
+  assert.deepEqual(ALWAYS_ON.map((a) => a.id), ["free", "trial", "yearly", "fair"]);
+  for (const a of ALWAYS_ON) assert.ok(getPage(resolveItem([a.page, ""])[0]), a.page);
+});
+
+test("footer icon row (both footers): the profiles, then Email us (mailto:) in YouTube's place", () => {
+  assert.deepEqual(FOOTER_SOCIAL.map((s) => s.name), ["Facebook", "Instagram", "LinkedIn", "X", "Email"]);
+  assert.equal(FOOTER_SOCIAL.at(-1)?.href, `mailto:${SITE.salesEmail}`);
 });

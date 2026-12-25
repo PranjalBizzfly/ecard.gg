@@ -13,8 +13,8 @@
   html.dark .hm { --hm-shadow: 0 18px 40px rgb(0 0 0 / .45), 0 4px 10px rgb(0 0 0 / .25); --hm-strong: var(--color-brand-400); }
 
   /* Section rhythm (§1) */
-  .hm-sec { padding-block: 5.5rem; }
-  .hm-band-sec { padding-block: 6rem; }
+  .hm-sec { padding-block: 4.5rem; }
+  .hm-band-sec { padding-block: 5rem; }
   .hm-band { position: relative; overflow: hidden; isolation: isolate;
     background:
       radial-gradient(60% 50% at 15% 20%, color-mix(in srgb, var(--color-brand-600) 16%, transparent), transparent 70%),

@@ -56,3 +56,7 @@ const day = (d: string) => new Intl.DateTimeFormat("en-GB", { day: "numeric", mo
 export const validity = (c: Pick<Offer, "startDate" | "endDate">) =>
   c.startDate === c.endDate ? `${day(c.startDate)} (${DEMO.zoneAbbr})` : `${day(c.startDate)} to ${day(c.endDate)} (${DEMO.zoneAbbr})`;
 export const OPEN_OFFERS = "offers:toggle";
+
+/** The value a card highlights: an approved discount when there is one, else the lead verified saving. */
+export const offerHighlight = (o: Pick<Offer, "discount" | "perks">) =>
+  o.discount ? { value: o.discount, label: "Offer" } : { value: o.perks[0].value, label: o.perks[0].front };

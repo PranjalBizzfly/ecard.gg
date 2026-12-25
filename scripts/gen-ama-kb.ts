@@ -243,7 +243,7 @@ md += table(["Item", "Detail"], [
   ["Book a demo", url(DEMO.path)],
   ["Phone support", "Not published"],
   ["Support hours and response times", "Not published"],
-  ["Social profiles", `${list(SOCIAL.map((s) => s.name))} icons appear in the footer; profile links are not published.`],
+  ["Social profiles", `${list(SOCIAL.map((s) => s.name))} icons appear in the footer, followed by an "Email us" button that opens ${SITE.salesEmail}; profile links are not published.`],
 ]) + "\n";
 h3("Which Channel To Use");
 md += tableOf(P.contact, "Which Question Goes Where") + "\n";

@@ -121,17 +121,15 @@ body:has([data-sticky-bottom][data-show="true"]) .offers-fab { bottom: 96px; }
 .plan-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid var(--color-ink-100); border-radius: 16px; background: var(--color-surface); padding: 14px 18px; }
 .plan-strip small { display: block; color: var(--color-ink-500); }
 
-/* ---------- social icons: official brand colours ---------- */
-.site-footer .foot-social { gap: 10px; flex-wrap: nowrap; }
-.site-footer .foot-social svg { width: 20px; height: 20px; }
-.site-footer .foot-social li > * { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; color: #fff; border: 1px solid transparent; transition: transform .2s, filter .2s; }
-.site-footer .foot-social li[data-net="facebook"] > * { background: #1877f2; }
-.site-footer .foot-social li[data-net="instagram"] > * { background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5); }
-.site-footer .foot-social li[data-net="linkedin"] > * { background: #0a66c2; }
-.site-footer .foot-social li[data-net="youtube"] > * { background: #f00; }
-.site-footer .foot-social li[data-net="x"] > * { background: #000; }
-.site-footer .foot-social li[data-net="x"] > * { border-color: rgb(255 255 255 / .18); }
-.site-footer .foot-social li > *:hover { filter: brightness(1.1); transform: translateY(-2px); }
+/* ---------- footer icon row (FOLLOW US) ----------
+   One look for every footer (site footer and /ecard landing footer): round 40px buttons in eCard colours,
+   tinted card fill and hairline border from the footer tokens (light by default, html.dark), filled brand purple
+   on hover and keyboard focus. Five buttons with 8px gaps are 232px, so the row fits a 320px phone. */
+.site-footer .foot-social { gap: 8px; flex-wrap: wrap; }
+.site-footer .foot-social svg { width: 17px; height: 17px; }
+.site-footer .foot-social li > * { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; background: var(--ft-card); border: 1px solid var(--ft-line); color: var(--foot-accent); transition: transform .2s, background-color .2s, border-color .2s, color .2s; }
+.site-footer .foot-social li > *:hover, .site-footer .foot-social a:focus-visible { background: var(--color-brand-600); border-color: var(--color-brand-600); color: #fff; transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .site-footer .foot-social li > * { transition: none; } .site-footer .foot-social li > *:hover, .site-footer .foot-social a:focus-visible { transform: none; } }
 
 @media (prefers-reduced-motion: reduce) { .offer:hover, .offers-fab:hover { transform: none; } .offer::after { display: none; } .offer-art svg { animation: none; } }
 

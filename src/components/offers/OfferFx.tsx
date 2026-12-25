@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
-import { RotateCcw } from "lucide-react";
-import type { Offer, OfferPerk, OfferStep } from "@/content/offers";
+import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
+import { Check, Copy, Link2 } from "lucide-react";
+import type { Offer } from "@/content/offers";
 import { campaignEnd, campaignStart, dealStatus, validity, type DealStatus } from "@/lib/offers";
 import { useBusinessDay } from "@/lib/use-business-day";
 import { useIsClient } from "@/lib/use-client";
@@ -39,16 +39,22 @@ export function StatusPill({ offer, className = "" }: { offer: Pick<Offer, "star
   return <span className={`of-pill ${className}`} data-status={s ?? "pending"}>{s ? LABEL[s] : "Dated Offer"}</span>;
 }
 
-/** Days, hours, minutes and seconds to the end (live) or start (upcoming). */
-export function OfferCountdown({ offer }: { offer: Offer }) {
-  const s = useOfferStatus(offer);
+/** Wall clock, ticking in the browser; 0 in prerendered HTML. */
+function useNow(every = 1000) {
   const [now, setNow] = useState(0);
   useEffect(() => {
     const tick = () => setNow(Date.now());
     const first = setTimeout(tick, 0);
-    const t = setInterval(tick, 1000);
+    const t = setInterval(tick, every);
     return () => { clearTimeout(first); clearInterval(t); };
-  }, []);
+  }, [every]);
+  return now;
+}
+
+/** Days, hours, minutes and seconds to the end (live) or start (upcoming). */
+export function OfferCountdown({ offer }: { offer: Offer }) {
+  const s = useOfferStatus(offer);
+  const now = useNow();
   if (!s || !now || s === "expired") return <p className="of-valid">Valid {validity(offer)}</p>;
   const target = s === "live" ? campaignEnd(offer) : campaignStart(offer);
   const left = Math.max(0, Math.floor((target.getTime() - now) / 1000));
@@ -64,7 +70,62 @@ export function OfferCountdown({ offer }: { offer: Offer }) {
   );
 }
 
-/** A card that leans toward the pointer in 3D, with a spotlight sheen that follows it. */
+/** One line for a card: "Ends in 1d 06h 12m" or "Starts in 2d 04h 30m"; the dates until the browser knows the day. */
+export function ShortCountdown({ offer }: { offer: Offer }) {
+  const s = useOfferStatus(offer);
+  const now = useNow(30000);
+  if (!s || !now || s === "expired") return <span className="of-sc">{validity(offer)}</span>;
+  const left = Math.max(0, Math.floor(((s === "live" ? campaignEnd(offer) : campaignStart(offer)).getTime() - now) / 60000));
+  const d = Math.floor(left / 1440), h = Math.floor(left / 60) % 24, m = left % 60;
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return <span className="of-sc" data-status={s}>{s === "live" ? "Ends in" : "Starts in"} <b>{d}d {pad(h)}h {pad(m)}m</b></span>;
+}
+
+async function copyText(text: string) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // Older browsers and insecure contexts: a hidden textarea and execCommand.
+    const t = document.createElement("textarea");
+    t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select();
+    const ok = document.execCommand("copy");
+    t.remove();
+    return ok;
+  }
+}
+
+/**
+ * Promo code pill with one-click copy. eCard publishes no promo code yet, so without an approved `code`
+ * the pill says "No code needed" and the button copies the offer page link instead.
+ */
+export function CopyCode({ code, link, label }: { code?: string; link: string; label: string }) {
+  const [done, setDone] = useState(false);
+  const calm = useReducedMotion();
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const copy = async () => {
+    const ok = await copyText(code ?? new URL(link, location.origin).href);
+    if (!ok) return;
+    setDone(true);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setDone(false), 1800);
+  };
+  return (
+    <span className="of-code" data-has-code={code ? "" : undefined}>
+      <span className="of-code-v">{code ? <><small>Code</small><b>{code}</b></> : <b>No code needed</b>}</span>
+      <motion.button type="button" className="of-code-btn" onClick={copy} whileTap={calm ? undefined : { scale: 0.94 }} data-done={done || undefined}
+        aria-label={code ? `Copy code ${code} for ${label}` : `Copy the link to ${label}`}>
+        {done ? <Check aria-hidden /> : code ? <Copy aria-hidden /> : <Link2 aria-hidden />}
+        <span>{done ? "Copied" : code ? "Copy" : "Copy link"}</span>
+      </motion.button>
+      <span className="sr-only" aria-live="polite">{done ? (code ? "Code copied" : "Link copied") : ""}</span>
+    </span>
+  );
+}
+
+/** A card that leans toward the pointer in 3D and lifts, with a spotlight sheen that follows it. */
 export function TiltCard({ children, className = "", max = 10, style }: { children: ReactNode; className?: string; max?: number; style?: CSSProperties }) {
   const fine = useFinePointer();
   const calm = useReducedMotion();
@@ -79,78 +140,13 @@ export function TiltCard({ children, className = "", max = 10, style }: { childr
     <motion.div
       className={`of-tilt ${className}`}
       style={{ ...style, rotateX: on ? rx : 0, rotateY: on ? ry : 0, transformPerspective: 1000 }}
+      whileHover={on ? { y: -5 } : undefined}
       onPointerMove={on ? (e) => { const r = e.currentTarget.getBoundingClientRect(); px.set((e.clientX - r.left) / r.width); py.set((e.clientY - r.top) / r.height); } : undefined}
       onPointerLeave={on ? () => { px.set(0.5); py.set(0.5); } : undefined}
     >
       {children}
       {on && <motion.span aria-hidden className="of-sheen" style={{ backgroundImage: sheen }} />}
     </motion.div>
-  );
-}
-
-/** Front: the headline perk. Back: exact terms, billing cycle and verification notes. */
-export function FlipCard({ perk, index }: { perk: OfferPerk; index: number }) {
-  const [flipped, setFlipped] = useState(false);
-  const calm = useReducedMotion();
-  const id = `perk-${index}`;
-  return (
-    <li className="of-flip" data-flipped={flipped || undefined} data-calm={calm || undefined}>
-      <button type="button" className="of-flip-btn" aria-pressed={flipped} aria-controls={`${id}-back`} onClick={() => setFlipped((f) => !f)}>
-        <span className="sr-only">{flipped ? "Show the perk" : "Show the exact terms"}: </span>
-        <span className="of-flip-inner">
-          <span className="of-face of-front" aria-hidden={flipped}>
-            <span className="of-front-k">Perk {index + 1}</span>
-            <b className="of-front-v">{perk.value}</b>
-            <span className="of-front-t">{perk.front}</span>
-            <span className="of-flip-hint"><RotateCcw aria-hidden /> Tap for terms</span>
-          </span>
-          <span className="of-face of-back" id={`${id}-back`} aria-hidden={!flipped}>
-            <span className="of-back-h">{perk.front}</span>
-            <span className="of-back-row"><em>Terms</em>{perk.terms}</span>
-            <span className="of-back-row"><em>Billing</em>{perk.billing}</span>
-            <span className="of-back-row"><em>Verification</em>{perk.verify}</span>
-          </span>
-        </span>
-      </button>
-    </li>
-  );
-}
-
-function Ticket({ step, i, n, progress, on }: { step: OfferStep; i: number; n: number; progress: MotionValue<number>; on: boolean }) {
-  // Tickets start stacked with depth, then deal out into a row as the section scrolls through; reverses on scroll up.
-  const from = (i - (n - 1) / 2) * -100;
-  const x = useTransform(progress, [0, 0.55], [`${from}%`, "0%"]);
-  const y = useTransform(progress, [0, 0.55], [i * -14, 0]);
-  const z = useTransform(progress, [0, 0.55], [i * -60, 0]);
-  const rotate = useTransform(progress, [0, 0.55], [(i - 1) * 5, 0]);
-  const opacity = useTransform(progress, [0, 0.25], [i === 0 ? 1 : 0.55, 1]);
-  return (
-    <motion.li className="of-ticket" style={on ? { x, y, z, rotate, opacity } : undefined}>
-      <span className="of-ticket-n">{String(i + 1).padStart(2, "0")}</span>
-      <h3>{step.title}</h3>
-      <p>{step.body}</p>
-    </motion.li>
-  );
-}
-
-/** Redemption steps as layered tickets, scrubbed by scroll on wide screens. */
-export function TicketStack({ steps }: { steps: OfferStep[] }) {
-  const ref = useRef<HTMLOListElement>(null);
-  const calm = useReducedMotion();
-  const [wide, setWide] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
-    const set = () => setWide(mq.matches);
-    set();
-    mq.addEventListener("change", set);
-    return () => mq.removeEventListener("change", set);
-  }, []);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
-  const on = wide && !calm;
-  return (
-    <ol ref={ref} className="of-tickets" style={{ perspective: 1200 }}>
-      {steps.map((s, i) => <Ticket key={s.title} step={s} i={i} n={steps.length} progress={scrollYProgress} on={on} />)}
-    </ol>
   );
 }
 

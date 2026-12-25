@@ -1,7 +1,7 @@
 /* Integrations Directory (/integrations). Site role tokens only (base.css), so light + html.dark both work. */
 
-.ixd-hero .ixd-hero-inner { position: relative; z-index: 10; padding-block: 3rem 2.5rem; }
-@media (min-width: 640px) { .ixd-hero .ixd-hero-inner { padding-block: 4.5rem 3.5rem; } }
+.ixd-hero .ixd-hero-inner { position: relative; z-index: 10; padding-block: 2.5rem 2rem; }
+@media (min-width: 640px) { .ixd-hero .ixd-hero-inner { padding-block: 3.5rem 2.75rem; } }
 .ixd-wrap { padding-top: 2rem; padding-bottom: 3rem; }
 .ixd-faq { padding-bottom: 2rem; }
 .ixd mark { background: var(--accent-soft); color: inherit; border-radius: 3px; padding: 0 1px; box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--accent) 45%, transparent); }

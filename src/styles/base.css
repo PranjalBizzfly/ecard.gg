@@ -47,8 +47,8 @@ html.dark {
 }
 
 @layer components {
-  .sec { padding-block: 5.5rem; }
-  .sec-band { padding-block: 6rem; }
+  .sec { padding-block: 4.5rem; }
+  .sec-band { padding-block: 5rem; }
 
   .band {
     position: relative; overflow: hidden; isolation: isolate;
@@ -57,7 +57,7 @@ html.dark {
       radial-gradient(50% 60% at 90% 90%, color-mix(in srgb, var(--brand) 14%, transparent), transparent 70%),
       linear-gradient(180deg, color-mix(in srgb, var(--brand) 9%, var(--bg)), color-mix(in srgb, var(--brand) 14%, var(--bg)));
   }
-  .band:not(.sec):not(.sec-band) { padding-block: 6rem; }
+  .band:not(.sec):not(.sec-band) { padding-block: 5rem; }
   .band::before {
     content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);

@@ -78,9 +78,9 @@ body { background: var(--color-page); color: var(--color-ink-900); overflow-x: c
 /* Dark sections keep light text readable regardless of theme. */
 .bg-night { color-scheme: dark; }
 
-/* Side space for the whole site: 20px on phones, growing with the screen to 80px. Every content container uses it. */
+/* Side space for the whole site: 12px on phones, growing with the screen to 36px. Every content container uses it. */
 :root {
-  --side: clamp(20px, 5vw, 80px);
+  --side: clamp(12px, 2.5vw, 36px);
   /* Where content starts and ends on every page: the side space, inside the 98rem (1568px) content width.
      Full-width bars (header, footer, landing sections) pad by this so they line up with centred containers. */
   --edge: max(var(--side), calc((100% - 98rem) / 2 + var(--side)));
@@ -163,7 +163,8 @@ body { background: var(--color-page); color: var(--color-ink-900); overflow-x: c
   @media (min-width: 1280px) { .foot-lower { columns: 5; column-gap: 40px; } }
   /* Right gutter so the fixed Offers / scroll stack (ScrollButtons.tsx) never sits over footer links. */
   .site-footer { --fab-gutter: calc(clamp(12px, 2.5vw, 32px) + 58px); }
-  @media (max-width: 480px) { .site-footer { --fab-gutter: 64px; } }
+  /* Phones and tablets: no extra right-hand space for the floating buttons (as on page content and the landing footer); desktop keeps it. */
+  @media (max-width: 1023px) { .site-footer { --fab-gutter: 0px; } }
   .foot-main { padding-right: max(var(--side), 3.5vw, var(--fab-gutter)); }
   .foot-lower { margin-right: max(var(--side), 3.5vw, var(--fab-gutter)); }
   .foot-flow > .foot-col { break-inside: avoid; margin-bottom: 36px; }
@@ -224,3 +225,7 @@ body { background: var(--color-page); color: var(--color-ink-900); overflow-x: c
   .reveal { animation: reveal .6s ease both; }
   @keyframes reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 }
+
+/* Prices and counters: fixed-width digits, and the amount + "/mo" share one baseline. */
+:is(.lp-metric-num, .lp-plan-price, .of-plan-price, .fp2-plan-price, .hx-price, .hm-stat-num, .pp-stat b, .fp-hero-stats b, .of-discount, .of-count b, .ixd-count, .dir-count, .offers-count, .srch-count) { font-variant-numeric: tabular-nums; }
+:is(.lp-plan-price, .of-plan-price) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .3rem; }

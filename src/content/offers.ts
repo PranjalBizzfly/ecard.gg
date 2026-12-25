@@ -12,6 +12,8 @@
  *   verified saving (Free plan, 14-day trial, yearly billing, Fair Price Guarantee). Add `discount`
  *   only once a real one is approved in writing.
  * - Slugs are lowercase snake_case and unique; each one is a page at /pricing/deals_and_offers/<slug>.
+ * - Live data: Master Dashboard may update an offer here by slug (discount, code, summary); see
+ *   cleanOverrides() below. Without it, these standard offers are shown as they are.
  */
 import type { FAQ, IconName } from "./types";
 import { SITE } from "./site";
@@ -40,6 +42,8 @@ export interface Offer {
   description: string;
   /** Approved discount text. Leave out until approved. */
   discount?: string;
+  /** Approved promo code (A-Z, 0-9, dashes). Leave out until approved: cards then say "No code needed". */
+  code?: string;
   published?: boolean;
   /** Open the popup by itself when the site loads (published live offers only). */
   autoOpen?: boolean;
@@ -250,3 +254,56 @@ export const OFFERS: Offer[] = [
 ];
 
 export const DEALS_HUB_SLUG = "pricing/deals_and_offers";
+
+/* ---------------------------------------------------------------- always on */
+
+export type AlwaysOnKind = "free" | "trial" | "yearly" | "fair";
+
+/** Savings that never expire: the same verified perks the dated offers use, each with its own page. */
+export interface AlwaysOnOffer {
+  id: AlwaysOnKind;
+  title: string;
+  /** Headline value, the perk's own. */
+  value: string;
+  summary: string;
+  /** Legacy route key of its page (resolve with pathFor). */
+  page: string;
+}
+
+export const ALWAYS_ON: AlwaysOnOffer[] = [
+  { id: "free", title: FREE.front, value: FREE.value, summary: FREE.terms, page: "pricing/free" },
+  { id: "trial", title: TRIAL.front, value: TRIAL.value, summary: TRIAL.terms, page: "pricing/free-trial" },
+  { id: "yearly", title: YEARLY.front, value: YEARLY.value, summary: YEARLY.terms, page: "pricing/billing-and-payments" },
+  { id: "fair", title: FAIR.front, value: FAIR.value, summary: FAIR.terms, page: "pricing/fair-price-guarantee" },
+];
+
+/* ---------------------------------------------------------------- live data */
+
+/** What live data (Master Dashboard) may change on an offer listed above. Dates, slugs and terms stay here. */
+export type OfferOverride = Pick<Offer, "slug"> & Partial<Pick<Offer, "discount" | "code" | "summary">>;
+
+const CODE = /^[A-Z0-9][A-Z0-9-]{2,23}$/;
+const line = (v: unknown, max: number): v is string => typeof v === "string" && v.trim().length > 0 && v.length <= max;
+
+/** Keeps well-formed overrides for offers that exist; drops unknown slugs, bad codes and over-long text. */
+export function cleanOverrides(list: unknown, all: Offer[] = OFFERS): OfferOverride[] {
+  if (!Array.isArray(list)) return [];
+  const slugs = new Set(all.map((o) => o.slug));
+  return list.flatMap((x): OfferOverride[] => {
+    if (!x || typeof x !== "object") return [];
+    const { slug, discount, code, summary } = x as Record<string, unknown>;
+    if (typeof slug !== "string" || !slugs.has(slug)) return [];
+    const o: OfferOverride = { slug };
+    if (line(discount, 40)) o.discount = discount.trim();
+    if (typeof code === "string" && CODE.test(code.trim().toUpperCase())) o.code = code.trim().toUpperCase();
+    if (line(summary, 200)) o.summary = summary.trim();
+    return Object.keys(o).length > 1 ? [o] : [];
+  });
+}
+
+/** The offers with live overrides applied. */
+export function applyOverrides(all: Offer[], overrides: OfferOverride[]): Offer[] {
+  if (!overrides.length) return all;
+  const by = new Map(overrides.map((o) => [o.slug, o]));
+  return all.map((o) => (by.has(o.slug) ? { ...o, ...by.get(o.slug) } : o));
+}

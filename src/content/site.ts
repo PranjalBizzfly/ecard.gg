@@ -25,11 +25,56 @@ export const SOCIAL = [
   { name: "Instagram", href: "" },
   { name: "LinkedIn", href: "" },
   { name: "X", href: "" },
-  { name: "YouTube", href: "" },
 ];
+
+/** The footer icon row (site footer and /ecard landing footer): the profiles, then an "Email us" mailto: button. */
+export const FOOTER_SOCIAL = [...SOCIAL, { name: "Email", href: `mailto:${SITE.salesEmail}` }];
 
 /** Footer credit, as on the reference footer. */
 export const CREDIT = { label: "mengo.si", href: "https://mengo.si" };
+
+/**
+ * Footer of the /ecard landing page: brand column + four link columns.
+ * Links are page slugs (resolved to URLs and checked in tests/footer-deals.test.ts);
+ * the Deals link is the Deals & Offers hub (src/content/offers.ts DEALS_HUB_SLUG).
+ */
+export const LANDING_FOOTER = {
+  tagline: "Scan. Save. Follow Up.",
+  summary: "eCard is the AI visiting-card CRM. Snap a card in any phone browser, review what the AI model you choose read, and send the follow-up by email or WhatsApp before the moment passes.",
+  columns: [
+    { title: "Product", links: [
+      ["product/platform-overview", "Platform Overview"],
+      ["product/platform-overview/all-features", "All Features"],
+      ["product/ai-card-scanning", "AI Card Scanning"],
+      ["product/digital-business-card", "Digital Business Card"],
+      ["pricing", "Pricing"],
+      ["pricing/compare-plans", "Compare Plans"],
+      ["pricing/14-day-free-trial", "14-Day Free Trial"],
+    ] },
+    { title: "Company", links: [
+      ["about-ecard", "About eCard"],
+      ["customers", "Customers"],
+      ["about-ecard/awards-and-recognition", "Recognition"],
+      ["contact", "Contact"],
+      ["ama", "Ask Me Anything"],
+    ] },
+    { title: "Resources", links: [
+      ["how-it-works", "How It Works"],
+      ["solutions/use-cases", "Use Cases"],
+      ["integrations", "Integrations"],
+      ["integrations/api", "API Integration"],
+      ["resources/help-center/faq", "FAQ"],
+      ["resources/blog", "Blog"],
+    ] },
+    { title: "Legal & Deals", links: [
+      ["legal-centre/privacy-policy", "Privacy Policy"],
+      ["legal-centre/terms-of-service", "Terms of Service"],
+      ["legal-centre/cookie-policy", "Cookie Policy"],
+      ["pricing/fair-price-guarantee", "Fair Price Guarantee"],
+      ["pricing/deals_and_offers", "Deals & Offers"],
+    ] },
+  ] as { title: string; links: [slug: string, label: string][] }[],
+};
 
 export const salesMailto = `mailto:${SITE.salesEmail}?subject=eCard%20Enterprise`;
 

@@ -57,13 +57,13 @@ export function PricingTable() {
             {p.popular && <span className="absolute -top-3 left-6 rounded-full bg-brand-600 px-3 py-1 text-xs font-semibold text-white">Popular</span>}
             <h3 className="text-lg font-semibold">{p.name}</h3>
             <p className="text-sm text-ink-500">{p.audience}</p>
-            <p className="mt-5">
+            <p className="mt-5 flex flex-wrap items-baseline gap-x-1 tabular-nums">
               {priced && p.price !== null
                 ? <><span className="text-4xl font-bold tracking-tight">{money(p.price, currency)}</span><span className="text-sm text-ink-500">/mo</span></>
-                : <><span className="text-2xl font-bold">Custom Quote</span><span className="block text-sm text-ink-500">quoted in {currency}</span></>}
+                : <><span className="text-2xl font-bold">Custom Quote</span><span className="block basis-full text-sm text-ink-500">quoted in {currency}</span></>}
             </p>
             {priced && cycle === "yearly" ? <p className="mt-1 text-xs text-ink-500">Monthly equivalent shown · yearly total at checkout</p> : null}
-            <dl className="mt-5 grid grid-cols-3 gap-2 rounded-xl bg-ink-50 p-3 text-center text-xs">
+            <dl className="mt-5 grid grid-cols-3 gap-2 rounded-xl bg-ink-50 p-3 text-center text-xs tabular-nums">
               <div><dt className="text-ink-500">Users</dt><dd className="font-semibold">{p.users}</dd></div>
               <div><dt className="text-ink-500">Storage</dt><dd className="font-semibold">{p.storage}</dd></div>
               <div><dt className="text-ink-500">Scans/mo</dt><dd className="font-semibold">{p.scans}</dd></div>

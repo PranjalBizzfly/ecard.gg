@@ -1,14 +1,13 @@
 import { notFound } from "next/navigation";
 import { getPage, pathFor, trail } from "@/content/registry";
 import { pageMetadata } from "@/lib/seo";
-import { VERIFIED_FAQS } from "@/content/site";
 import { HeroMock } from "@/components/HeroMock";
-import { FaqList } from "@/components/blocks";
 import { JsonLd } from "@/components/JsonLd";
 import { Landing, type LandingMocks } from "@/components/landing/Landing";
+import { Footer } from "@/components/Footer";
 import { landingLoaderScript } from "@/components/landing/intro-keys";
 import { DIRECTORY } from "@/content/integrations-directory";
-import { platforms } from "@/content/recognition";
+import { trustData } from "@/content/trust";
 import "@/styles/kit/landing.css";
 
 export function generateMetadata() {
@@ -39,9 +38,9 @@ export default function EcardPage() {
       <script dangerouslySetInnerHTML={{ __html: landingLoaderScript }} />
       <Landing
         mocks={mocks}
-        faq={<FaqList faqs={VERIFIED_FAQS} heading="Questions About eCard" />}
+        footer={<Footer variant="landing" />}
         integrations={DIRECTORY.map((d) => ({ name: d.name, href: d.href, kind: d.kind }))}
-        platforms={platforms.map((p) => ({ name: p.platform, short: p.mark, type: p.category }))}
+        trust={trustData(DIRECTORY.length)}
       />
     </>
   );

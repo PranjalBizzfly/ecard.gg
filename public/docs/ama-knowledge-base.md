@@ -389,7 +389,7 @@ This is the index of every legal document for eCard, the AI visiting-card CRM. M
 | Book a demo | https://ecard.gg/book-a-demo |
 | Phone support | Not published |
 | Support hours and response times | Not published |
-| Social profiles | Facebook, Instagram, LinkedIn, X and YouTube icons appear in the footer; profile links are not published. |
+| Social profiles | Facebook, Instagram, LinkedIn and X icons appear in the footer, followed by an "Email us" button that opens contact@ecard.gg; profile links are not published. |
 
 ### Which Channel To Use
 

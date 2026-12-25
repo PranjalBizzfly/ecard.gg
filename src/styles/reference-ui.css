@@ -78,6 +78,6 @@ html.dark .fab-arrows { border: 0; }
 }
 
 /* ---------- header side space ----------
-   Narrower than the page edge so the header row has room: 16px on phones, up to 32px on desktop; on very wide
+   In line with the page edge: 12px on phones, up to 32px on desktop; on very wide
    screens the row is held to 1752px so it does not stretch edge to edge. */
-.site-header .nav-wrap { padding-inline: max(clamp(16px, 3vw, 32px), calc((100% - 1752px) / 2)); }
+.site-header .nav-wrap { padding-inline: max(clamp(12px, 2.5vw, 32px), calc((100% - 1752px) / 2)); }

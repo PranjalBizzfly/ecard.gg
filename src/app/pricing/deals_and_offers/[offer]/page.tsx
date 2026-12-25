@@ -10,8 +10,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { CtaBand, FaqList } from "@/components/blocks";
 import { Icon } from "@/components/Icon";
 import { ContactForm } from "@/components/interactive/ContactForm";
-import { FlipCard, OfferCountdown, Reveal, StatusPill, TicketStack, TiltCard } from "@/components/offers/OfferFx";
-import { OfferStrip } from "@/components/offers/OfferHub";
+import { OfferCountdown, Reveal, StatusPill, TiltCard } from "@/components/offers/OfferFx";
+import { OfferGrid, OfferHeroValue } from "@/components/offers/OfferHub";
 import { OfferIcon } from "@/components/offers/OfferIcon";
 import "@/styles/kit/offers.css";
 
@@ -27,19 +27,20 @@ export async function generateMetadata({ params }: PageProps<"/pricing/deals_and
 
 const price = (n: number | null) => (n === null ? "Custom" : n === 0 ? "₹0" : `₹${n.toLocaleString("en-IN")}`);
 
-/** One offer: hero voucher, flip-card terms, benefits, redemption steps, plan fit, FAQ, enquiry, next offers. */
+/** One offer: hero (value, countdown, CTA), what is included, how to claim, plans, terms and FAQ, more offers, enquiry. */
 export default async function OfferPage({ params }: PageProps<"/pricing/deals_and_offers/[offer]">) {
   const { offer: slug } = await params;
   const o = offerBySlug(slug);
   const page = getPage(`${DEALS_HUB_SLUG}/${slug}`);
   if (!o || !page) notFound();
-  const crumbs = trail(page.slug);
   const plans = o.plans.map((id) => PLANS.find((p) => p.id === id)).filter((p) => !!p);
   const lead = o.perks[0];
+  // Terms as a compact accordion, in the same component as the FAQ.
+  const terms = o.perks.map((p) => ({ q: `${p.front}: ${p.value}`, a: `${p.terms} Billing: ${p.billing} Verification: ${p.verify}` }));
 
   return (
     <div className="of-page" data-theme={o.theme}>
-      <JsonLd page={page} crumbs={crumbs} />
+      <JsonLd page={page} crumbs={trail(page.slug)} />
 
       <header className="ip ip-hero of-hero">
         <div className="container-x ip-hero-inner">
@@ -49,7 +50,7 @@ export default async function OfferPage({ params }: PageProps<"/pricing/deals_an
               <h1 className="ip-h1">{o.title}</h1>
               <p className="of-headline">{o.headline}</p>
               <p className="ip-intro">{o.summary}</p>
-              {o.discount && <p className="of-discount">{o.discount}</p>}
+              <OfferHeroValue slug={o.slug} />
               <OfferCountdown offer={o} />
               <div className="ip-actions">
                 <a href={o.cta.href} className="btn-primary">{o.cta.label} <ArrowRight className="size-4" aria-hidden /></a>
@@ -75,14 +76,8 @@ export default async function OfferPage({ params }: PageProps<"/pricing/deals_an
       </header>
 
       <div className="container-x ip-body">
-        <section className="of-sec" aria-labelledby="terms-h">
-          <h2 id="terms-h" className="ip-h2">Terms &amp; Eligibility</h2>
-          <p className="of-sec-intro">Flip each card for the exact terms, billing cycle and verification notes. No coupon code is needed.</p>
-          <ul className="of-flips">{o.perks.map((p, i) => <FlipCard key={p.front} perk={p} index={i} />)}</ul>
-        </section>
-
         <section className="of-sec" aria-labelledby="benefits-h">
-          <h2 id="benefits-h" className="ip-h2">What You Get</h2>
+          <h2 id="benefits-h" className="ip-h2">What&apos;s Included</h2>
           <ul className="of-benefits">
             {o.benefits.map((b, i) => (
               <Reveal key={b.title} i={i} className="of-benefit">
@@ -95,8 +90,16 @@ export default async function OfferPage({ params }: PageProps<"/pricing/deals_an
         </section>
 
         <section className="of-sec" aria-labelledby="steps-h">
-          <h2 id="steps-h" className="ip-h2">How To Redeem</h2>
-          <TicketStack steps={o.steps} />
+          <h2 id="steps-h" className="ip-h2">How To Claim</h2>
+          <ol className="of-steps">
+            {o.steps.map((s, i) => (
+              <Reveal key={s.title} i={i} className="of-step">
+                <span className="of-step-n" aria-hidden>{i + 1}</span>
+                <h3><span className="sr-only">Step {i + 1}: </span>{s.title}</h3>
+                <p>{s.body}</p>
+              </Reveal>
+            ))}
+          </ol>
         </section>
 
         <section className="of-sec" aria-labelledby="plans-h">
@@ -104,7 +107,7 @@ export default async function OfferPage({ params }: PageProps<"/pricing/deals_an
           <p className="of-sec-intro">{PRICING_NOTES.currency} {PRICING_NOTES.yearly}</p>
           <ul className="of-plans">
             {plans.map((p, i) => (
-              <Reveal key={p.id} i={i} className="of-plan" >
+              <Reveal key={p.id} i={i} className="of-plan">
                 {i === 0 && <span className="of-plan-best">Best Fit</span>}
                 <h3>{p.name}</h3>
                 <p className="of-plan-price"><b>{price(p.price)}</b>{p.price !== null && <span>/month</span>}</p>
@@ -120,19 +123,22 @@ export default async function OfferPage({ params }: PageProps<"/pricing/deals_an
           <p className="mt-4 text-sm"><Link href="/pricing" className="font-bold text-brand-600 hover:underline">Compare every plan on Pricing</Link></p>
         </section>
 
-        <div className="of-sec"><FaqList faqs={o.faqs} heading={`${o.title} Questions`} /></div>
-
-        <section id="form" className="of-sec of-form" aria-labelledby="form-h">
-          <h2 id="form-h" className="ip-h2">Ask About This Offer</h2>
-          <div className="mt-6"><ContactForm subject={`eCard ${o.title} enquiry`} formId="deal-enquiry" /></div>
-        </section>
+        <div className="of-sec of-qa">
+          <FaqList faqs={terms} heading="Terms & Eligibility" bare />
+          <FaqList faqs={o.faqs} heading={`${o.title} Questions`} bare />
+        </div>
 
         <section className="of-sec" aria-labelledby="more-h">
           <div className="of-more-head">
             <h2 id="more-h" className="ip-h2">More Live &amp; Upcoming Offers</h2>
             <Link href={`/${DEALS_HUB_SLUG}`} className="btn-ghost">See All Offers <ArrowRight className="size-4" aria-hidden /></Link>
           </div>
-          <OfferStrip exclude={o.slug} />
+          <OfferGrid exclude={o.slug} />
+        </section>
+
+        <section id="form" className="of-sec of-form" aria-labelledby="form-h">
+          <h2 id="form-h" className="ip-h2">Ask About This Offer</h2>
+          <div className="mt-6"><ContactForm subject={`eCard ${o.title} enquiry`} formId="deal-enquiry" /></div>
         </section>
       </div>
 

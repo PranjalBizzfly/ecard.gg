@@ -15,6 +15,11 @@ export interface MdContent {
   contact?: { phone?: { code?: string; number?: string }; support_email?: string; sales_email?: string; address?: string; hours?: string };
   groups?: { title: string; links: MdLink[] }[];
   badges?: string[];
+  /** /ecard trust band: published metrics and verified awards (shapes and checks in src/content/trust.ts). */
+  metrics?: unknown[];
+  awards?: unknown[];
+  /** Deals & Offers: updates to offers in src/content/offers.ts, by slug (checked by cleanOverrides). */
+  offers?: unknown[];
 }
 export interface MdPage { title?: string; mode?: "text" | "link" | "action"; html?: string; url?: string; updated?: string }
 interface MdApi {

@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { Award,CheckCircle2, ScanLine, ShieldCheck, LifeBuoy, IndianRupee } from "lucide-react";
-import { SITE, SOCIAL } from "@/content/site";
+import { FOOTER_SOCIAL, SITE } from "@/content/site";
 import { FooterColumns } from "./FooterColumns";
 import { FooterBottom } from "./FooterBottom";
 import { FootEmail, FootGroups, FootPoints, FootSocials } from "./md/FooterSite";
+import { LandingFooter } from "./landing/LandingFooter";
 import { PLAN } from "@/content/plan";
 import { pathFor, resolveItem } from "@/content/registry";
 import type { CategoryKey } from "@/content/types";
@@ -49,7 +50,8 @@ const G = {
   engagement: { title: "Feedback & Reporting", key: "engagement", items: PLAN.engagement, all: true },
   customerSites: { title: "Customer Sites", key: "customerSites", items: PLAN.customerSites, all: true },
   businessSites: { title: "Business Sites", key: "businessSites", items: PLAN.businessSites, all: true },
-  developerSites: { title: "Developer Sites", key: "developerSites", items: PLAN.developerSites, all: true },
+  // "API Integration" (the integrations directory) sits after API Access; it used to be in the bottom bar.
+  developerSites: { title: "Developer Sites", key: "developerSites", items: PLAN.developerSites.flatMap((i): [string, string][] => (i[0] === "developer-sites/api" ? [i, ["integrations", "API Integration"]] : [i])), all: true },
   corporateSites: { title: "Corporate Sites", key: "corporateSites", items: PLAN.corporateSites, all: true },
   reportingSites: { title: "Reporting Sites", key: "reportingSites", items: PLAN.reportingSites, all: true },
   // The footer draws this column from src/content/offers.ts (1-2 live and the next 3 upcoming); this full list feeds .md-site.json.
@@ -61,6 +63,8 @@ for (const g of Object.values(G)) g.items = g.items.map(resolveItem);
 // Short footer labels for two Company links; the pages keep their own titles ("Discover eCard", "Fair Price Guarantee").
 const SHORT_LABELS = new Map([[resolveItem(["ecard", ""])[0], "Landing Page"], [resolveItem(["pricing/fair-price-guarantee", ""])[0], "Fair Pricing"]]);
 G.company.items = G.company.items.map(([s, t]) => [s, SHORT_LABELS.get(s) ?? t]);
+// Developer Sites keeps the bottom bar's old label for the integrations directory (resolveItem renames it to the page title).
+{ const api = resolveItem(["integrations", ""])[0]; G.developerSites.items = G.developerSites.items.map(([s, t]) => [s, s === api ? "API Integration" : t]); }
 // Pricing column: "Fair Pricing" straight after "Pricing", so it is within the links shown before "All N pages".
 {
   const fair = resolveItem(["pricing/fair-price-guarantee", ""])[0];
@@ -116,7 +120,21 @@ const FEATURED = [
   { icon: IndianRupee, label: "Pricing", body: "Free plan · 14-day trial", href: "/pricing", tag: "Plans" },
 ];
 
-export function Footer() {
+/** Routes that draw the landing footer themselves (inside the page), so the layout leaves the default one out. */
+export const LANDING_PATHS = [`/${resolveItem(["ecard", ""])[0]}`];
+
+export type FooterVariant = "default" | "landing";
+
+/**
+ * The site footer. `variant="default"` (every page, from the root layout) is the sitemap footer;
+ * `variant="landing"` is the /ecard landing footer (src/components/landing/LandingFooter.tsx).
+ */
+export function Footer({ variant = "default" }: { variant?: FooterVariant }) {
+  if (variant === "landing") return <LandingFooter />;
+  return <DefaultFooter />;
+}
+
+function DefaultFooter() {
   const brandTop = (
     <>
           <Link href={pathFor("about/awards")} className="fx-recog">
@@ -124,7 +142,7 @@ export function Footer() {
             <span className="fx-recog-txt"><small>Recognition</small><b>View Our Recognition</b></span>
           </Link>
           <p className="foot-label">Follow Us</p>
-          <FootSocials items={SOCIAL.map((s) => ({ name: s.name, href: s.href }))} />
+          <FootSocials items={FOOTER_SOCIAL} hide={["youtube"]} />
           <ul className="foot-feats">
             {FEATURED.map((f) => (
               <li key={f.href}>
@@ -162,7 +180,7 @@ export function Footer() {
       {/* Below the divider: company, corporate and site links */}
       <FootGroups drawnAbove={[...BRAND_COL, ...FLOW, ...CTA_COL].map((g) => g.title)} columns={LOWER_COLUMNS.map((col) => col.map((g) => ({ title: g.title, links: g.items.map(([slug, title]) => ({ label: title, url: `/${slug}` })) })))} />
 
-      {/* Bottom bar: cards, then copyright | credit | four links */}
+      {/* Bottom bar: cards, then copyright | credit | three links (API Integration is in Developer Sites) */}
       <FooterBottom />
     </footer>
   );

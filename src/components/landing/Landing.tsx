@@ -7,7 +7,9 @@ import {
   ArrowRight, BookOpen, Building2, Check, Contact, Gem, LayoutGrid, Lock, Mail, MessageCircle, Plug, ScanLine, ShieldCheck, Sparkles, Tag, Users,
   type LucideIcon,
 } from "lucide-react";
-import { AI_MODELS, PLANS, PRICING_NOTES, ROLES, SITE, WA_LANGUAGES } from "@/content/site";
+import { AI_MODELS, PLANS, PRICING_NOTES, ROLES, SITE } from "@/content/site";
+import type { TrustBadge, TrustData, TrustMetric } from "@/content/trust";
+import { useTrustData } from "@/lib/use-trust";
 import { LandingIntro } from "./LandingIntro";
 
 /*
@@ -20,9 +22,11 @@ import { LandingIntro } from "./LandingIntro";
 export type LandingMocks = Record<"scan" | "crm" | "card" | "outreach" | "analytics", ReactNode>;
 export interface LandingProps {
   mocks: LandingMocks;
-  faq: ReactNode;
+  /** The landing footer (LandingFooter, a server component), drawn last inside .lp so it shares the page gutters. */
+  footer?: ReactNode;
   integrations: { name: string; href: string; kind: string }[];
-  platforms: { name: string; short: string; type: string }[];
+  /** Metrics and recognition: live data where there is any, else the demo lists (src/content/trust.ts). */
+  trust: TrustData;
 }
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -323,7 +327,8 @@ function Integrations({ items }: { items: LandingProps["integrations"] }) {
 
 /* ---------------------------------------------------------------- 5. stats & recognition */
 
-function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
+/** Counts 0 → `to` once the number is on screen; `delay` staggers it with its card's entrance. */
+function Counter({ to, suffix = "", delay = 0 }: { to: number; suffix?: string; delay?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
   const reduced = useReducedMotion();
@@ -331,55 +336,108 @@ function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
   useEffect(() => {
     if (!inView) return;
     if (reduced) { const t = setTimeout(() => setN(to), 0); return () => clearTimeout(t); }
-    const c = animate(0, to, { duration: 1.6, ease: [0.16, 1, 0.3, 1], onUpdate: (v) => setN(Math.round(v)) });
+    const c = animate(0, to, { duration: 1.5, delay, ease: [0.16, 1, 0.3, 1], onUpdate: (v) => setN(Math.round(v)) });
     return () => c.stop();
-  }, [inView, reduced, to]);
-  return <span ref={ref}>{n.toLocaleString("en-IN")}{suffix}</span>;
+  }, [inView, reduced, to, delay]);
+  // Screen readers get the final value at once, not every step.
+  return <span ref={ref} aria-label={`${to.toLocaleString("en-IN")}${suffix}`}><span aria-hidden="true">{n.toLocaleString("en-IN")}{suffix}</span></span>;
 }
 
-function Glint({ children, className }: { children: ReactNode; className: string }) {
+/** Pointer tilt + a soft glow that follows the pointer (moved by transform); a fine pointer only. */
+function useTiltGlow(max = 10) {
   const on = usePointerFx();
-  const rx = useSpring(0, { stiffness: 150, damping: 16 }), ry = useSpring(0, { stiffness: 150, damping: 16 });
+  const rx = useSpring(0, { stiffness: 160, damping: 18 }), ry = useSpring(0, { stiffness: 160, damping: 18 });
+  const gx = useMotionValue(0), gy = useMotionValue(0);
+  const move = (e: PointerEvent<HTMLElement>) => {
+    if (!on) return;
+    const r = e.currentTarget.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+    ry.set((px - 0.5) * max * 2); rx.set(-(py - 0.5) * max * 2); gx.set(e.clientX - r.left); gy.set(e.clientY - r.top);
+  };
+  const leave = () => { rx.set(0); ry.set(0); };
+  return { on, rx, ry, gx, gy, move, leave };
+}
+
+const METRIC_IN = {
+  hidden: { opacity: 0, y: 36, scale: 0.94 },
+  show: (i: number) => ({ opacity: 1, y: 0, scale: 1, transition: { delay: i * 0.08, duration: 0.7, ease: EASE } }),
+};
+
+function MetricCard({ m, i }: { m: TrustMetric; i: number }) {
+  const t = useTiltGlow(9);
   return (
-    <motion.div className={className} style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
-      onPointerMove={(e) => { if (!on) return; const r = e.currentTarget.getBoundingClientRect(); ry.set(((e.clientX - r.left) / r.width - 0.5) * 18); rx.set(-((e.clientY - r.top) / r.height - 0.5) * 18); }}
-      onPointerLeave={() => { rx.set(0); ry.set(0); }}>
-      {children}
-    </motion.div>
+    <motion.li className="lp-metric" variants={METRIC_IN} custom={i}
+      style={{ rotateX: t.on ? t.rx : 0, rotateY: t.on ? t.ry : 0, transformPerspective: 900 }}
+      whileHover={t.on ? { y: -6 } : undefined} onPointerMove={t.move} onPointerLeave={t.leave}>
+      {t.on && <motion.span className="lp-metric-glow" style={{ x: t.gx, y: t.gy }} aria-hidden="true" />}
+      <b className="lp-metric-num"><Counter to={m.value} suffix={m.suffix} delay={0.15 + i * 0.08} /></b>
+      <span className="lp-metric-label">{m.label}</span>
+      {m.detail && <small className="lp-metric-detail">{m.detail}</small>}
+    </motion.li>
   );
 }
 
-function Trust({ integrations, platforms }: { integrations: number; platforms: LandingProps["platforms"] }) {
-  const reduced = useReducedMotion();
-  const stats: [number, string, string][] = [
-    [AI_MODELS.length, "", "AI models to choose from"], [WA_LANGUAGES.length, "", "WhatsApp languages"], [integrations, "", "Integrations"],
-    [50, "", "Free scans every month"], [14, "-day", "Professional trial"], [ROLES.length, "", "Workspace roles"],
-  ];
-  const flip = { initial: reduced ? false : { opacity: 0, rotateX: 75, y: 30 }, whileInView: { opacity: 1, rotateX: 0, y: 0 }, viewport: VIEW } as const;
+const BADGE_IN = {
+  hidden: { opacity: 0, y: 28, clipPath: "inset(0% 0% 100% 0% round 20px)" },
+  show: (i: number) => ({ opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0% round 20px)", transition: { delay: 0.1 + i * 0.07, duration: 0.75, ease: EASE } }),
+};
+
+const AWARDS_PAGE = "/about-ecard/awards-and-recognition";
+
+/** Front: platform + status. Back (hover / keyboard focus, fine pointer only): the detail and where to read more. */
+function BadgeCard({ b, i, flip }: { b: TrustBadge; i: number; flip: boolean }) {
+  const verified = b.status === "verified";
+  const status = verified ? `Verified · ${b.year}` : "Working towards";
+  const rating = b.rating ? `${b.rating.value} / ${b.rating.scale}${b.rating.count ? ` · ${b.rating.count.toLocaleString("en-IN")} reviews` : ""}` : null;
   return (
-    <section className="lp-sec lp-trust">
+    <motion.li className="lp-badge" variants={BADGE_IN} custom={i}>
+      <Link href={`${AWARDS_PAGE}#${verified ? "featured" : "platforms"}`} className={`lp-badge-card${flip ? " can-flip" : ""}`} data-status={b.status}>
+        <span className="lp-badge-inner">
+          <span className="lp-badge-face is-front">
+            <span className="lp-badge-mark" aria-hidden="true">{b.mark}</span>
+            <b>{b.platform}</b>
+            <small>{verified ? b.title : b.category}</small>
+            <span className="lp-badge-status">{status}</span>
+            <span className="lp-badge-glint" aria-hidden="true" />
+          </span>
+          <span className="lp-badge-face is-back" aria-hidden={flip ? undefined : true}>
+            <span className="lp-badge-status">{status}</span>
+            {verified
+              ? <><b>{b.title}</b>{rating ? <small>Rated {rating}</small> : <small>Issued by {b.platform}</small>}</>
+              : <><b>{b.platform}</b><small>No rating is shown until reviews are published here.</small></>}
+            <span className="lp-badge-more">View on Awards &amp; Recognition <ArrowRight aria-hidden /></span>
+          </span>
+        </span>
+      </Link>
+    </motion.li>
+  );
+}
+
+function Trust({ data }: { data: TrustData }) {
+  const reduced = useReducedMotion();
+  const fine = useFinePointer();
+  const { metrics, badges, source } = useTrustData(data);
+  const live = source.badges === "live";
+  return (
+    <section className="lp-sec lp-trust" data-source={`${source.metrics}-${source.badges}`}>
+      <div className="lp-trust-mesh" aria-hidden="true"><span /><span /><span /></div>
       <div className="lp-wrap">
-        <Head dark kicker="By The Numbers" title="Real limits," accent="no made-up metrics." lead="Every number here is a published product fact." />
-        <ul className="lp-stats" style={{ perspective: 1000 }}>
-          {stats.map(([n, s, l], i) => (
-            <motion.li key={l} {...flip} transition={{ delay: i * 0.08, duration: 0.8, ease: EASE }} style={{ transformOrigin: "50% 100%" }}>
-              <b><Counter to={n} suffix={s} /></b><span>{l}</span>
-            </motion.li>
-          ))}
-        </ul>
+        <Head dark kicker="By The Numbers" title="Real limits," accent="no made-up metrics." lead={source.metrics === "live" ? "Published product metrics, updated as they change." : "Every number here is a published product fact."} />
+        <motion.ul className="lp-metrics" initial={reduced ? false : "hidden"} whileInView="show" viewport={VIEW}>
+          {metrics.map((m, i) => <MetricCard key={m.id} m={m} i={i} />)}
+        </motion.ul>
+
         <div className="lp-recog">
-          <div className="lp-recog-head">
+          <motion.div className="lp-recog-head" initial={reduced ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={VIEW} transition={{ duration: 0.6, ease: EASE }}>
+            <span className="lp-kicker">{live ? "Verified Recognition" : "Review Platforms"}</span>
             <h3>Recognition, earned the honest way</h3>
-            <p>eCard has no verified awards yet. These are the independent review platforms we are working towards.</p>
-            <Link href="/about-ecard/awards-and-recognition" className="lp-link">Awards &amp; Recognition <ArrowRight aria-hidden /></Link>
-          </div>
-          <ul className="lp-recog-grid" style={{ perspective: 1000 }}>
-            {platforms.map((p, i) => (
-              <motion.li key={p.name} {...flip} transition={{ delay: 0.2 + i * 0.07, duration: 0.8, ease: EASE }}>
-                <Glint className="lp-medal"><span className="lp-medal-mark">{p.short}</span><b>{p.name}</b><small>{p.type}</small><span className="lp-medal-glint" aria-hidden="true" /></Glint>
-              </motion.li>
-            ))}
-          </ul>
+            <p>{live
+              ? "Awards and ratings eCard has been given, each with a public page where it can be checked."
+              : "The independent review platforms eCard is working towards. Ratings and badges appear here only once they are issued."}</p>
+            <Link href={AWARDS_PAGE} className="lp-link">Awards &amp; Recognition <ArrowRight aria-hidden /></Link>
+          </motion.div>
+          <motion.ul className="lp-badges" initial={reduced ? false : "hidden"} whileInView="show" viewport={VIEW}>
+            {badges.map((b, i) => <BadgeCard key={b.id} b={b} i={i} flip={fine && !reduced} />)}
+          </motion.ul>
         </div>
       </div>
     </section>
@@ -462,7 +520,7 @@ function FinalCta() {
 
 /* ---------------------------------------------------------------- page */
 
-export function Landing({ mocks, faq, integrations, platforms }: LandingProps) {
+export function Landing({ mocks, footer, integrations, trust }: LandingProps) {
   const explore = () => scrollToId("explore");
   // Each visit opens at the top (no restored scroll from a previous page).
   useEffect(() => { if (!location.hash) window.scrollTo(0, 0); }, []);
@@ -473,10 +531,10 @@ export function Landing({ mocks, faq, integrations, platforms }: LandingProps) {
       <Overview />
       <Showcase mocks={mocks} />
       <Integrations items={integrations} />
-      <Trust integrations={integrations.length} platforms={platforms} />
+      <Trust data={trust} />
       <Pricing />
-      <section className="lp-sec lp-faq"><div className="lp-wrap">{faq}</div></section>
       <FinalCta />
+      {footer}
     </div>
   );
 }

@@ -6,7 +6,7 @@
   --aws-gold-100: #fbf1d3; --aws-gold-400: #e6c766; --aws-gold-500: #c9a13a; --aws-gold-600: #a07a18; --aws-gold-ink: #2a1d04;
   --aws-shadow-soft: 0 10px 30px -18px rgb(22 19 42 / .28);
   --aws-shadow-lift: 0 26px 56px -28px rgb(22 19 42 / .4);
-  position: relative; overflow-x: clip; padding: 48px 0;
+  position: relative; overflow-x: clip; padding: 40px 0;
   border-bottom: 1px solid var(--color-ink-100);
   background: linear-gradient(100deg, color-mix(in srgb, var(--aws-gold-100) 80%, var(--color-surface)) 0%, var(--color-surface) 38%, var(--color-brand-50) 100%);
   color: var(--color-ink-700);
@@ -17,11 +17,11 @@ html.dark .aws {
   --aws-shadow-lift: 0 30px 60px -30px rgb(0 0 0 / .9);
   background: linear-gradient(100deg, #1b1610 0%, var(--color-page) 40%, var(--color-brand-50) 100%);
 }
-@media (min-width: 640px) { .aws { padding: 64px 0; } }
-@media (min-width: 1024px) { .aws { padding: 80px 0; } }
+@media (min-width: 640px) { .aws { padding: 52px 0; } }
+@media (min-width: 1024px) { .aws { padding: 64px 0; } }
 
 /* Page gutter and width match the rest of the site (container-x). */
-.aws-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; width: 100%; max-width: 98rem; margin-inline: auto; padding-inline: var(--side); }
+.aws-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; width: 100%; max-width: 98rem; margin-inline: auto; padding-inline: var(--side); }
 @media (min-width: 1024px) { .aws-wrap { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: stretch; } }
 
 /* ---------- left column ---------- */

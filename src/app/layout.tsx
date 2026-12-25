@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Sans, Inter, Manrope } from "next/font/google";
 import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
+import { Footer, LANDING_PATHS } from "@/components/Footer";
+import { FooterSlot } from "@/components/FooterSlot";
 import { Motion } from "@/components/Motion";
 import { Intro, introInitScript } from "@/components/Intro";
 import { SITE } from "@/content/site";
@@ -73,7 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: orgLd }} />
         <Header searchIndex={SEARCH_INDEX} />
         <main id="main" className="flex-1">{children}</main>
-        <Footer />
+        <FooterSlot hideOn={LANDING_PATHS}><Footer variant="default" /></FooterSlot>
         <ScrollButtons />
         <AmaWidget />
         <OffersWidget />

@@ -15,11 +15,21 @@ import { isPlaceholder, useSiteContent, useSitePages, useSocials, type MdLink } 
  */
 const pick = (md: string | undefined, builtIn: string) => (md && !isPlaceholder(md) ? md : builtIn);
 
-export function FootSocials({ items }: { items: { name: string; href: string }[] }) {
-  const merged = useSocials(items.map((s) => ({ network: s.name.toLowerCase(), label: s.name, url: s.href })));
+/**
+ * Social icons. An "Email" item draws the "Email us" button (`mailto:`, Master Dashboard's support
+ * address when set). `hide` drops networks even if Master Dashboard lists them (both footers hide YouTube).
+ */
+export function FootSocials({ items, hide = [] }: { items: { name: string; href: string }[]; hide?: string[] }) {
+  const c = useSiteContent();
+  const merged = useSocials(items.map((s) => ({ network: s.name.toLowerCase(), label: s.name, url: s.href }))).filter((s) => !hide.includes(s.network));
+  const email = merged.some((s) => s.network === "email");
   return (
-    <ul className="foot-social" aria-label="Follow eCard">
+    <ul className="foot-social" aria-label={email ? "Follow or email eCard" : "Follow eCard"}>
       {merged.map((s) => {
+        if (s.network === "email") {
+          const e = pick(c.contact?.sales_email ?? c.contact?.support_email, s.url.replace(/^mailto:/, ""));
+          return <li key="email" data-net="email"><a href={`mailto:${e}`} aria-label="Email us" title="Email us"><SocialIcon name="Email" /></a></li>;
+        }
         const icon = s.icon ? <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={s.icon} /></svg> : <SocialIcon name={s.label} />;
         return <li key={s.network} data-net={s.network}>{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`eCard on ${s.label}`}>{icon}</a> : <span role="img" aria-label={`${s.label} (profile not published yet)`}>{icon}</span>}</li>;
       })}
@@ -27,10 +37,21 @@ export function FootSocials({ items }: { items: { name: string; href: string }[]
   );
 }
 
-export function FootEmail({ email }: { email: string }) {
+/** Support email link. `pill` draws the compact "Email us" card used by the landing footer. */
+export function FootEmail({ email, pill = false }: { email: string; pill?: boolean }) {
   const c = useSiteContent();
   const e = pick(c.contact?.sales_email ?? c.contact?.support_email, email);
+  if (pill) return <a href={`mailto:${e}`} className="foot-mail"><span className="foot-mail-ico"><Mail aria-hidden /></span><span><small>Email us</small><b>{e}</b></span></a>;
   return <a href={`mailto:${e}`}><Mail aria-hidden />{e}</a>;
+}
+
+/** Link to the Deals & Offers hub with the calendar status (from src/content/offers.ts), shown only in the browser so prerendered HTML never claims a stale status. */
+export function FootDealsLink({ href, label }: { href: string; label: string }) {
+  const deals = currentDeals(useBusinessDay());
+  const client = useIsClient();
+  const live = deals.filter((d) => d.status === "live").length;
+  const tag = live ? `${live} Live` : deals.length ? "Upcoming" : "";
+  return <Link href={href}>{label}{client && tag && <> <span className="foot-status" data-status={live ? "live" : "upcoming"}>{tag}</span></>}</Link>;
 }
 
 export function FootPoints({ points, icon }: { points: string[]; icon: ReactNode }) {
